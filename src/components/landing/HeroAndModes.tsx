@@ -1,78 +1,134 @@
 import React from 'react'
+import { Container, ShieldCheck, TrainFront, Truck } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export function HeroAndModes() {
   return (
     <>
-      <section id="home" className="hero-section">
+      <section
+        id="home"
+        className="relative bg-[#0D1624] text-white pt-16 pb-24 overflow-hidden"
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/trucks.png"
           alt="ASHDEL LLC Class 8 sleeper tractors and 53-foot dry van trailers"
-          className="hero-bg-image"
+          className="absolute inset-0 w-full h-full object-cover object-[center_55%] opacity-25 pointer-events-none"
         />
-        <div className="hero-bg-overlay" />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(115deg, rgba(13,22,36,0.96) 0%, rgba(13,22,36,0.86) 48%, rgba(27,73,101,0.72) 100%)',
+          }}
+        />
 
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <div className="hero-badge-row">
-              <span className="badge-emerald">0% FMCSA Crash Rating</span>
-              <span className="badge-amber">48 Contiguous States + D.C.</span>
-              <span className="badge-sky">SCAC: AKNN</span>
+        <div className="relative z-10 w-[92%] max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-9 items-center">
+          <div>
+            <div className="flex flex-wrap gap-2.5 mb-4">
+              <Badge variant="outlineEmerald">0% FMCSA Crash Rating</Badge>
+              <Badge variant="outlineAmber">48 Contiguous States + D.C.</Badge>
+              <Badge variant="outlineSky">SCAC: AKNN</Badge>
             </div>
-            <h1>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.7rem] font-extrabold leading-[1.14] tracking-tight mb-4">
               Asset-Based Freight Execution.{' '}
-              <span className="text-sky">Moving Forward Together.</span>
+              <span className="text-sky-300">Moving Forward Together.</span>
             </h1>
-            <p className="hero-sub">
-              Anchored by hubs in <strong>Orland Park, IL</strong> and{' '}
-              <strong>Houston, TX</strong>, ASHDEL LLC delivers high-velocity{' '}
-              <strong>53&apos; Dry Van Full Truckload</strong>,{' '}
-              <strong>Drop-and-Hook Trailer Pools</strong>,{' '}
-              <strong>Domestic Intermodal Rail Drayage</strong>, and{' '}
-              <strong>Dedicated Contract Carriage</strong> backed by 14 Class 8 sleepers
-              and 23 vetted CDL-A drivers.
+            <p className="text-base sm:text-[1.05rem] text-slate-300 mb-6 max-w-[620px] leading-relaxed">
+              Anchored by hubs in <strong className="text-white">Orland Park, IL</strong>{' '}
+              and <strong className="text-white">Houston, TX</strong>, ASHDEL LLC delivers
+              high-velocity <strong className="text-white">53&apos; Dry Van Full Truckload</strong>,{' '}
+              <strong className="text-white">Drop-and-Hook Trailer Pools</strong>,{' '}
+              <strong className="text-white">Domestic Intermodal Rail Drayage</strong>, and{' '}
+              <strong className="text-white">Dedicated Contract Carriage</strong> backed
+              by 14 Class 8 sleepers and 23 vetted CDL-A drivers.
             </p>
-            <div className="hero-cta-group">
-              <a href="#quote-track" className="btn btn-sky">
+            <div className="flex flex-wrap gap-3.5">
+              <a
+                href="#quote-track"
+                className={buttonVariants({ variant: 'default', size: 'lg' })}
+              >
                 Get Instant Lane Quote
               </a>
-              <a href="#quote-track" className="btn btn-outline-light">
+              <a
+                href="#quote-track"
+                className={buttonVariants({ variant: 'outlineLight', size: 'lg' })}
+              >
                 Track Shipment
               </a>
-              <a href="#clients" className="btn btn-outline-light">
+              <a
+                href="#clients"
+                className={buttonVariants({ variant: 'outlineLight', size: 'lg' })}
+              >
                 Explore Our Clients
               </a>
             </div>
           </div>
 
-          <div className="hero-kpi-panel">
-            <h3>
-              <span>Verified Carrier Metrics</span>
-              <span className="kpi-live-dot">ELD ACTIVE</span>
-            </h3>
-            <div className="kpi-grid">
-              <div className="kpi-box">
-                <span className="kpi-num">14</span>
-                <span className="kpi-lbl">Class 8 Sleepers</span>
-                <span className="kpi-sub">4 Owned &bull; 8 Leased &bull; 2 Partner</span>
+          <div className="rounded-2xl bg-[#0D1624]/85 border border-sky-300/30 p-6 backdrop-blur-md shadow-2xl">
+            <div className="flex items-center justify-between mb-3.5">
+              <h3 className="text-xs font-bold uppercase tracking-widest text-sky-300">
+                Verified Carrier Metrics
+              </h3>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-300">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                ELD ACTIVE
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-xl bg-white/5 p-3.5 border-t-4 border-sky-500">
+                <span className="block text-2xl font-extrabold text-white leading-tight">
+                  14
+                </span>
+                <span className="block text-xs font-bold text-sky-300 mt-0.5">
+                  Class 8 Sleepers
+                </span>
+                <span className="block text-[11px] text-slate-400 mt-0.5">
+                  4 Owned &bull; 8 Leased &bull; 2 Partner
+                </span>
               </div>
-              <div className="kpi-box border-emerald">
-                <span className="kpi-num">23</span>
-                <span className="kpi-lbl">Active CDL-A Drivers</span>
-                <span className="kpi-sub">12 TWIC &bull; 6 H/X &bull; 6 N/T</span>
+
+              <div className="rounded-xl bg-white/5 p-3.5 border-t-4 border-emerald-500">
+                <span className="block text-2xl font-extrabold text-white leading-tight">
+                  23
+                </span>
+                <span className="block text-xs font-bold text-sky-300 mt-0.5">
+                  Active CDL-A Drivers
+                </span>
+                <span className="block text-[11px] text-slate-400 mt-0.5">
+                  12 TWIC &bull; 6 H/X &bull; 6 N/T
+                </span>
               </div>
-              <div className="kpi-box border-amber">
-                <span className="kpi-num">+25</span>
-                <span className="kpi-lbl">90-Day Surge Units</span>
-                <span className="kpi-sub">+10 in 30d / +15 in 90d</span>
+
+              <div className="rounded-xl bg-white/5 p-3.5 border-t-4 border-amber-500">
+                <span className="block text-2xl font-extrabold text-white leading-tight">
+                  +25
+                </span>
+                <span className="block text-xs font-bold text-sky-300 mt-0.5">
+                  90-Day Surge Units
+                </span>
+                <span className="block text-[11px] text-slate-400 mt-0.5">
+                  +10 in 30d / +15 in 90d
+                </span>
               </div>
-              <div className="kpi-box border-indigo">
-                <span className="kpi-num">$2M</span>
-                <span className="kpi-lbl">Great West Insurance</span>
-                <span className="kpi-sub">$1M Auto &bull; $100K+ Cargo</span>
+
+              <div className="rounded-xl bg-white/5 p-3.5 border-t-4 border-indigo-400">
+                <span className="block text-2xl font-extrabold text-white leading-tight">
+                  $2M
+                </span>
+                <span className="block text-xs font-bold text-sky-300 mt-0.5">
+                  Great West Insurance
+                </span>
+                <span className="block text-[11px] text-slate-400 mt-0.5">
+                  $1M Auto &bull; $100K+ Cargo
+                </span>
               </div>
             </div>
-            <div className="scope-banner">
+
+            <div className="mt-3.5 rounded-lg bg-amber-500/15 border-l-4 border-amber-500 px-3.5 py-2.5 text-xs text-amber-100 leading-relaxed">
               <strong>Service Scope Notice:</strong> Dry Van, Intermodal &amp; Dedicated
               Asset Carrier (No Refrigerated / Cold-Chain). Freight Brokerage &amp; 3PL
               Dispatch supported via vetted partners today; launching in-house{' '}
@@ -82,63 +138,69 @@ export function HeroAndModes() {
         </div>
       </section>
 
-      <div className="mode-strip-wrap">
-        <div className="container mode-strip-grid">
-          <a href="#services" className="mode-strip-card">
-            <div className="mode-strip-top">
-              <span className="mode-icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="1" y="3" width="15" height="13" rx="1" />
-                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
-                  <circle cx="5.5" cy="18.5" r="2.5" />
-                  <circle cx="18.5" cy="18.5" r="2.5" />
-                </svg>
-              </span>
-              <span className="mode-tag-pill">MODE 01</span>
-            </div>
-            <h4>53&apos; Dry Van FTL</h4>
-            <p>48-state enclosed truckload for retail, CPG &amp; packaging lanes.</p>
-          </a>
-
-          <a href="#services" className="mode-strip-card mode-indigo">
-            <div className="mode-strip-top">
-              <span className="mode-icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M4 17h16M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10M8 21h8" />
-                </svg>
-              </span>
-              <span className="mode-tag-pill">MODE 02</span>
-            </div>
-            <h4>Drop-and-Hook Pools</h4>
-            <p>Pre-staged trailer pools &amp; power-only rapid dock turns.</p>
-          </a>
-
-          <a href="#services" className="mode-strip-card mode-emerald">
-            <div className="mode-strip-top">
-              <span className="mode-icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="4" y="3" width="16" height="14" rx="2" />
-                  <path d="M4 11h16M8 17l-2 4M16 17l2 4" />
-                </svg>
-              </span>
-              <span className="mode-tag-pill">MODE 03</span>
-            </div>
-            <h4>Intermodal Rail Drayage</h4>
-            <p>UIIA Chicago &amp; Houston ramp drayage with 12 TWIC drivers.</p>
-          </a>
-
-          <a href="#services" className="mode-strip-card mode-amber">
-            <div className="mode-strip-top">
-              <span className="mode-icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-              </span>
-              <span className="mode-tag-pill">MODE 04</span>
-            </div>
-            <h4>Dedicated Contract Carriage</h4>
-            <p>2,500+ mi/wk dedicated fleets &amp; partner 3PL surge.</p>
-          </a>
+      <div className="relative z-20 -mt-11 mb-4">
+        <div className="w-[92%] max-w-[1240px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            {
+              tag: 'MODE 01',
+              title: "53' Dry Van FTL",
+              desc: '48-state enclosed truckload for retail, CPG & packaging lanes.',
+              border: 'border-b-sky-500',
+              iconBg: 'bg-sky-500/20 text-sky-300',
+              Icon: Truck,
+            },
+            {
+              tag: 'MODE 02',
+              title: 'Drop-and-Hook Pools',
+              desc: 'Pre-staged trailer pools & power-only rapid dock turns.',
+              border: 'border-b-indigo-400',
+              iconBg: 'bg-indigo-400/20 text-indigo-200',
+              Icon: Container,
+            },
+            {
+              tag: 'MODE 03',
+              title: 'Intermodal Rail Drayage',
+              desc: 'UIIA Chicago & Houston ramp drayage with 12 TWIC drivers.',
+              border: 'border-b-emerald-400',
+              iconBg: 'bg-emerald-500/20 text-emerald-300',
+              Icon: TrainFront,
+            },
+            {
+              tag: 'MODE 04',
+              title: 'Dedicated Contract Carriage',
+              desc: '2,500+ mi/wk dedicated fleets & partner 3PL surge.',
+              border: 'border-b-amber-400',
+              iconBg: 'bg-amber-500/20 text-amber-200',
+              Icon: ShieldCheck,
+            },
+          ].map(({ tag, title, desc, border, iconBg, Icon }) => (
+            <a
+              key={tag}
+              href="#services"
+              className={cn(
+                'rounded-xl bg-[#132033] text-white p-4.5 border border-white/10 border-b-4 shadow-xl transition-transform hover:-translate-y-1 flex flex-col gap-2',
+                border,
+              )}
+            >
+              <div className="flex items-center justify-between">
+                <span
+                  className={cn(
+                    'inline-flex h-8 w-8 items-center justify-center rounded-lg',
+                    iconBg,
+                  )}
+                >
+                  <Icon className="h-4 w-4" />
+                </span>
+                <span className="text-[11px] font-extrabold tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300">
+                  {tag}
+                </span>
+              </div>
+              <h4 className="text-sm font-extrabold uppercase tracking-wide text-white">
+                {title}
+              </h4>
+              <p className="text-xs text-slate-400 leading-snug">{desc}</p>
+            </a>
+          ))}
         </div>
       </div>
     </>

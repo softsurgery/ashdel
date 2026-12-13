@@ -1,6 +1,15 @@
 'use client'
 
 import React, { useState } from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Dialog } from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select } from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
+import { cn } from '@/lib/utils'
 
 type TestimonialCategory = 'retail' | 'rail' | 'gov'
 
@@ -105,237 +114,272 @@ export function ClientsAndTestimonials() {
 
   return (
     <>
-      <section id="clients" className="section">
-        <div className="container">
-          <div className="section-header">
-            <span className="kicker kicker-sky">OUR CLIENTS &amp; NETWORK PARTNERS</span>
-            <h2>Trusted by National Leaders, Class I Railroads &amp; Public Agencies</h2>
-            <p>
+      <section id="clients" className="py-16">
+        <div className="w-[92%] max-w-[1240px] mx-auto">
+          <div className="text-center max-w-[780px] mx-auto mb-10">
+            <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 mb-2">
+              OUR CLIENTS &amp; NETWORK PARTNERS
+            </span>
+            <h2 className="text-3xl font-extrabold text-[#0D1624] mb-3">
+              Trusted by National Leaders, Class I Railroads &amp; Public Agencies
+            </h2>
+            <p className="text-slate-600">
               ASHDEL LLC supports enterprise retail, parcel, intermodal rail networks,
               and municipal procurement offices across Texas and Illinois.
             </p>
           </div>
 
-          <div className="three-col-grid">
-            <div className="client-tier-card top-sky">
-              <span className="tier-pill bg-sky">ENTERPRISE RETAIL &amp; CARRIERS</span>
-              <h3>National Shippers &amp; Prime Partners</h3>
-              <ul className="client-list">
-                <li>
-                  <strong>Amazon</strong> — Middle-Mile Fulfillment &amp; Peak Linehaul
-                </li>
-                <li>
-                  <strong>FedEx</strong> — Ground &amp; Freight Linehaul Surge Support
-                </li>
-                <li>
-                  <strong>J.B. Hunt</strong> — Power-Only &amp; Intermodal Partner Network
-                </li>
-                <li>
-                  <strong>Fortune 500 CPG &amp; Packaging</strong> — Big-Box DC &amp;
-                  Paper Roll Lanes
-                </li>
-              </ul>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Card className="border-t-4 border-t-sky-600">
+              <CardHeader className="pb-2">
+                <Badge className="w-fit mb-2">ENTERPRISE RETAIL &amp; CARRIERS</Badge>
+                <CardTitle>National Shippers &amp; Prime Partners</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="divide-y divide-slate-200 text-sm text-slate-600">
+                  <li className="py-2">
+                    <strong className="text-[#0D1624]">Amazon</strong> — Middle-Mile
+                    Fulfillment &amp; Peak Linehaul
+                  </li>
+                  <li className="py-2">
+                    <strong className="text-[#0D1624]">FedEx</strong> — Ground &amp;
+                    Freight Linehaul Surge Support
+                  </li>
+                  <li className="py-2">
+                    <strong className="text-[#0D1624]">J.B. Hunt</strong> — Power-Only
+                    &amp; Intermodal Partner Network
+                  </li>
+                  <li className="py-2">
+                    <strong className="text-[#0D1624]">
+                      Fortune 500 CPG &amp; Packaging
+                    </strong>{' '}
+                    — Big-Box DC &amp; Paper Roll Lanes
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
 
-            <div className="client-tier-card top-amber">
-              <span className="tier-pill bg-amber">CLASS I RAILROADS &amp; INTERMODAL</span>
-              <h3>Rail Ramp &amp; UIIA Terminal Corridors</h3>
-              <ul className="client-list">
-                <li>
-                  <strong>BNSF Railway</strong> — Chicagoland &amp; Houston Intermodal Ramps
-                </li>
-                <li>
-                  <strong>Union Pacific Railroad</strong> — Gulf Coast &amp; Midwest
-                  Container Hubs
-                </li>
-                <li>
-                  <strong>Norfolk Southern &amp; CSX</strong> — Eastern &amp; Midwest Rail
-                  Interchange
-                </li>
-                <li>
-                  <strong>UIIA Domestic Chassis &amp; Container Pools</strong> — Port &amp;
-                  Rail Drayage
-                </li>
-              </ul>
-            </div>
+            <Card className="border-t-4 border-t-amber-600">
+              <CardHeader className="pb-2">
+                <Badge variant="amber" className="w-fit mb-2">
+                  CLASS I RAILROADS &amp; INTERMODAL
+                </Badge>
+                <CardTitle>Rail Ramp &amp; UIIA Terminal Corridors</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="divide-y divide-slate-200 text-sm text-slate-600">
+                  <li className="py-2">
+                    <strong className="text-[#0D1624]">BNSF Railway</strong> —
+                    Chicagoland &amp; Houston Intermodal Ramps
+                  </li>
+                  <li className="py-2">
+                    <strong className="text-[#0D1624]">Union Pacific Railroad</strong> —
+                    Gulf Coast &amp; Midwest Container Hubs
+                  </li>
+                  <li className="py-2">
+                    <strong className="text-[#0D1624]">Norfolk Southern &amp; CSX</strong>{' '}
+                    — Eastern &amp; Midwest Rail Interchange
+                  </li>
+                  <li className="py-2">
+                    <strong className="text-[#0D1624]">
+                      UIIA Domestic Chassis &amp; Container Pools
+                    </strong>{' '}
+                    — Port &amp; Rail Drayage
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
 
-            <div className="client-tier-card top-emerald">
-              <span className="tier-pill bg-emerald">TEXAS &amp; ILLINOIS GOVERNMENT</span>
-              <h3>Local Municipal &amp; Public Sector Agencies</h3>
-              <ul className="client-list">
-                <li>
-                  <strong>City of Houston (TX)</strong> — Strategic Procurement &amp;
-                  Municipal Supply
-                </li>
-                <li>
-                  <strong>Harris County (TX)</strong> — Public Infrastructure &amp;
-                  Logistics Contractors
-                </li>
-                <li>
-                  <strong>Port Houston Industrial Contractors (TX)</strong> — TWIC Freight
-                </li>
-                <li>
-                  <strong>Village of Orland Park (IL)</strong> — Public Works &amp;
-                  Municipal Support
-                </li>
-                <li>
-                  <strong>Cook County &amp; Illinois CMS / IDOT Vendors (IL)</strong> —
-                  State Supply
-                </li>
-              </ul>
-            </div>
+            <Card className="border-t-4 border-t-emerald-600">
+              <CardHeader className="pb-2">
+                <Badge variant="emerald" className="w-fit mb-2">
+                  TEXAS &amp; ILLINOIS GOVERNMENT
+                </Badge>
+                <CardTitle>Local Municipal &amp; Public Sector Agencies</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="divide-y divide-slate-200 text-sm text-slate-600">
+                  <li className="py-2">
+                    <strong className="text-[#0D1624]">City of Houston (TX)</strong> —
+                    Strategic Procurement &amp; Municipal Supply
+                  </li>
+                  <li className="py-2">
+                    <strong className="text-[#0D1624]">Harris County (TX)</strong> —
+                    Public Infrastructure &amp; Logistics Contractors
+                  </li>
+                  <li className="py-2">
+                    <strong className="text-[#0D1624]">
+                      Port Houston Industrial Contractors (TX)
+                    </strong>{' '}
+                    — TWIC Freight
+                  </li>
+                  <li className="py-2">
+                    <strong className="text-[#0D1624]">
+                      Village of Orland Park (IL)
+                    </strong>{' '}
+                    — Public Works &amp; Municipal Support
+                  </li>
+                  <li className="py-2">
+                    <strong className="text-[#0D1624]">
+                      Cook County &amp; Illinois CMS / IDOT Vendors (IL)
+                    </strong>{' '}
+                    — State Supply
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
           </div>
 
-          <div className="client-badges-bar" aria-label="Featured Client Ecosystem">
-            <span className="partner-wordmark">AMAZON</span>
-            <span className="partner-wordmark">FEDEX</span>
-            <span className="partner-wordmark">J.B. HUNT</span>
-            <span className="partner-wordmark">BNSF RAILWAY</span>
-            <span className="partner-wordmark">UNION PACIFIC</span>
-            <span className="partner-wordmark">CITY OF HOUSTON</span>
-            <span className="partner-wordmark">COOK COUNTY / IDOT</span>
+          <div
+            className="mt-7 p-4 rounded-xl bg-slate-100 border border-slate-200 flex flex-wrap items-center justify-around gap-3"
+            aria-label="Featured Client Ecosystem"
+          >
+            {[
+              'AMAZON',
+              'FEDEX',
+              'J.B. HUNT',
+              'BNSF RAILWAY',
+              'UNION PACIFIC',
+              'CITY OF HOUSTON',
+              'COOK COUNTY / IDOT',
+            ].map((name) => (
+              <span
+                key={name}
+                className="font-extrabold text-sm tracking-wide text-slate-700 px-3.5 py-1.5 bg-white rounded-md border border-slate-200"
+              >
+                {name}
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="testimonials" className="section bg-navy text-light">
-        <div className="container">
-          <div className="section-header light">
-            <span className="kicker text-amber">CLIENT TESTIMONIALS</span>
-            <h2>What Shippers, Rail Managers &amp; Public Agencies Say</h2>
-            <p>
+      <section id="testimonials" className="py-16 bg-[#0D1624] text-white">
+        <div className="w-[92%] max-w-[1240px] mx-auto">
+          <div className="text-center max-w-[780px] mx-auto mb-10">
+            <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-amber-400 mb-2">
+              CLIENT TESTIMONIALS
+            </span>
+            <h2 className="text-3xl font-extrabold text-white mb-3">
+              What Shippers, Rail Managers &amp; Public Agencies Say
+            </h2>
+            <p className="text-slate-300">
               Verified performance across Midwest–Gulf Coast retail, intermodal ramp
               drayage, dedicated fleets, and public-sector logistics.
             </p>
-            <div className="filter-bar">
-              <button
-                type="button"
-                className={`filter-btn${filter === 'all' ? ' active' : ''}`}
-                onClick={() => setFilter('all')}
-              >
-                All Reviews ({testimonials.length})
-              </button>
-              <button
-                type="button"
-                className={`filter-btn${filter === 'retail' ? ' active' : ''}`}
-                onClick={() => setFilter('retail')}
-              >
-                Enterprise Retail
-              </button>
-              <button
-                type="button"
-                className={`filter-btn${filter === 'rail' ? ' active' : ''}`}
-                onClick={() => setFilter('rail')}
-              >
-                Rail &amp; Intermodal
-              </button>
-              <button
-                type="button"
-                className={`filter-btn${filter === 'gov' ? ' active' : ''}`}
-                onClick={() => setFilter('gov')}
-              >
-                TX &amp; IL Government
-              </button>
+
+            <div className="flex flex-wrap justify-center gap-2.5 mt-5">
+              {[
+                { key: 'all', label: `All Reviews (${testimonials.length})` },
+                { key: 'retail', label: 'Enterprise Retail' },
+                { key: 'rail', label: 'Rail & Intermodal' },
+                { key: 'gov', label: 'TX & IL Government' },
+              ].map((btn) => (
+                <button
+                  key={btn.key}
+                  type="button"
+                  onClick={() => setFilter(btn.key as 'all' | TestimonialCategory)}
+                  className={cn(
+                    'px-4 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer',
+                    filter === btn.key
+                      ? 'bg-sky-600 border-sky-600 text-white'
+                      : 'bg-white/10 border-white/20 text-white hover:bg-white/20',
+                  )}
+                >
+                  {btn.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="testimonials-grid">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {visibleTestimonials.map((item) => (
-              <article key={item.id} className="testi-card">
+              <article
+                key={item.id}
+                className="rounded-xl bg-white/5 border border-sky-300/20 p-6 flex flex-col justify-between"
+              >
                 <div>
-                  <div className="stars">
-                    &#9733;&#9733;&#9733;&#9733;&#9733; <span>{item.tag}</span>
+                  <div className="flex flex-wrap items-center gap-2 text-amber-400 font-bold text-sm mb-3">
+                    <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    <span className="text-sky-300 text-xs bg-sky-500/20 px-2.5 py-0.5 rounded-full">
+                      {item.tag}
+                    </span>
                   </div>
-                  <p>&ldquo;{item.quote}&rdquo;</p>
+                  <p className="italic text-slate-200 text-sm leading-relaxed mb-5">
+                    &ldquo;{item.quote}&rdquo;
+                  </p>
                 </div>
-                <div className="testi-author">
-                  <strong>{item.role}</strong>
-                  <span>{item.org}</span>
+                <div>
+                  <strong className="block text-sm text-white">{item.role}</strong>
+                  <span className="text-xs text-slate-400">{item.org}</span>
                 </div>
               </article>
             ))}
           </div>
 
-          <div className="testi-actions-row">
-            <button
-              type="button"
-              className="btn btn-outline-light"
-              onClick={() => setModalOpen(true)}
-            >
+          <div className="text-center mt-8">
+            <Button variant="outlineLight" onClick={() => setModalOpen(true)}>
               + Submit Client Review
-            </button>
+            </Button>
           </div>
         </div>
 
-        {modalOpen && (
-          <div
-            className="modal-backdrop"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="reviewModalTitle"
-          >
-            <div className="modal-card">
-              <button
-                type="button"
-                className="modal-close"
-                aria-label="Close modal"
-                onClick={() => setModalOpen(false)}
-              >
-                &times;
-              </button>
-              <h3 id="reviewModalTitle">Submit Client Endorsement</h3>
-              <p className="muted">
-                Share your experience shipping with ASHDEL LLC (SCAC: AKNN).
-              </p>
-              <form onSubmit={handleReviewSubmit} className="stack-form">
-                <label>
-                  Your Role / Title
-                  <input
-                    type="text"
-                    value={newRole}
-                    onChange={(e) => setNewRole(e.target.value)}
-                    placeholder="e.g., Logistics Manager"
-                    required
-                  />
-                </label>
-                <label>
-                  Company or Agency
-                  <input
-                    type="text"
-                    value={newOrg}
-                    onChange={(e) => setNewOrg(e.target.value)}
-                    placeholder="e.g., Midwest Retail Distribution"
-                    required
-                  />
-                </label>
-                <label>
-                  Freight Sector
-                  <select
-                    value={newCategory}
-                    onChange={(e) => setNewCategory(e.target.value as TestimonialCategory)}
-                  >
-                    <option value="retail">Enterprise Retail &amp; Dedicated</option>
-                    <option value="rail">Rail &amp; Intermodal Drayage</option>
-                    <option value="gov">TX &amp; IL Government / Municipal</option>
-                  </select>
-                </label>
-                <label>
-                  Testimonial
-                  <textarea
-                    rows={3}
-                    value={newQuote}
-                    onChange={(e) => setNewQuote(e.target.value)}
-                    placeholder="Describe on-time performance, ELD tracking, or dispatch communication..."
-                    required
-                  />
-                </label>
-                <button type="submit" className="btn btn-sky full-w">
-                  Publish Endorsement
-                </button>
-              </form>
+        <Dialog open={modalOpen} onOpenChange={setModalOpen}>
+          <h3 className="text-lg font-bold text-[#0D1624]">
+            Submit Client Endorsement
+          </h3>
+          <p className="text-sm text-slate-600 mt-1 mb-4">
+            Share your experience shipping with ASHDEL LLC (SCAC: AKNN).
+          </p>
+          <form onSubmit={handleReviewSubmit} className="space-y-3.5">
+            <div className="space-y-1.5">
+              <Label htmlFor="review-role">Your Role / Title</Label>
+              <Input
+                id="review-role"
+                value={newRole}
+                onChange={(e) => setNewRole(e.target.value)}
+                placeholder="e.g., Logistics Manager"
+                required
+              />
             </div>
-          </div>
-        )}
+            <div className="space-y-1.5">
+              <Label htmlFor="review-org">Company or Agency</Label>
+              <Input
+                id="review-org"
+                value={newOrg}
+                onChange={(e) => setNewOrg(e.target.value)}
+                placeholder="e.g., Midwest Retail Distribution"
+                required
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="review-sector">Freight Sector</Label>
+              <Select
+                id="review-sector"
+                value={newCategory}
+                onChange={(e) => setNewCategory(e.target.value as TestimonialCategory)}
+              >
+                <option value="retail">Enterprise Retail &amp; Dedicated</option>
+                <option value="rail">Rail &amp; Intermodal Drayage</option>
+                <option value="gov">TX &amp; IL Government / Municipal</option>
+              </Select>
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="review-quote">Testimonial</Label>
+              <Textarea
+                id="review-quote"
+                rows={3}
+                value={newQuote}
+                onChange={(e) => setNewQuote(e.target.value)}
+                placeholder="Describe on-time performance, ELD tracking, or dispatch communication..."
+                required
+              />
+            </div>
+            <Button type="submit" className="w-full">
+              Publish Endorsement
+            </Button>
+          </form>
+        </Dialog>
       </section>
     </>
   )
