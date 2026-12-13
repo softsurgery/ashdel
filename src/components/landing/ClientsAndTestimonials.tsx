@@ -130,7 +130,7 @@ export function ClientsAndTestimonials() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card className="border-t-4 border-t-sky-600">
+            <Card>
               <CardHeader className="pb-2">
                 <Badge className="w-fit mb-2">ENTERPRISE RETAIL &amp; CARRIERS</Badge>
                 <CardTitle>National Shippers &amp; Prime Partners</CardTitle>
@@ -159,7 +159,7 @@ export function ClientsAndTestimonials() {
               </CardContent>
             </Card>
 
-            <Card className="border-t-4 border-t-amber-600">
+            <Card>
               <CardHeader className="pb-2">
                 <Badge variant="amber" className="w-fit mb-2">
                   CLASS I RAILROADS &amp; INTERMODAL
@@ -190,7 +190,7 @@ export function ClientsAndTestimonials() {
               </CardContent>
             </Card>
 
-            <Card className="border-t-4 border-t-emerald-600">
+            <Card>
               <CardHeader className="pb-2">
                 <Badge variant="emerald" className="w-fit mb-2">
                   TEXAS &amp; ILLINOIS GOVERNMENT
@@ -296,7 +296,7 @@ export function ClientsAndTestimonials() {
             {visibleTestimonials.map((item) => (
               <article
                 key={item.id}
-                className="rounded-xl bg-white/5 border border-sky-300/20 p-6 flex flex-col justify-between"
+                className="rounded-xl bg-white/5 border border-white/10 p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2 text-amber-400 font-bold text-sm mb-3">

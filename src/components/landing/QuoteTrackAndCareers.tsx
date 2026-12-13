@@ -89,7 +89,7 @@ export function QuoteTrackAndCareers() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
-            <Card className="border-t-4 border-t-sky-600">
+            <Card>
               <CardHeader className="pb-3">
                 <CardTitle>Instant Freight Rate Estimator</CardTitle>
                 <CardDescription>
@@ -189,7 +189,7 @@ export function QuoteTrackAndCareers() {
               </CardContent>
             </Card>
 
-            <Card className="border-t-4 border-t-emerald-600">
+            <Card>
               <CardHeader className="pb-3">
                 <CardTitle>Live ELD Shipment &amp; ePOD Tracker</CardTitle>
                 <CardDescription>
@@ -255,7 +255,7 @@ export function QuoteTrackAndCareers() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
-            <Card className="border-t-4 border-t-emerald-600">
+            <Card>
               <CardHeader className="pb-2">
                 <CardTitle>Why Professional Drivers Choose ASHDEL LLC</CardTitle>
               </CardHeader>
@@ -286,7 +286,7 @@ export function QuoteTrackAndCareers() {
               </CardContent>
             </Card>
 
-            <Card className="border-t-4 border-t-amber-600">
+            <Card>
               <CardHeader className="pb-3">
                 <CardTitle>Driver Pre-Qualification Form</CardTitle>
                 <CardDescription>

@@ -14,7 +14,7 @@ export function TermsAndFooter() {
             </h2>
           </div>
 
-          <div className="rounded-xl bg-white border border-slate-200 border-l-4 border-l-[#0D1624] p-7 shadow-xs space-y-3.5 text-sm text-slate-600">
+          <div className="rounded-xl bg-white border border-slate-200 p-7 shadow-xs space-y-3.5 text-sm text-slate-600">
             <p>
               <strong className="text-[#0D1624]">
                 1. Scope of Authority &amp; Service Exclusions:

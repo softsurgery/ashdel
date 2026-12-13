@@ -22,7 +22,7 @@ export function AboutAndServices() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card className="border-t-4 border-t-[#0D1624]">
+            <Card>
               <CardHeader className="pb-2">
                 <CardTitle>Midwest Headquarters</CardTitle>
               </CardHeader>
@@ -37,7 +37,7 @@ export function AboutAndServices() {
               </CardContent>
             </Card>
 
-            <Card className="border-t-4 border-t-sky-600">
+            <Card>
               <CardHeader className="pb-2">
                 <CardTitle>Gulf Coast Terminal &amp; Yard</CardTitle>
               </CardHeader>
@@ -52,7 +52,7 @@ export function AboutAndServices() {
               </CardContent>
             </Card>
 
-            <Card className="border-t-4 border-t-emerald-600">
+            <Card>
               <CardHeader className="pb-2">
                 <CardTitle>Executive Leadership &amp; Governance</CardTitle>
               </CardHeader>
@@ -87,7 +87,7 @@ export function AboutAndServices() {
               </div>
             </div>
 
-            <Card className="border-t-4 border-t-[#1B4965]">
+            <Card>
               <CardHeader className="pb-2">
                 <CardTitle>Compliance, Insurance &amp; Fleet Profile</CardTitle>
               </CardHeader>
@@ -140,32 +140,28 @@ export function AboutAndServices() {
                 tag: 'MODE 01',
                 title: "53' Dry Van Full Truckload",
                 desc: '48-state enclosed FTL for Retail, CPG, Big-Box Distribution Centers, Paper Rolls, Corrugated Packaging, and Forestry Products.',
-                border: 'border-t-sky-600',
                 tagColor: 'text-sky-600',
               },
               {
                 tag: 'MODE 02',
                 title: 'Drop-and-Hook Trailer Pools',
                 desc: "Pre-staged 53' dry van pools, power-only trailer repositioning, and rapid dock turns backed by $50,000 Trailer Interchange coverage.",
-                border: 'border-t-indigo-700',
                 tagColor: 'text-indigo-700',
               },
               {
                 tag: 'MODE 03',
                 title: 'Intermodal & Rail Drayage',
                 desc: "53' domestic container drayage across Chicago and Houston rail ramps with active UIIA interchange credentials and 12 TWIC drivers.",
-                border: 'border-t-emerald-600',
                 tagColor: 'text-emerald-600',
               },
               {
                 tag: 'MODE 04',
                 title: 'Dedicated & Partner 3PL',
                 desc: 'Dedicated contract fleets (2,500+ mi/wk floor), JIT milk runs, and liftgate delivery—plus partner 3PL dispatch (in-house Q3/Q4 2027).',
-                border: 'border-t-amber-600',
                 tagColor: 'text-amber-600',
               },
             ].map((service) => (
-              <Card key={service.tag} className={`border-t-4 ${service.border}`}>
+              <Card key={service.tag}>
                 <CardHeader className="pb-2">
                   <span
                     className={`text-[11px] font-extrabold tracking-widest ${service.tagColor}`}
@@ -181,7 +177,7 @@ export function AboutAndServices() {
             ))}
           </div>
 
-          <div className="mt-7 rounded-xl bg-white border border-slate-200 border-l-4 border-l-amber-600 p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+          <div className="mt-7 rounded-xl bg-white border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
             <div className="max-w-3xl">
               <strong className="text-[#0D1624] block mb-1">
                 Transparent Scope &amp; Brokerage Roadmap:

@@ -67,7 +67,7 @@ export function HeroAndModes() {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#0D1624]/85 border border-sky-300/30 p-6 backdrop-blur-md shadow-2xl">
+          <div className="rounded-2xl bg-[#0D1624]/85 border border-white/15 p-6 backdrop-blur-md shadow-2xl">
             <div className="flex items-center justify-between mb-3.5">
               <h3 className="text-xs font-bold uppercase tracking-widest text-sky-300">
                 Verified Carrier Metrics
@@ -79,7 +79,7 @@ export function HeroAndModes() {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-white/5 p-3.5 border-t-4 border-sky-500">
+              <div className="rounded-xl bg-white/5 p-3.5 border border-white/10">
                 <span className="block text-2xl font-extrabold text-white leading-tight">
                   14
                 </span>
@@ -91,7 +91,7 @@ export function HeroAndModes() {
                 </span>
               </div>
 
-              <div className="rounded-xl bg-white/5 p-3.5 border-t-4 border-emerald-500">
+              <div className="rounded-xl bg-white/5 p-3.5 border border-white/10">
                 <span className="block text-2xl font-extrabold text-white leading-tight">
                   23
                 </span>
@@ -103,7 +103,7 @@ export function HeroAndModes() {
                 </span>
               </div>
 
-              <div className="rounded-xl bg-white/5 p-3.5 border-t-4 border-amber-500">
+              <div className="rounded-xl bg-white/5 p-3.5 border border-white/10">
                 <span className="block text-2xl font-extrabold text-white leading-tight">
                   +25
                 </span>
@@ -115,7 +115,7 @@ export function HeroAndModes() {
                 </span>
               </div>
 
-              <div className="rounded-xl bg-white/5 p-3.5 border-t-4 border-indigo-400">
+              <div className="rounded-xl bg-white/5 p-3.5 border border-white/10">
                 <span className="block text-2xl font-extrabold text-white leading-tight">
                   $2M
                 </span>
@@ -145,7 +145,6 @@ export function HeroAndModes() {
               tag: 'MODE 01',
               title: "53' Dry Van FTL",
               desc: '48-state enclosed truckload for retail, CPG & packaging lanes.',
-              border: 'border-b-sky-500',
               iconBg: 'bg-sky-500/20 text-sky-300',
               Icon: Truck,
             },
@@ -153,7 +152,6 @@ export function HeroAndModes() {
               tag: 'MODE 02',
               title: 'Drop-and-Hook Pools',
               desc: 'Pre-staged trailer pools & power-only rapid dock turns.',
-              border: 'border-b-indigo-400',
               iconBg: 'bg-indigo-400/20 text-indigo-200',
               Icon: Container,
             },
@@ -161,7 +159,6 @@ export function HeroAndModes() {
               tag: 'MODE 03',
               title: 'Intermodal Rail Drayage',
               desc: 'UIIA Chicago & Houston ramp drayage with 12 TWIC drivers.',
-              border: 'border-b-emerald-400',
               iconBg: 'bg-emerald-500/20 text-emerald-300',
               Icon: TrainFront,
             },
@@ -169,18 +166,14 @@ export function HeroAndModes() {
               tag: 'MODE 04',
               title: 'Dedicated Contract Carriage',
               desc: '2,500+ mi/wk dedicated fleets & partner 3PL surge.',
-              border: 'border-b-amber-400',
               iconBg: 'bg-amber-500/20 text-amber-200',
               Icon: ShieldCheck,
             },
-          ].map(({ tag, title, desc, border, iconBg, Icon }) => (
+          ].map(({ tag, title, desc, iconBg, Icon }) => (
             <a
               key={tag}
               href="#services"
-              className={cn(
-                'rounded-xl bg-[#132033] text-white p-4.5 border border-white/10 border-b-4 shadow-xl transition-transform hover:-translate-y-1 flex flex-col gap-2',
-                border,
-              )}
+              className="rounded-xl bg-[#132033] text-white p-4.5 border border-white/10 shadow-xl transition-transform hover:-translate-y-1 flex flex-col gap-2"
             >
               <div className="flex items-center justify-between">
                 <span
