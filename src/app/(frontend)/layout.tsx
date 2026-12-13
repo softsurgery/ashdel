@@ -1,16 +1,16 @@
 import React from 'react'
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
+import { DM_Sans, Space_Grotesk } from 'next/font/google'
 import './styles.css'
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-sans-body',
   display: 'swap',
 })
 
-const jakarta = Plus_Jakarta_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  variable: '--font-jakarta',
+  variable: '--font-space-grotesk',
   display: 'swap',
 })
 
@@ -24,7 +24,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
 
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${dmSans.variable} ${spaceGrotesk.variable}`}>
       <body suppressHydrationWarning>{children}</body>
     </html>
   )
