@@ -1,5 +1,5 @@
 import React from 'react'
-import { Container, ShieldCheck, TrainFront, Truck } from 'lucide-react'
+import { AlertTriangle, Container, ShieldCheck, TrainFront, Truck } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -171,12 +171,18 @@ export function HeroAndModes() {
 
             <div
               data-gsap="hero-notice"
-              className="mt-3.5 rounded-lg bg-amber-500/15 border-l-4 border-amber-500 px-3.5 py-2.5 text-xs text-amber-100 leading-relaxed"
+              className="mt-3.5 rounded-lg bg-amber-500/15 px-3.5 py-2.5 text-xs text-amber-100 leading-relaxed flex items-start gap-2.5"
             >
-              <strong>Service Scope Notice:</strong> Dry Van, Intermodal &amp; Dedicated
-              Asset Carrier (No Refrigerated / Cold-Chain). Freight Brokerage &amp; 3PL
-              Dispatch supported via vetted partners today; launching in-house{' '}
-              <strong>Q3/Q4 2027</strong>.
+              <AlertTriangle
+                className="h-4 w-4 text-amber-400 shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <div>
+                <strong>Service Scope Notice:</strong> Dry Van, Intermodal &amp; Dedicated
+                Asset Carrier (No Refrigerated / Cold-Chain). Freight Brokerage &amp; 3PL
+                Dispatch supported via vetted partners today; launching in-house{' '}
+                <strong>Q3/Q4 2027</strong>.
+              </div>
             </div>
           </div>
         </div>
