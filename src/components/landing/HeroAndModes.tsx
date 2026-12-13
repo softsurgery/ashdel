@@ -13,6 +13,7 @@ export function HeroAndModes() {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
+          data-gsap="hero-bg"
           src="/images/trucks.png"
           alt="ASHDEL LLC Class 8 sleeper tractors and 53-foot dry van trailers"
           className="absolute inset-0 w-full h-full object-cover object-[center_55%] opacity-25 pointer-events-none"
@@ -28,15 +29,26 @@ export function HeroAndModes() {
         <div className="relative z-10 w-[92%] max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-9 items-center">
           <div>
             <div className="flex flex-wrap gap-2.5 mb-4">
-              <Badge variant="outlineEmerald">0% FMCSA Crash Rating</Badge>
-              <Badge variant="outlineAmber">48 Contiguous States + D.C.</Badge>
-              <Badge variant="outlineSky">SCAC: AKNN</Badge>
+              <Badge data-gsap="hero-badge" variant="outlineEmerald">
+                0% FMCSA Crash Rating
+              </Badge>
+              <Badge data-gsap="hero-badge" variant="outlineAmber">
+                48 Contiguous States + D.C.
+              </Badge>
+              <Badge data-gsap="hero-badge" variant="outlineSky">
+                SCAC: AKNN
+              </Badge>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.7rem] font-extrabold leading-[1.14] tracking-tight mb-4">
-              Asset-Based Freight Execution.{' '}
-              <span className="text-sky-300">Moving Forward Together.</span>
+            <h1
+              data-gsap="hero-title"
+              className="text-3xl sm:text-4xl lg:text-[2.7rem] font-extrabold leading-[1.14] tracking-tight mb-4"
+            >
+              Asset-Based Freight Execution.
             </h1>
-            <p className="text-base sm:text-[1.05rem] text-slate-300 mb-6 max-w-[620px] leading-relaxed">
+            <p
+              data-gsap="hero-copy"
+              className="text-base sm:text-[1.05rem] text-slate-300 mb-6 max-w-[620px] leading-relaxed"
+            >
               Anchored by hubs in <strong className="text-white">Orland Park, IL</strong>{' '}
               and <strong className="text-white">Houston, TX</strong>, ASHDEL LLC delivers
               high-velocity <strong className="text-white">53&apos; Dry Van Full Truckload</strong>,{' '}
@@ -47,18 +59,21 @@ export function HeroAndModes() {
             </p>
             <div className="flex flex-wrap gap-3.5">
               <a
+                data-gsap="hero-cta"
                 href="#quote-track"
                 className={buttonVariants({ variant: 'default', size: 'lg' })}
               >
                 Get Instant Lane Quote
               </a>
               <a
+                data-gsap="hero-cta"
                 href="#quote-track"
                 className={buttonVariants({ variant: 'outlineLight', size: 'lg' })}
               >
                 Track Shipment
               </a>
               <a
+                data-gsap="hero-cta"
                 href="#clients"
                 className={buttonVariants({ variant: 'outlineLight', size: 'lg' })}
               >
@@ -67,20 +82,25 @@ export function HeroAndModes() {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#0D1624]/85 border border-white/15 p-6 backdrop-blur-md shadow-2xl">
+          <div
+            data-gsap="hero-metrics"
+            className="rounded-2xl bg-[#0D1624]/85 border border-white/15 p-6 backdrop-blur-md shadow-2xl"
+          >
             <div className="flex items-center justify-between mb-3.5">
               <h3 className="text-xs font-bold uppercase tracking-widest text-sky-300">
                 Verified Carrier Metrics
               </h3>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-300">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-                ELD ACTIVE
-              </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-white/5 p-3.5 border border-white/10">
-                <span className="block text-2xl font-extrabold text-white leading-tight">
+              <div
+                data-gsap="hero-metric-card"
+                className="rounded-xl bg-white/5 p-3.5 border border-white/10"
+              >
+                <span
+                  data-gsap-count="14"
+                  className="block text-2xl font-extrabold text-white leading-tight"
+                >
                   14
                 </span>
                 <span className="block text-xs font-bold text-sky-300 mt-0.5">
@@ -91,8 +111,14 @@ export function HeroAndModes() {
                 </span>
               </div>
 
-              <div className="rounded-xl bg-white/5 p-3.5 border border-white/10">
-                <span className="block text-2xl font-extrabold text-white leading-tight">
+              <div
+                data-gsap="hero-metric-card"
+                className="rounded-xl bg-white/5 p-3.5 border border-white/10"
+              >
+                <span
+                  data-gsap-count="23"
+                  className="block text-2xl font-extrabold text-white leading-tight"
+                >
                   23
                 </span>
                 <span className="block text-xs font-bold text-sky-300 mt-0.5">
@@ -103,8 +129,15 @@ export function HeroAndModes() {
                 </span>
               </div>
 
-              <div className="rounded-xl bg-white/5 p-3.5 border border-white/10">
-                <span className="block text-2xl font-extrabold text-white leading-tight">
+              <div
+                data-gsap="hero-metric-card"
+                className="rounded-xl bg-white/5 p-3.5 border border-white/10"
+              >
+                <span
+                  data-gsap-count="25"
+                  data-gsap-prefix="+"
+                  className="block text-2xl font-extrabold text-white leading-tight"
+                >
                   +25
                 </span>
                 <span className="block text-xs font-bold text-sky-300 mt-0.5">
@@ -115,8 +148,16 @@ export function HeroAndModes() {
                 </span>
               </div>
 
-              <div className="rounded-xl bg-white/5 p-3.5 border border-white/10">
-                <span className="block text-2xl font-extrabold text-white leading-tight">
+              <div
+                data-gsap="hero-metric-card"
+                className="rounded-xl bg-white/5 p-3.5 border border-white/10"
+              >
+                <span
+                  data-gsap-count="2"
+                  data-gsap-prefix="$"
+                  data-gsap-suffix="M"
+                  className="block text-2xl font-extrabold text-white leading-tight"
+                >
                   $2M
                 </span>
                 <span className="block text-xs font-bold text-sky-300 mt-0.5">
@@ -128,7 +169,10 @@ export function HeroAndModes() {
               </div>
             </div>
 
-            <div className="mt-3.5 rounded-lg bg-amber-500/15 border-l-4 border-amber-500 px-3.5 py-2.5 text-xs text-amber-100 leading-relaxed">
+            <div
+              data-gsap="hero-notice"
+              className="mt-3.5 rounded-lg bg-amber-500/15 border-l-4 border-amber-500 px-3.5 py-2.5 text-xs text-amber-100 leading-relaxed"
+            >
               <strong>Service Scope Notice:</strong> Dry Van, Intermodal &amp; Dedicated
               Asset Carrier (No Refrigerated / Cold-Chain). Freight Brokerage &amp; 3PL
               Dispatch supported via vetted partners today; launching in-house{' '}
@@ -139,7 +183,10 @@ export function HeroAndModes() {
       </section>
 
       <div className="relative z-20 -mt-11 mb-4">
-        <div className="w-[92%] max-w-[1240px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div
+          data-gsap-group="mode-cards"
+          className="w-[92%] max-w-[1240px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+        >
           {[
             {
               tag: 'MODE 01',
@@ -172,6 +219,7 @@ export function HeroAndModes() {
           ].map(({ tag, title, desc, iconBg, Icon }) => (
             <a
               key={tag}
+              data-gsap="mode-card"
               href="#services"
               className="rounded-xl bg-[#132033] text-white p-4.5 border border-white/10 shadow-xl transition-transform hover:-translate-y-1 flex flex-col gap-2"
             >

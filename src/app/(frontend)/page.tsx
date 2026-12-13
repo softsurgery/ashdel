@@ -5,10 +5,11 @@ import { AboutAndServices } from '@/components/landing/AboutAndServices'
 import { ClientsAndTestimonials } from '@/components/landing/ClientsAndTestimonials'
 import { QuoteTrackAndCareers } from '@/components/landing/QuoteTrackAndCareers'
 import { TermsAndFooter } from '@/components/landing/TermsAndFooter'
+import { LandingAnimations } from '@/components/landing/LandingAnimations'
 
 export default function HomePage() {
   return (
-    <>
+    <LandingAnimations>
       <TopHeader />
       <main>
         <HeroAndModes />
@@ -17,6 +18,6 @@ export default function HomePage() {
         <QuoteTrackAndCareers />
         <TermsAndFooter />
       </main>
-    </>
+    </LandingAnimations>
   )
 }

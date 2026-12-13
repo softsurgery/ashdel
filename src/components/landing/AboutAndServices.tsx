@@ -7,7 +7,10 @@ export function AboutAndServices() {
     <>
       <section id="about" className="py-16">
         <div className="w-[92%] max-w-[1240px] mx-auto">
-          <div className="text-center max-w-[780px] mx-auto mb-10">
+          <div
+            data-gsap="section-header"
+            className="text-center max-w-[780px] mx-auto mb-10"
+          >
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 mb-2">
               ABOUT ASHDEL LLC
             </span>
@@ -21,8 +24,11 @@ export function AboutAndServices() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card>
+          <div
+            data-gsap-group="stagger"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
+            <Card data-gsap="slide-right">
               <CardHeader className="pb-2">
                 <CardTitle>Midwest Headquarters</CardTitle>
               </CardHeader>
@@ -37,7 +43,7 @@ export function AboutAndServices() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card data-gsap="slide-right">
               <CardHeader className="pb-2">
                 <CardTitle>Gulf Coast Terminal &amp; Yard</CardTitle>
               </CardHeader>
@@ -52,7 +58,7 @@ export function AboutAndServices() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card data-gsap="slide-right">
               <CardHeader className="pb-2">
                 <CardTitle>Executive Leadership &amp; Governance</CardTitle>
               </CardHeader>
@@ -68,8 +74,14 @@ export function AboutAndServices() {
             </Card>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-6 mt-7 items-stretch">
-            <div className="relative rounded-xl overflow-hidden border border-slate-200 bg-[#0D1624] min-h-[280px]">
+          <div
+            data-gsap-group="split"
+            className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-6 mt-7 items-stretch"
+          >
+            <div
+              data-gsap="slide-left"
+              className="relative rounded-xl overflow-hidden border border-slate-200 bg-[#0D1624] min-h-[280px]"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/trucks.png"
@@ -87,7 +99,7 @@ export function AboutAndServices() {
               </div>
             </div>
 
-            <Card>
+            <Card data-gsap="slide-right">
               <CardHeader className="pb-2">
                 <CardTitle>Compliance, Insurance &amp; Fleet Profile</CardTitle>
               </CardHeader>
@@ -104,7 +116,7 @@ export function AboutAndServices() {
                       ['Trailer Interchange', '$50,000 Active Coverage'],
                       ['Driver Credentials', '23 CDL-A (12 TWIC, 6 H/X, 6 N/T)'],
                     ].map(([label, val]) => (
-                      <TableRow key={label}>
+                      <TableRow key={label} data-gsap="table-row">
                         <TableCell className="text-slate-600">{label}</TableCell>
                         <TableCell className="text-right font-bold text-[#0D1624]">
                           {val}
@@ -121,7 +133,10 @@ export function AboutAndServices() {
 
       <section id="services" className="py-16 bg-slate-100">
         <div className="w-[92%] max-w-[1240px] mx-auto">
-          <div className="text-center max-w-[780px] mx-auto mb-10">
+          <div
+            data-gsap="section-header"
+            className="text-center max-w-[780px] mx-auto mb-10"
+          >
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-amber-600 mb-2">
               CORE FREIGHT SOLUTIONS
             </span>
@@ -134,7 +149,10 @@ export function AboutAndServices() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div
+            data-gsap-group="stagger"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          >
             {[
               {
                 tag: 'MODE 01',
@@ -161,7 +179,7 @@ export function AboutAndServices() {
                 tagColor: 'text-amber-600',
               },
             ].map((service) => (
-              <Card key={service.tag}>
+              <Card key={service.tag} data-gsap="stagger-item">
                 <CardHeader className="pb-2">
                   <span
                     className={`text-[11px] font-extrabold tracking-widest ${service.tagColor}`}
@@ -177,7 +195,10 @@ export function AboutAndServices() {
             ))}
           </div>
 
-          <div className="mt-7 rounded-xl bg-white border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+          <div
+            data-gsap="reveal"
+            className="mt-7 rounded-xl bg-white border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs"
+          >
             <div className="max-w-3xl">
               <strong className="text-[#0D1624] block mb-1">
                 Transparent Scope &amp; Brokerage Roadmap:

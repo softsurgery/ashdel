@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { gsap, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 
 type TestimonialCategory = 'retail' | 'rail' | 'gov'
@@ -78,6 +79,29 @@ export function ClientsAndTestimonials() {
   const [newOrg, setNewOrg] = useState('')
   const [newCategory, setNewCategory] = useState<TestimonialCategory>('retail')
   const [newQuote, setNewQuote] = useState('')
+  const testimonialsGridRef = useRef<HTMLDivElement>(null)
+  const hasMountedFilterRef = useRef(false)
+
+  useGSAP(
+    () => {
+      if (!hasMountedFilterRef.current) {
+        hasMountedFilterRef.current = true
+        return
+      }
+      const mm = gsap.matchMedia()
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('[data-gsap="stagger-item"]', {
+          y: 20,
+          opacity: 0,
+          duration: 0.45,
+          stagger: 0.07,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        })
+      })
+    },
+    { scope: testimonialsGridRef, dependencies: [filter, testimonials.length] },
+  )
 
   const visibleTestimonials =
     filter === 'all'
@@ -116,7 +140,10 @@ export function ClientsAndTestimonials() {
     <>
       <section id="clients" className="py-16">
         <div className="w-[92%] max-w-[1240px] mx-auto">
-          <div className="text-center max-w-[780px] mx-auto mb-10">
+          <div
+            data-gsap="section-header"
+            className="text-center max-w-[780px] mx-auto mb-10"
+          >
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 mb-2">
               OUR CLIENTS &amp; NETWORK PARTNERS
             </span>
@@ -129,8 +156,11 @@ export function ClientsAndTestimonials() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card>
+          <div
+            data-gsap-group="stagger"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
+            <Card data-gsap="stagger-item">
               <CardHeader className="pb-2">
                 <Badge className="w-fit mb-2">ENTERPRISE RETAIL &amp; CARRIERS</Badge>
                 <CardTitle>National Shippers &amp; Prime Partners</CardTitle>
@@ -159,7 +189,7 @@ export function ClientsAndTestimonials() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card data-gsap="stagger-item">
               <CardHeader className="pb-2">
                 <Badge variant="amber" className="w-fit mb-2">
                   CLASS I RAILROADS &amp; INTERMODAL
@@ -190,7 +220,7 @@ export function ClientsAndTestimonials() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card data-gsap="stagger-item">
               <CardHeader className="pb-2">
                 <Badge variant="emerald" className="w-fit mb-2">
                   TEXAS &amp; ILLINOIS GOVERNMENT
@@ -231,6 +261,7 @@ export function ClientsAndTestimonials() {
           </div>
 
           <div
+            data-gsap-group="pop"
             className="mt-7 p-4 rounded-xl bg-slate-100 border border-slate-200 flex flex-wrap items-center justify-around gap-3"
             aria-label="Featured Client Ecosystem"
           >
@@ -245,6 +276,7 @@ export function ClientsAndTestimonials() {
             ].map((name) => (
               <span
                 key={name}
+                data-gsap="pop-item"
                 className="font-extrabold text-sm tracking-wide text-slate-700 px-3.5 py-1.5 bg-white rounded-md border border-slate-200"
               >
                 {name}
@@ -256,7 +288,10 @@ export function ClientsAndTestimonials() {
 
       <section id="testimonials" className="py-16 bg-[#0D1624] text-white">
         <div className="w-[92%] max-w-[1240px] mx-auto">
-          <div className="text-center max-w-[780px] mx-auto mb-10">
+          <div
+            data-gsap="section-header"
+            className="text-center max-w-[780px] mx-auto mb-10"
+          >
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-amber-400 mb-2">
               CLIENT TESTIMONIALS
             </span>
@@ -292,10 +327,15 @@ export function ClientsAndTestimonials() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div
+            ref={testimonialsGridRef}
+            data-gsap-group="stagger"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+          >
             {visibleTestimonials.map((item) => (
               <article
                 key={item.id}
+                data-gsap="stagger-item"
                 className="rounded-xl bg-white/5 border border-white/10 p-6 flex flex-col justify-between"
               >
                 <div>

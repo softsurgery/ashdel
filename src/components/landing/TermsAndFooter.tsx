@@ -5,7 +5,10 @@ export function TermsAndFooter() {
     <>
       <section id="terms" className="py-16 bg-slate-100">
         <div className="w-[92%] max-w-[1240px] mx-auto">
-          <div className="text-center max-w-[780px] mx-auto mb-10">
+          <div
+            data-gsap="section-header"
+            className="text-center max-w-[780px] mx-auto mb-10"
+          >
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-[#0D1624] mb-2">
               LEGAL &amp; COMMERCIAL GOVERNANCE
             </span>
@@ -14,7 +17,10 @@ export function TermsAndFooter() {
             </h2>
           </div>
 
-          <div className="rounded-xl bg-white border border-slate-200 p-7 shadow-xs space-y-3.5 text-sm text-slate-600">
+          <div
+            data-gsap="reveal"
+            className="rounded-xl bg-white border border-slate-200 p-7 shadow-xs space-y-3.5 text-sm text-slate-600"
+          >
             <p>
               <strong className="text-[#0D1624]">
                 1. Scope of Authority &amp; Service Exclusions:
@@ -59,8 +65,11 @@ export function TermsAndFooter() {
       </section>
 
       <footer className="bg-[#0D1624] text-slate-300 py-12 text-sm border-t-4 border-sky-600">
-        <div className="w-[92%] max-w-[1240px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="space-y-2">
+        <div
+          data-gsap-group="stagger"
+          className="w-[92%] max-w-[1240px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-8"
+        >
+          <div data-gsap="stagger-item" className="space-y-2">
             <h4 className="text-white font-bold text-base">
               ASHDEL LLC &bull; ASHDELFLEET.COM
             </h4>
@@ -74,7 +83,7 @@ export function TermsAndFooter() {
             </p>
           </div>
 
-          <div className="space-y-2">
+          <div data-gsap="stagger-item" className="space-y-2">
             <h4 className="text-white font-bold text-base">Direct Department Lines</h4>
             <p>
               Business Operations: <strong className="text-white">(708) 949-1026</strong>
@@ -87,7 +96,7 @@ export function TermsAndFooter() {
             </p>
           </div>
 
-          <div className="space-y-2">
+          <div data-gsap="stagger-item" className="space-y-2">
             <h4 className="text-white font-bold text-base">Quick Navigation</h4>
             <p className="leading-relaxed">
               <a href="#about" className="text-sky-300 hover:underline">

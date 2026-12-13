@@ -75,7 +75,10 @@ export function QuoteTrackAndCareers() {
     <>
       <section id="quote-track" className="py-16">
         <div className="w-[92%] max-w-[1240px] mx-auto">
-          <div className="text-center max-w-[780px] mx-auto mb-10">
+          <div
+            data-gsap="section-header"
+            className="text-center max-w-[780px] mx-auto mb-10"
+          >
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 mb-2">
               DIGITAL DISPATCH TOOLS
             </span>
@@ -88,8 +91,11 @@ export function QuoteTrackAndCareers() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
-            <Card>
+          <div
+            data-gsap-group="split"
+            className="grid grid-cols-1 lg:grid-cols-2 gap-7"
+          >
+            <Card data-gsap="slide-left">
               <CardHeader className="pb-3">
                 <CardTitle>Instant Freight Rate Estimator</CardTitle>
                 <CardDescription>
@@ -189,7 +195,7 @@ export function QuoteTrackAndCareers() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card data-gsap="slide-right">
               <CardHeader className="pb-3">
                 <CardTitle>Live ELD Shipment &amp; ePOD Tracker</CardTitle>
                 <CardDescription>
@@ -241,7 +247,10 @@ export function QuoteTrackAndCareers() {
 
       <section id="careers" className="py-16 bg-slate-50">
         <div className="w-[92%] max-w-[1240px] mx-auto">
-          <div className="text-center max-w-[780px] mx-auto mb-10">
+          <div
+            data-gsap="section-header"
+            className="text-center max-w-[780px] mx-auto mb-10"
+          >
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-emerald-600 mb-2">
               DRIVE WITH US
             </span>
@@ -254,8 +263,11 @@ export function QuoteTrackAndCareers() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
-            <Card>
+          <div
+            data-gsap-group="split"
+            className="grid grid-cols-1 lg:grid-cols-2 gap-7"
+          >
+            <Card data-gsap="slide-left">
               <CardHeader className="pb-2">
                 <CardTitle>Why Professional Drivers Choose ASHDEL LLC</CardTitle>
               </CardHeader>
@@ -286,7 +298,7 @@ export function QuoteTrackAndCareers() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card data-gsap="slide-right">
               <CardHeader className="pb-3">
                 <CardTitle>Driver Pre-Qualification Form</CardTitle>
                 <CardDescription>

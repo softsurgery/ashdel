@@ -16,7 +16,10 @@ export function TopHeader() {
 
   return (
     <>
-      <div className="bg-[#0D1624] text-slate-200 text-xs py-2 border-b border-white/10">
+      <div
+        data-gsap="header-bar"
+        className="bg-[#0D1624] text-slate-200 text-xs py-2 border-b border-white/10"
+      >
         <div className="w-[92%] max-w-[1240px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="navy">USDOT #3628487</Badge>
@@ -43,46 +46,22 @@ export function TopHeader() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+      <header
+        data-gsap="header-bar"
+        className="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200"
+      >
         <div className="w-[92%] max-w-[1240px] mx-auto flex items-center justify-between py-2.5 relative">
           <a
             href="#home"
-            className="flex items-center gap-3 no-underline"
+            className="flex items-center no-underline"
             onClick={closeMenu}
           >
-            <svg
-              className="w-10 h-10 shrink-0"
-              viewBox="0 0 48 48"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M24 3L6 10V23C6 34.5 13.7 43.2 24 46C34.3 43.2 42 34.5 42 23V10L24 3Z"
-                fill="#0D1624"
-                stroke="#0284C7"
-                strokeWidth="2.5"
-              />
-              <path
-                d="M24 8L11 13.2V23C11 31.4 16.5 38.1 24 40.5C31.5 38.1 37 31.4 37 23V13.2L24 8Z"
-                fill="#1B4965"
-              />
-              <path d="M16 28L24 14L32 28H27.8L24 21L20.2 28H16Z" fill="#7DD3FC" />
-              <rect x="19" y="29.5" width="10" height="2.5" rx="1" fill="#FBBF24" />
-            </svg>
-            <div>
-              <div className="flex items-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/logo.png"
-                  alt="ASHDEL LLC"
-                  className="h-7 w-auto object-contain"
-                />
-              </div>
-              <span className="block text-[10px] font-extrabold text-sky-600 tracking-widest mt-0.5">
-                MOVING FORWARD TOGETHER
-              </span>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo.png"
+              alt="ASHDEL LLC"
+              className="h-10 sm:h-11 w-auto object-contain"
+            />
           </a>
 
           <button
