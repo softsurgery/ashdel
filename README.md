@@ -1,67 +1,87 @@
-# Payload Blank Template
+# ASHDEL LLC (`ASHDELFLEET.COM`)
 
-This template comes configured with the bare minimum to get started on anything you need.
+Asset-based 48-state truckload, drop-and-hook, intermodal rail drayage, and dedicated contract carriage web application built with **Next.js 16**, **Payload CMS 3**, **PostgreSQL**, **Tailwind CSS v4**, **shadcn/ui**, and **GSAP**.
 
-## Quick start
+## Tech Stack
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+- **Framework:** Next.js 16 (App Router, React 19, TypeScript)
+- **CMS & Database:** Payload CMS 3 (`@payloadcms/db-postgres`) + PostgreSQL
+- **Styling & UI:** Tailwind CSS v4, shadcn/ui (`new-york` style), `next-themes` (Light / Dark / System mode)
+- **Typography:** `Space Grotesk` (headings) and `DM Sans` (body) via `next/font/google`
+- **Animations:** GSAP + `@gsap/react` + `ScrollTrigger` (splash screen, hero parallax, stat counters, scroll reveals, and infinite client logo carousel)
 
-## Quick Start - local setup
+## Features
 
-To spin up this template locally, follow these steps:
+- **Branded Splash Screen & GSAP Choreography:** Full-screen `#0D1624` splash screen with smooth curtain-up handoff into the Hero section, scroll-scrubbed hero background parallax, animated metric counters, directional split reveals, and `prefers-reduced-motion` support.
+- **Dark Mode (`next-themes` + shadcn/ui):** `ModeToggle` dropdown (`Light`, `Dark`, `System`) in the sticky header with 300ms CSS color/background/border transitions and dedicated light/dark brand logos.
+- **Dynamic Client Ecosystem Carousel:** Full-width (`w-screen`) infinite GSAP marquee fetching client records (`AMAZON`, `FEDEX`, `J.B. HUNT`, `BNSF RAILWAY`, `UNION PACIFIC`, `CITY OF HOUSTON`, `COOK COUNTY / IDOT`) and their light/dark SVG logos from Payload `clients` & `media` collections.
+- **Interactive Freight & Recruiting Tools:**
+  - Instant Freight Rate Estimator (`dryvan`, `drayage`, `dedicated`, `partner3pl`)
+  - Live ELD Shipment & ePOD reference lookup
+  - Filterable Client Testimonials with an endorsement submission dialog
+  - CDL-A Driver Pre-Qualification form
+- **Dedicated Legal Route:** `/terms-of-use` page for Terms & Conditions of Carriage and Website Use, linked from the header and footer `LEGAL` section.
 
-### Clone
+## Payload CMS Collections
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+- **`users`** (`src/collections/Users.ts`): Auth-enabled admin users.
+- **`media`** (`src/collections/Media.ts`): Upload-enabled media assets stored in `media/` and served at `/api/media/file/<filename>`.
+- **`clients`** (`src/collections/Clients.ts`): Client entries with `name`, `logo` (`media`), `darkLogo` (`media`), and `order`.
 
-### Development
+## Local Setup
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+1. Install dependencies:
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+   ```bash
+   pnpm install
+   ```
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+2. Configure environment variables in `.env`:
 
-#### Docker (Optional)
+   ```env
+   DATABASE_URL=postgres://postgres:<password>@127.0.0.1:5432/ashdel
+   PAYLOAD_SECRET=<your-secret>
+   ```
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+3. Start the development server:
 
-To do so, follow these steps:
+   ```bash
+   pnpm dev
+   ```
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+4. Open `http://localhost:3000` for the site and `http://localhost:3000/admin` for the Payload CMS admin panel.
 
-## How it works
+## Scripts
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
+- `pnpm dev` — Start Next.js development server
+- `pnpm build` — Build for production
+- `pnpm start` — Start production server
+- `pnpm payload generate:types` — Regenerate `src/payload-types.ts` from Payload collections
+- `pnpm test:int` — Run Vitest integration tests
+- `pnpm test:e2e` — Run Playwright end-to-end tests
 
-### Collections
+## Project Structure
 
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
-
-- #### Users (Authentication)
-
-  Users are auth-enabled collections that have access to the admin panel.
-
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
-
-- #### Media
-
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
-
-### Docker
-
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
-
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
-
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+```text
+src/
+├── app/
+│   ├── icon.png & apple-icon.png         # App Router favicons generated from logo
+│   ├── (frontend)/
+│   │   ├── layout.tsx                    # Fonts, ThemeProvider, metadata
+│   │   ├── page.tsx                      # Landing page (fetches clients from Payload)
+│   │   ├── styles.css                    # Tailwind v4 theme variables & dark mode
+│   │   └── terms-of-use/page.tsx         # Dedicated Terms of Use page
+│   └── (payload)/                        # Payload admin & API routes
+├── collections/
+│   ├── Clients.ts                        # Clients collection (logo & darkLogo)
+│   ├── Media.ts                          # Media uploads collection
+│   └── Users.ts                          # Admin users collection
+├── components/
+│   ├── landing/                          # Header, SplashScreen, Hero, Services, Clients, Quote/Careers, Footer
+│   ├── ui/                               # shadcn/ui components
+│   ├── mode-toggle.tsx                   # Light / Dark / System dropdown toggle
+│   └── theme-provider.tsx                # next-themes provider
+└── lib/
+    ├── gsap.ts                           # GSAP & ScrollTrigger registration
+    └── utils.ts                          # Utility helpers
+```
