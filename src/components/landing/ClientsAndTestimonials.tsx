@@ -4,10 +4,22 @@ import React, { useRef, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Dialog } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Select } from '@/components/ui/select'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
@@ -144,13 +156,13 @@ export function ClientsAndTestimonials() {
             data-gsap="section-header"
             className="text-center max-w-[780px] mx-auto mb-10"
           >
-            <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 mb-2">
+            <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 dark:text-sky-400 mb-2">
               OUR CLIENTS &amp; NETWORK PARTNERS
             </span>
-            <h2 className="text-3xl font-extrabold text-[#0D1624] mb-3">
+            <h2 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
               Trusted by National Leaders, Class I Railroads &amp; Public Agencies
             </h2>
-            <p className="text-slate-600">
+            <p className="text-slate-600 dark:text-slate-300">
               ASHDEL LLC supports enterprise retail, parcel, intermodal rail networks,
               and municipal procurement offices across Texas and Illinois.
             </p>
@@ -166,21 +178,21 @@ export function ClientsAndTestimonials() {
                 <CardTitle>National Shippers &amp; Prime Partners</CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="divide-y divide-slate-200 text-sm text-slate-600">
+                <ul className="divide-y divide-slate-200 dark:divide-white/10 text-sm text-slate-600 dark:text-slate-300">
                   <li className="py-2">
-                    <strong className="text-[#0D1624]">Amazon</strong> — Middle-Mile
+                    <strong className="text-[#0D1624] dark:text-white">Amazon</strong> — Middle-Mile
                     Fulfillment &amp; Peak Linehaul
                   </li>
                   <li className="py-2">
-                    <strong className="text-[#0D1624]">FedEx</strong> — Ground &amp;
+                    <strong className="text-[#0D1624] dark:text-white">FedEx</strong> — Ground &amp;
                     Freight Linehaul Surge Support
                   </li>
                   <li className="py-2">
-                    <strong className="text-[#0D1624]">J.B. Hunt</strong> — Power-Only
+                    <strong className="text-[#0D1624] dark:text-white">J.B. Hunt</strong> — Power-Only
                     &amp; Intermodal Partner Network
                   </li>
                   <li className="py-2">
-                    <strong className="text-[#0D1624]">
+                    <strong className="text-[#0D1624] dark:text-white">
                       Fortune 500 CPG &amp; Packaging
                     </strong>{' '}
                     — Big-Box DC &amp; Paper Roll Lanes
@@ -191,27 +203,27 @@ export function ClientsAndTestimonials() {
 
             <Card data-gsap="stagger-item">
               <CardHeader className="pb-2">
-                <Badge variant="amber" className="w-fit mb-2">
+                <Badge className="w-fit mb-2 bg-amber-600 text-white">
                   CLASS I RAILROADS &amp; INTERMODAL
                 </Badge>
                 <CardTitle>Rail Ramp &amp; UIIA Terminal Corridors</CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="divide-y divide-slate-200 text-sm text-slate-600">
+                <ul className="divide-y divide-slate-200 dark:divide-white/10 text-sm text-slate-600 dark:text-slate-300">
                   <li className="py-2">
-                    <strong className="text-[#0D1624]">BNSF Railway</strong> —
+                    <strong className="text-[#0D1624] dark:text-white">BNSF Railway</strong> —
                     Chicagoland &amp; Houston Intermodal Ramps
                   </li>
                   <li className="py-2">
-                    <strong className="text-[#0D1624]">Union Pacific Railroad</strong> —
+                    <strong className="text-[#0D1624] dark:text-white">Union Pacific Railroad</strong> —
                     Gulf Coast &amp; Midwest Container Hubs
                   </li>
                   <li className="py-2">
-                    <strong className="text-[#0D1624]">Norfolk Southern &amp; CSX</strong>{' '}
+                    <strong className="text-[#0D1624] dark:text-white">Norfolk Southern &amp; CSX</strong>{' '}
                     — Eastern &amp; Midwest Rail Interchange
                   </li>
                   <li className="py-2">
-                    <strong className="text-[#0D1624]">
+                    <strong className="text-[#0D1624] dark:text-white">
                       UIIA Domestic Chassis &amp; Container Pools
                     </strong>{' '}
                     — Port &amp; Rail Drayage
@@ -222,35 +234,35 @@ export function ClientsAndTestimonials() {
 
             <Card data-gsap="stagger-item">
               <CardHeader className="pb-2">
-                <Badge variant="emerald" className="w-fit mb-2">
+                <Badge className="w-fit mb-2 bg-emerald-600 text-white">
                   TEXAS &amp; ILLINOIS GOVERNMENT
                 </Badge>
                 <CardTitle>Local Municipal &amp; Public Sector Agencies</CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="divide-y divide-slate-200 text-sm text-slate-600">
+                <ul className="divide-y divide-slate-200 dark:divide-white/10 text-sm text-slate-600 dark:text-slate-300">
                   <li className="py-2">
-                    <strong className="text-[#0D1624]">City of Houston (TX)</strong> —
+                    <strong className="text-[#0D1624] dark:text-white">City of Houston (TX)</strong> —
                     Strategic Procurement &amp; Municipal Supply
                   </li>
                   <li className="py-2">
-                    <strong className="text-[#0D1624]">Harris County (TX)</strong> —
+                    <strong className="text-[#0D1624] dark:text-white">Harris County (TX)</strong> —
                     Public Infrastructure &amp; Logistics Contractors
                   </li>
                   <li className="py-2">
-                    <strong className="text-[#0D1624]">
+                    <strong className="text-[#0D1624] dark:text-white">
                       Port Houston Industrial Contractors (TX)
                     </strong>{' '}
                     — TWIC Freight
                   </li>
                   <li className="py-2">
-                    <strong className="text-[#0D1624]">
+                    <strong className="text-[#0D1624] dark:text-white">
                       Village of Orland Park (IL)
                     </strong>{' '}
                     — Public Works &amp; Municipal Support
                   </li>
                   <li className="py-2">
-                    <strong className="text-[#0D1624]">
+                    <strong className="text-[#0D1624] dark:text-white">
                       Cook County &amp; Illinois CMS / IDOT Vendors (IL)
                     </strong>{' '}
                     — State Supply
@@ -262,7 +274,7 @@ export function ClientsAndTestimonials() {
 
           <div
             data-gsap-group="pop"
-            className="mt-7 p-4 rounded-xl bg-slate-100 border border-slate-200 flex flex-wrap items-center justify-around gap-3"
+            className="mt-7 p-4 rounded-xl bg-slate-100 border border-slate-200 dark:bg-[#0d1522] dark:border-white/10 flex flex-wrap items-center justify-around gap-3"
             aria-label="Featured Client Ecosystem"
           >
             {[
@@ -277,7 +289,7 @@ export function ClientsAndTestimonials() {
               <span
                 key={name}
                 data-gsap="pop-item"
-                className="font-extrabold text-sm tracking-wide text-slate-700 px-3.5 py-1.5 bg-white rounded-md border border-slate-200"
+                className="font-extrabold text-sm tracking-wide text-slate-700 px-3.5 py-1.5 bg-white rounded-md border border-slate-200 dark:bg-[#0f1a2b] dark:text-slate-200 dark:border-white/10"
               >
                 {name}
               </span>
@@ -358,67 +370,77 @@ export function ClientsAndTestimonials() {
           </div>
 
           <div className="text-center mt-8">
-            <Button variant="outlineLight" onClick={() => setModalOpen(true)}>
+            <Button
+              variant="outline"
+              className="border-sky-300/60 bg-[#0D1624]/45 text-white backdrop-blur-sm hover:bg-white/15 hover:text-white"
+              onClick={() => setModalOpen(true)}
+            >
               + Submit Client Review
             </Button>
           </div>
         </div>
 
         <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-          <h3 className="text-lg font-bold text-[#0D1624]">
-            Submit Client Endorsement
-          </h3>
-          <p className="text-sm text-slate-600 mt-1 mb-4">
-            Share your experience shipping with ASHDEL LLC (SCAC: AKNN).
-          </p>
-          <form onSubmit={handleReviewSubmit} className="space-y-3.5">
-            <div className="space-y-1.5">
-              <Label htmlFor="review-role">Your Role / Title</Label>
-              <Input
-                id="review-role"
-                value={newRole}
-                onChange={(e) => setNewRole(e.target.value)}
-                placeholder="e.g., Logistics Manager"
-                required
-              />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="review-org">Company or Agency</Label>
-              <Input
-                id="review-org"
-                value={newOrg}
-                onChange={(e) => setNewOrg(e.target.value)}
-                placeholder="e.g., Midwest Retail Distribution"
-                required
-              />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="review-sector">Freight Sector</Label>
-              <Select
-                id="review-sector"
-                value={newCategory}
-                onChange={(e) => setNewCategory(e.target.value as TestimonialCategory)}
-              >
-                <option value="retail">Enterprise Retail &amp; Dedicated</option>
-                <option value="rail">Rail &amp; Intermodal Drayage</option>
-                <option value="gov">TX &amp; IL Government / Municipal</option>
-              </Select>
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="review-quote">Testimonial</Label>
-              <Textarea
-                id="review-quote"
-                rows={3}
-                value={newQuote}
-                onChange={(e) => setNewQuote(e.target.value)}
-                placeholder="Describe on-time performance, ELD tracking, or dispatch communication..."
-                required
-              />
-            </div>
-            <Button type="submit" className="w-full">
-              Publish Endorsement
-            </Button>
-          </form>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Submit Client Endorsement</DialogTitle>
+              <DialogDescription>
+                Share your experience shipping with ASHDEL LLC (SCAC: AKNN).
+              </DialogDescription>
+            </DialogHeader>
+            <form onSubmit={handleReviewSubmit} className="space-y-3.5">
+              <div className="space-y-1.5">
+                <Label htmlFor="review-role">Your Role / Title</Label>
+                <Input
+                  id="review-role"
+                  value={newRole}
+                  onChange={(e) => setNewRole(e.target.value)}
+                  placeholder="e.g., Logistics Manager"
+                  required
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="review-org">Company or Agency</Label>
+                <Input
+                  id="review-org"
+                  value={newOrg}
+                  onChange={(e) => setNewOrg(e.target.value)}
+                  placeholder="e.g., Midwest Retail Distribution"
+                  required
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="review-sector">Freight Sector</Label>
+                <Select
+                  value={newCategory}
+                  onValueChange={(value) => setNewCategory(value as TestimonialCategory)}
+                >
+                  <SelectTrigger id="review-sector" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="retail">Enterprise Retail &amp; Dedicated</SelectItem>
+                    <SelectItem value="rail">Rail &amp; Intermodal Drayage</SelectItem>
+                    <SelectItem value="gov">TX &amp; IL Government / Municipal</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="review-quote">Testimonial</Label>
+                <Textarea
+                  id="review-quote"
+                  rows={3}
+                  value={newQuote}
+                  onChange={(e) => setNewQuote(e.target.value)}
+                  placeholder="Describe on-time performance, ELD tracking, or dispatch communication..."
+                  required
+                />
+              </div>
+              <Button type="submit" className="w-full">
+                Publish Endorsement
+              </Button>
+            </form>
+          </DialogContent>
         </Dialog>
       </section>
     </>

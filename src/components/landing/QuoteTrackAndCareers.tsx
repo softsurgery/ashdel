@@ -5,7 +5,13 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Select } from '@/components/ui/select'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 
 type FreightMode = 'dryvan' | 'drayage' | 'dedicated' | 'partner3pl'
 
@@ -79,13 +85,13 @@ export function QuoteTrackAndCareers() {
             data-gsap="section-header"
             className="text-center max-w-[780px] mx-auto mb-10"
           >
-            <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 mb-2">
+            <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 dark:text-sky-400 mb-2">
               DIGITAL DISPATCH TOOLS
             </span>
-            <h2 className="text-3xl font-extrabold text-[#0D1624] mb-3">
+            <h2 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
               Instant Freight Rate Estimator &amp; Live ELD Tracker
             </h2>
-            <p className="text-slate-600">
+            <p className="text-slate-600 dark:text-slate-300">
               Estimate commercial linehaul rates or look up active FMCSA-registered ELD
               shipment telemetry.
             </p>
@@ -108,20 +114,24 @@ export function QuoteTrackAndCareers() {
                   <div className="space-y-1.5">
                     <Label htmlFor="quote-mode">Service Mode</Label>
                     <Select
-                      id="quote-mode"
                       value={mode}
-                      onChange={(e) => setMode(e.target.value as FreightMode)}
+                      onValueChange={(value) => setMode(value as FreightMode)}
                     >
-                      <option value="dryvan">53&apos; Dry Van Full Truckload (FTL)</option>
-                      <option value="drayage">
-                        53&apos; Intermodal Rail Ramp Drayage (UIIA)
-                      </option>
-                      <option value="dedicated">
-                        Dedicated Contract Fleet (2,500+ mi/wk)
-                      </option>
-                      <option value="partner3pl">
-                        Partner 3PL / Overflow Brokerage
-                      </option>
+                      <SelectTrigger id="quote-mode" className="w-full">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="dryvan">53&apos; Dry Van Full Truckload (FTL)</SelectItem>
+                        <SelectItem value="drayage">
+                          53&apos; Intermodal Rail Ramp Drayage (UIIA)
+                        </SelectItem>
+                        <SelectItem value="dedicated">
+                          Dedicated Contract Fleet (2,500+ mi/wk)
+                        </SelectItem>
+                        <SelectItem value="partner3pl">
+                          Partner 3PL / Overflow Brokerage
+                        </SelectItem>
+                      </SelectContent>
                     </Select>
                   </div>
 
@@ -168,10 +178,10 @@ export function QuoteTrackAndCareers() {
 
                 {quoteOutput && (
                   <div
-                    className="mt-4 rounded-lg bg-sky-50 border-l-4 border-sky-600 p-4 text-sm text-slate-800 space-y-1"
+                    className="mt-4 rounded-lg bg-sky-50 border-l-4 border-sky-600 p-4 text-sm text-slate-800 dark:bg-sky-950/50 dark:text-slate-200 space-y-1"
                     aria-live="polite"
                   >
-                    <strong className="block text-[#0D1624]">
+                    <strong className="block text-[#0D1624] dark:text-white">
                       Estimated Linehaul ({quoteOutput.origin} &rarr; {quoteOutput.dest}):
                       $
                       {quoteOutput.total.toLocaleString('en-US', {
@@ -215,17 +225,20 @@ export function QuoteTrackAndCareers() {
                       required
                     />
                   </div>
-                  <Button type="submit" variant="emerald" className="w-full">
+                  <Button
+                    type="submit"
+                    className="w-full bg-emerald-600 text-white hover:bg-emerald-700"
+                  >
                     Locate Freight Now
                   </Button>
                 </form>
 
                 {trackedRef && (
                   <div
-                    className="mt-4 rounded-lg bg-emerald-50 border-l-4 border-emerald-600 p-4 text-sm text-slate-800 space-y-1"
+                    className="mt-4 rounded-lg bg-emerald-50 border-l-4 border-emerald-600 p-4 text-sm text-slate-800 dark:bg-emerald-950/50 dark:text-slate-200 space-y-1"
                     aria-live="polite"
                   >
-                    <strong className="block text-[#0D1624]">
+                    <strong className="block text-[#0D1624] dark:text-white">
                       Reference #{trackedRef} — Active ELD Telemetry Connected
                     </strong>
                     <p>
@@ -245,19 +258,19 @@ export function QuoteTrackAndCareers() {
         </div>
       </section>
 
-      <section id="careers" className="py-16 bg-slate-50">
+      <section id="careers" className="py-16 bg-slate-50 dark:bg-[#0d1522]">
         <div className="w-[92%] max-w-[1240px] mx-auto">
           <div
             data-gsap="section-header"
             className="text-center max-w-[780px] mx-auto mb-10"
           >
-            <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-emerald-600 mb-2">
+            <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-emerald-600 dark:text-emerald-400 mb-2">
               DRIVE WITH US
             </span>
-            <h2 className="text-3xl font-extrabold text-[#0D1624] mb-3">
+            <h2 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
               CDL-A Career Opportunities — Orland Park, IL &amp; Houston, TX
             </h2>
-            <p className="text-slate-600">
+            <p className="text-slate-600 dark:text-slate-300">
               Join a 0% FMCSA crash-rated fleet with dedicated lane stability, modern
               Class 8 sleepers, and transparent driver pay.
             </p>
@@ -272,26 +285,26 @@ export function QuoteTrackAndCareers() {
                 <CardTitle>Why Professional Drivers Choose ASHDEL LLC</CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="divide-y divide-slate-200 text-sm text-slate-600">
+                <ul className="divide-y divide-slate-200 dark:divide-white/10 text-sm text-slate-600 dark:text-slate-300">
                   <li className="py-2.5">
-                    <strong className="text-[#0D1624]">
+                    <strong className="text-[#0D1624] dark:text-white">
                       Dedicated Mileage Guarantees:
                     </strong>{' '}
                     2,500+ mi/week consistent Midwest–Gulf &amp; 48-state lanes
                   </li>
                   <li className="py-2.5">
-                    <strong className="text-[#0D1624]">
+                    <strong className="text-[#0D1624] dark:text-white">
                       Paid Detention &amp; Layovers:
                     </strong>{' '}
                     $85/hr detention policy after 2 hours + $400 layover protection
                   </li>
                   <li className="py-2.5">
-                    <strong className="text-[#0D1624]">Modern Equipment:</strong>{' '}
+                    <strong className="text-[#0D1624] dark:text-white">Modern Equipment:</strong>{' '}
                     Well-maintained Class 8 sleepers &amp; 53&apos; dry vans with 24/7
                     dispatch support
                   </li>
                   <li className="py-2.5">
-                    <strong className="text-[#0D1624]">Endorsement Bonuses:</strong> Extra
+                    <strong className="text-[#0D1624] dark:text-white">Endorsement Bonuses:</strong> Extra
                     incentives for TWIC, Hazmat (H/X), and Tanker (N/T) credentials
                   </li>
                 </ul>
@@ -335,42 +348,50 @@ export function QuoteTrackAndCareers() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1.5">
                       <Label htmlFor="driver-exp">CDL-A Experience</Label>
-                      <Select
-                        id="driver-exp"
-                        value={driverExp}
-                        onChange={(e) => setDriverExp(e.target.value)}
-                      >
-                        <option value="2+ years CDL-A">2+ years CDL-A</option>
-                        <option value="5+ years CDL-A">5+ years CDL-A</option>
-                        <option value="1-2 years CDL-A">1–2 years CDL-A</option>
+                      <Select value={driverExp} onValueChange={setDriverExp}>
+                        <SelectTrigger id="driver-exp" className="w-full">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="2+ years CDL-A">2+ years CDL-A</SelectItem>
+                          <SelectItem value="5+ years CDL-A">5+ years CDL-A</SelectItem>
+                          <SelectItem value="1-2 years CDL-A">1–2 years CDL-A</SelectItem>
+                        </SelectContent>
                       </Select>
                     </div>
                     <div className="space-y-1.5">
                       <Label htmlFor="driver-endorsement">Primary Endorsement</Label>
                       <Select
-                        id="driver-endorsement"
                         value={driverEndorsement}
-                        onChange={(e) => setDriverEndorsement(e.target.value)}
+                        onValueChange={setDriverEndorsement}
                       >
-                        <option value="TWIC Card">TWIC Card</option>
-                        <option value="Hazmat (H/X)">Hazmat (H/X)</option>
-                        <option value="Tanker (N/T)">Tanker (N/T)</option>
-                        <option value="Standard CDL-A">Standard CDL-A</option>
+                        <SelectTrigger id="driver-endorsement" className="w-full">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="TWIC Card">TWIC Card</SelectItem>
+                          <SelectItem value="Hazmat (H/X)">Hazmat (H/X)</SelectItem>
+                          <SelectItem value="Tanker (N/T)">Tanker (N/T)</SelectItem>
+                          <SelectItem value="Standard CDL-A">Standard CDL-A</SelectItem>
+                        </SelectContent>
                       </Select>
                     </div>
                   </div>
 
-                  <Button type="submit" variant="amber" className="w-full">
+                  <Button
+                    type="submit"
+                    className="w-full bg-amber-600 text-white hover:bg-amber-700"
+                  >
                     Submit Driver Pre-Qualification
                   </Button>
                 </form>
 
                 {driverSubmitted && (
                   <div
-                    className="mt-4 rounded-lg bg-emerald-50 border-l-4 border-emerald-600 p-4 text-sm text-slate-800 space-y-1"
+                    className="mt-4 rounded-lg bg-emerald-50 border-l-4 border-emerald-600 p-4 text-sm text-slate-800 dark:bg-emerald-950/50 dark:text-slate-200 space-y-1"
                     aria-live="polite"
                   >
-                    <strong className="block text-[#0D1624]">
+                    <strong className="block text-[#0D1624] dark:text-white">
                       Application Received for {driverName}
                     </strong>
                     <p>

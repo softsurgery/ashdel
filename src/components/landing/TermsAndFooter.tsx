@@ -3,26 +3,26 @@ import React from 'react'
 export function TermsAndFooter() {
   return (
     <>
-      <section id="terms" className="py-16 bg-slate-100">
+      <section id="terms" className="py-16 bg-slate-100 dark:bg-[#0d1522]">
         <div className="w-[92%] max-w-[1240px] mx-auto">
           <div
             data-gsap="section-header"
             className="text-center max-w-[780px] mx-auto mb-10"
           >
-            <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-[#0D1624] mb-2">
+            <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-[#0D1624] dark:text-sky-400 mb-2">
               LEGAL &amp; COMMERCIAL GOVERNANCE
             </span>
-            <h2 className="text-3xl font-extrabold text-[#0D1624]">
+            <h2 className="text-3xl font-extrabold text-[#0D1624] dark:text-white">
               Terms &amp; Conditions of Carriage and Website Use
             </h2>
           </div>
 
           <div
             data-gsap="reveal"
-            className="rounded-xl bg-white border border-slate-200 p-7 shadow-xs space-y-3.5 text-sm text-slate-600"
+            className="rounded-xl bg-white border border-slate-200 dark:bg-[#0f1a2b] dark:border-white/10 p-7 shadow-xs space-y-3.5 text-sm text-slate-600 dark:text-slate-300"
           >
             <p>
-              <strong className="text-[#0D1624]">
+              <strong className="text-[#0D1624] dark:text-white">
                 1. Scope of Authority &amp; Service Exclusions:
               </strong>{' '}
               ASHDEL LLC (USDOT #3628487, MC #1242182, SCAC: AKNN, EIN: 83-1389984)
@@ -33,7 +33,7 @@ export function TermsAndFooter() {
               in-house brokerage division launches in Q3/Q4 2027.
             </p>
             <p>
-              <strong className="text-[#0D1624]">
+              <strong className="text-[#0D1624] dark:text-white">
                 2. Cargo Liability &amp; Claims (49 U.S.C. &sect; 14706):
               </strong>{' '}
               Standard Motor Truck Cargo Liability is $100,000 per occurrence (expandable
@@ -43,7 +43,7 @@ export function TermsAndFooter() {
               in writing within nine (9) months of delivery pursuant to 49 CFR Part 370.
             </p>
             <p>
-              <strong className="text-[#0D1624]">
+              <strong className="text-[#0D1624] dark:text-white">
                 3. Rates, Accessorials &amp; Payment Terms:
               </strong>{' '}
               Unless superseded by a bilateral contract, Detention accrues at $85.00/hour
@@ -53,7 +53,7 @@ export function TermsAndFooter() {
               factoring supported).
             </p>
             <p>
-              <strong className="text-[#0D1624]">
+              <strong className="text-[#0D1624] dark:text-white">
                 4. Website &amp; Intellectual Property:
               </strong>{' '}
               All trademarks, the ASHDEL LLC shield emblem, &ldquo;MOVING FORWARD

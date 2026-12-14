@@ -11,13 +11,13 @@ export function AboutAndServices() {
             data-gsap="section-header"
             className="text-center max-w-[780px] mx-auto mb-10"
           >
-            <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 mb-2">
+            <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 dark:text-sky-400 mb-2">
               ABOUT ASHDEL LLC
             </span>
-            <h2 className="text-3xl font-extrabold text-[#0D1624] mb-3">
+            <h2 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
               Dual-Hub Asset Strength &amp; Uncompromising Safety
             </h2>
-            <p className="text-slate-600">
+            <p className="text-slate-600 dark:text-slate-300">
               Formed in Illinois on June 22, 2021 (EIN: 83-1389984), ASHDEL LLC bridges
               Midwest manufacturing corridors and Gulf Coast intermodal terminals with
               verified FMCSA compliance.
@@ -32,8 +32,8 @@ export function AboutAndServices() {
               <CardHeader className="pb-2">
                 <CardTitle>Midwest Headquarters</CardTitle>
               </CardHeader>
-              <CardContent className="text-sm text-slate-600 space-y-2">
-                <p className="font-semibold text-[#0D1624]">
+              <CardContent className="text-sm text-slate-600 dark:text-slate-300 space-y-2">
+                <p className="font-semibold text-[#0D1624] dark:text-white">
                   7229 W 153rd, Orland Park, IL 60462
                 </p>
                 <p>
@@ -47,8 +47,8 @@ export function AboutAndServices() {
               <CardHeader className="pb-2">
                 <CardTitle>Gulf Coast Terminal &amp; Yard</CardTitle>
               </CardHeader>
-              <CardContent className="text-sm text-slate-600 space-y-2">
-                <p className="font-semibold text-[#0D1624]">
+              <CardContent className="text-sm text-slate-600 dark:text-slate-300 space-y-2">
+                <p className="font-semibold text-[#0D1624] dark:text-white">
                   2507 Galveston Rd, Houston, TX 77017
                 </p>
                 <p>
@@ -62,8 +62,8 @@ export function AboutAndServices() {
               <CardHeader className="pb-2">
                 <CardTitle>Executive Leadership &amp; Governance</CardTitle>
               </CardHeader>
-              <CardContent className="text-sm text-slate-600 space-y-2">
-                <p className="font-semibold text-[#0D1624]">
+              <CardContent className="text-sm text-slate-600 dark:text-slate-300 space-y-2">
+                <p className="font-semibold text-[#0D1624] dark:text-white">
                   Fadel Almobayed — President (100% Owner)
                 </p>
                 <p>
@@ -80,7 +80,7 @@ export function AboutAndServices() {
           >
             <div
               data-gsap="slide-left"
-              className="relative rounded-xl overflow-hidden border border-slate-200 bg-[#0D1624] min-h-[280px]"
+              className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 bg-[#0D1624] min-h-[280px]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -117,8 +117,8 @@ export function AboutAndServices() {
                       ['Driver Credentials', '23 CDL-A (12 TWIC, 6 H/X, 6 N/T)'],
                     ].map(([label, val]) => (
                       <TableRow key={label} data-gsap="table-row">
-                        <TableCell className="text-slate-600">{label}</TableCell>
-                        <TableCell className="text-right font-bold text-[#0D1624]">
+                        <TableCell className="text-slate-600 dark:text-slate-400">{label}</TableCell>
+                        <TableCell className="text-right font-bold text-[#0D1624] dark:text-white">
                           {val}
                         </TableCell>
                       </TableRow>
@@ -131,19 +131,19 @@ export function AboutAndServices() {
         </div>
       </section>
 
-      <section id="services" className="py-16 bg-slate-100">
+      <section id="services" className="py-16 bg-slate-100 dark:bg-[#0d1522]">
         <div className="w-[92%] max-w-[1240px] mx-auto">
           <div
             data-gsap="section-header"
             className="text-center max-w-[780px] mx-auto mb-10"
           >
-            <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-amber-600 mb-2">
+            <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-amber-600 dark:text-amber-400 mb-2">
               CORE FREIGHT SOLUTIONS
             </span>
-            <h2 className="text-3xl font-extrabold text-[#0D1624] mb-3">
+            <h2 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
               Engineered for Predictable, On-Time Supply Chains
             </h2>
-            <p className="text-slate-600">
+            <p className="text-slate-600 dark:text-slate-300">
               Four asset-backed transportation pillars designed for enterprise retail,
               packaging, intermodal rail, and municipal supply chains.
             </p>
@@ -189,7 +189,7 @@ export function AboutAndServices() {
                   <CardTitle className="mt-1">{service.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-slate-600">{service.desc}</p>
+                  <p className="text-sm text-slate-600 dark:text-slate-300">{service.desc}</p>
                 </CardContent>
               </Card>
             ))}
@@ -197,13 +197,13 @@ export function AboutAndServices() {
 
           <div
             data-gsap="reveal"
-            className="mt-7 rounded-xl bg-white border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs"
+            className="mt-7 rounded-xl bg-white border border-slate-200 dark:bg-[#0f1a2b] dark:border-white/10 p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs"
           >
             <div className="max-w-3xl">
-              <strong className="text-[#0D1624] block mb-1">
+              <strong className="text-[#0D1624] dark:text-white block mb-1">
                 Transparent Scope &amp; Brokerage Roadmap:
               </strong>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-slate-600 dark:text-slate-300">
                 ASHDEL LLC specializes strictly in enclosed dry van, intermodal
                 container drayage, and liftgate freight (no refrigerated/cold-chain
                 transport). Supplemental brokerage &amp; 3PL overflow is executed via

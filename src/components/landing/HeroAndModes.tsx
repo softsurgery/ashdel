@@ -29,13 +29,25 @@ export function HeroAndModes() {
         <div className="relative z-10 w-[92%] max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-9 items-center">
           <div>
             <div className="flex flex-wrap gap-2.5 mb-4">
-              <Badge data-gsap="hero-badge" variant="outlineEmerald">
+              <Badge
+                data-gsap="hero-badge"
+                variant="outline"
+                className="border-emerald-400/70 bg-emerald-500/20 text-emerald-300 rounded-full"
+              >
                 0% FMCSA Crash Rating
               </Badge>
-              <Badge data-gsap="hero-badge" variant="outlineAmber">
+              <Badge
+                data-gsap="hero-badge"
+                variant="outline"
+                className="border-amber-400/70 bg-amber-500/20 text-amber-200 rounded-full"
+              >
                 48 Contiguous States + D.C.
               </Badge>
-              <Badge data-gsap="hero-badge" variant="outlineSky">
+              <Badge
+                data-gsap="hero-badge"
+                variant="outline"
+                className="border-sky-300/70 bg-sky-500/20 text-sky-200 rounded-full"
+              >
                 SCAC: AKNN
               </Badge>
             </div>
@@ -68,14 +80,20 @@ export function HeroAndModes() {
               <a
                 data-gsap="hero-cta"
                 href="#quote-track"
-                className={buttonVariants({ variant: 'outlineLight', size: 'lg' })}
+                className={cn(
+                  buttonVariants({ variant: 'outline', size: 'lg' }),
+                  'border-sky-300/60 bg-[#0D1624]/45 text-white backdrop-blur-sm hover:bg-white/15 hover:text-white',
+                )}
               >
                 Track Shipment
               </a>
               <a
                 data-gsap="hero-cta"
                 href="#clients"
-                className={buttonVariants({ variant: 'outlineLight', size: 'lg' })}
+                className={cn(
+                  buttonVariants({ variant: 'outline', size: 'lg' }),
+                  'border-sky-300/60 bg-[#0D1624]/45 text-white backdrop-blur-sm hover:bg-white/15 hover:text-white',
+                )}
               >
                 Explore Our Clients
               </a>
