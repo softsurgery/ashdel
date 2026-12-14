@@ -55,7 +55,7 @@ export function TopHeader() {
       >
         <div className="w-[92%] max-w-[1240px] mx-auto flex items-center justify-between py-2.5 relative">
           <a
-            href="#home"
+            href="/#home"
             className="flex items-center no-underline"
             onClick={closeMenu}
           >
@@ -94,29 +94,29 @@ export function TopHeader() {
                 : 'hidden',
             )}
           >
-            <a href="#about" className={navLinkClass} onClick={closeMenu}>
+            <a href="/#about" className={navLinkClass} onClick={closeMenu}>
               About Company
             </a>
-            <a href="#services" className={navLinkClass} onClick={closeMenu}>
+            <a href="/#services" className={navLinkClass} onClick={closeMenu}>
               Services &amp; Fleet
             </a>
-            <a href="#clients" className={navLinkClass} onClick={closeMenu}>
+            <a href="/#clients" className={navLinkClass} onClick={closeMenu}>
               Our Clients
             </a>
-            <a href="#testimonials" className={navLinkClass} onClick={closeMenu}>
+            <a href="/#testimonials" className={navLinkClass} onClick={closeMenu}>
               Testimonials
             </a>
-            <a href="#quote-track" className={navLinkClass} onClick={closeMenu}>
+            <a href="/#quote-track" className={navLinkClass} onClick={closeMenu}>
               Quote &amp; Track
             </a>
-            <a href="#careers" className={navLinkClass} onClick={closeMenu}>
+            <a href="/#careers" className={navLinkClass} onClick={closeMenu}>
               Drive With Us
             </a>
-            <a href="#terms" className={navLinkClass} onClick={closeMenu}>
+            <a href="/terms-of-use" className={navLinkClass} onClick={closeMenu}>
               Terms &amp; Conditions
             </a>
             <a
-              href="#quote-track"
+              href="/#quote-track"
               className={buttonVariants({ variant: 'default', size: 'sm' })}
               onClick={closeMenu}
             >
