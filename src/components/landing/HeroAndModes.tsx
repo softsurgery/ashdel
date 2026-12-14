@@ -54,18 +54,9 @@ export function HeroAndModes() {
                 href="#quote-track"
                 className={buttonVariants({ variant: 'default', size: 'lg' })}
               >
-                Get Instant Lane Quote
+                Request a Lane Quote
               </a>
-              <a
-                data-gsap="hero-cta"
-                href="#quote-track"
-                className={cn(
-                  buttonVariants({ variant: 'outline', size: 'lg' }),
-                  'border-sky-300/60 bg-[#0D1624]/45 text-white backdrop-blur-sm hover:bg-white/15 hover:text-white',
-                )}
-              >
-                Track Shipment
-              </a>
+
               <a
                 data-gsap="hero-cta"
                 href="#clients"

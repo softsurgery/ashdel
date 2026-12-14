@@ -99,7 +99,10 @@ export function ClientsAndTestimonials({ clients }: { clients: ClientItem[] }) {
   const [newCategory, setNewCategory] = useState<TestimonialCategory>('retail')
   const [newQuote, setNewQuote] = useState('')
   const testimonialsGridRef = useRef<HTMLDivElement>(null)
-  const hasMountedFilterRef = useRef(false)
+  const prevTestimonialsFilterRef = useRef({
+    filter,
+    count: testimonials.length,
+  })
   const carouselRef = useRef<HTMLDivElement>(null)
   const carouselTrackRef = useRef<HTMLDivElement>(null)
   const carouselTweenRef = useRef<gsap.core.Tween | null>(null)
@@ -126,20 +129,27 @@ export function ClientsAndTestimonials({ clients }: { clients: ClientItem[] }) {
 
   useGSAP(
     () => {
-      if (!hasMountedFilterRef.current) {
-        hasMountedFilterRef.current = true
+      const prev = prevTestimonialsFilterRef.current
+      if (prev.filter === filter && prev.count === testimonials.length) {
         return
       }
+      prevTestimonialsFilterRef.current = { filter, count: testimonials.length }
+
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('[data-gsap="stagger-item"]', {
-          y: 20,
-          opacity: 0,
-          duration: 0.45,
-          stagger: 0.07,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-        })
+        gsap.fromTo(
+          '[data-gsap="stagger-item"]',
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            stagger: 0.07,
+            ease: 'power2.out',
+            overwrite: 'auto',
+            clearProps: 'transform,opacity',
+          },
+        )
       })
     },
     { scope: testimonialsGridRef, dependencies: [filter, testimonials.length] },
