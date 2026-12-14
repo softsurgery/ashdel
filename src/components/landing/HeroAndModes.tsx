@@ -6,10 +6,7 @@ import { cn } from '@/lib/utils'
 export function HeroAndModes() {
   return (
     <>
-      <section
-        id="home"
-        className="relative bg-[#0D1624] text-white pt-16 pb-24 overflow-hidden"
-      >
+      <section id="home" className="relative bg-[#0D1624] text-white pt-16 pb-24 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           data-gsap="hero-bg"
@@ -20,8 +17,7 @@ export function HeroAndModes() {
         <div
           className="absolute inset-0 pointer-events-none lg:hidden"
           style={{
-            background:
-              'linear-gradient(180deg, rgba(13,22,36,0.92) 0%, rgba(13,22,36,0.82) 100%)',
+            background: 'linear-gradient(180deg, rgba(13,22,36,0.92) 0%, rgba(13,22,36,0.82) 100%)',
           }}
         />
         <div
@@ -44,13 +40,13 @@ export function HeroAndModes() {
               data-gsap="hero-copy"
               className="text-base sm:text-[1.05rem] text-slate-300 mb-6 max-w-[620px] leading-relaxed"
             >
-              Anchored by hubs in <strong className="text-white">Orland Park, IL</strong>{' '}
-              and <strong className="text-white">Houston, TX</strong>, ASHDEL LLC delivers
-              high-velocity <strong className="text-white">53&apos; Dry Van Full Truckload</strong>,{' '}
+              Anchored by hubs in <strong className="text-white">Orland Park, IL</strong> and{' '}
+              <strong className="text-white">Houston, TX</strong>, ASHDEL LLC delivers high-velocity{' '}
+              <strong className="text-white">53&apos; Dry Van Full Truckload</strong>,{' '}
               <strong className="text-white">Drop-and-Hook Trailer Pools</strong>,{' '}
               <strong className="text-white">Domestic Intermodal Rail Drayage</strong>, and{' '}
-              <strong className="text-white">Dedicated Contract Carriage</strong> backed
-              by 14 Class 8 sleepers and 23 vetted CDL-A drivers.
+              <strong className="text-white">Dedicated Contract Carriage</strong> backed by 14 Class
+              8 sleepers and 23 vetted CDL-A drivers.
             </p>
             <div className="flex flex-wrap gap-3.5">
               <a
@@ -161,9 +157,7 @@ export function HeroAndModes() {
                 >
                   $2M
                 </span>
-                <span className="block text-xs font-bold text-sky-300 mt-0.5">
-                  Great West Insurance
-                </span>
+                <span className="block text-xs font-bold text-sky-300 mt-0.5">Insurance</span>
                 <span className="block text-[11px] text-slate-400 mt-0.5">
                   $1M Auto &bull; $100K+ Cargo
                 </span>
@@ -179,10 +173,9 @@ export function HeroAndModes() {
                 aria-hidden="true"
               />
               <div>
-                <strong>Service Scope Notice:</strong> Dry Van, Intermodal &amp; Dedicated
-                Asset Carrier (No Refrigerated / Cold-Chain). Freight Brokerage &amp; 3PL
-                Dispatch supported via vetted partners today; launching in-house{' '}
-                <strong>Q3/Q4 2027</strong>.
+                <strong>Service Scope Notice:</strong> Dry Van, Intermodal &amp; Dedicated Asset
+                Carrier (No Refrigerated / Cold-Chain). Freight Brokerage &amp; 3PL Dispatch
+                supported via vetted partners today; launching in-house <strong>Q3/Q4 2027</strong>.
               </div>
             </div>
           </div>
@@ -243,9 +236,7 @@ export function HeroAndModes() {
                   {tag}
                 </span>
               </div>
-              <h4 className="text-sm font-extrabold uppercase tracking-wide text-white">
-                {title}
-              </h4>
+              <h4 className="text-sm font-extrabold uppercase tracking-wide text-white">{title}</h4>
               <p className="text-xs text-slate-400 leading-snug">{desc}</p>
             </a>
           ))}

@@ -81,56 +81,46 @@ export function QuoteTrackAndCareers() {
     <>
       <section id="quote-track" className="py-16">
         <div className="w-[92%] max-w-[1240px] mx-auto">
-          <div
-            data-gsap="section-header"
-            className="text-center max-w-[780px] mx-auto mb-10"
-          >
+          <div data-gsap="section-header" className="text-center max-w-[780px] mx-auto mb-10">
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 dark:text-sky-400 mb-2">
               DIGITAL DISPATCH TOOLS
             </span>
             <h2 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
-              Instant Freight Rate Estimator &amp; Live ELD Tracker
+              Freight Rate Estimator
             </h2>
             <p className="text-slate-600 dark:text-slate-300">
-              Estimate commercial linehaul rates or look up active FMCSA-registered ELD
-              shipment telemetry.
+              Request Lane Estimate for commercial linehaul rates
             </p>
           </div>
 
-          <div
-            data-gsap-group="split"
-            className="grid grid-cols-1 lg:grid-cols-2 gap-7"
-          >
+          <div data-gsap-group="split">
             <Card data-gsap="slide-left">
               <CardHeader className="pb-3">
-                <CardTitle>Instant Freight Rate Estimator</CardTitle>
+                <CardTitle>Freight Rate Estimator</CardTitle>
                 <CardDescription>
-                  Benchmarked to ASHDEL LLC commercial guardrails ($4.00/mi target |
-                  $1,500/day floor | Paid deadhead &gt; 50 mi).
+                  Benchmarked to ASHDEL LLC commercial guardrails ($4.00/mi target | $1,500/day
+                  floor | Paid deadhead &gt; 50 mi).
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleQuoteSubmit} className="space-y-3.5">
                   <div className="space-y-1.5">
                     <Label htmlFor="quote-mode">Service Mode</Label>
-                    <Select
-                      value={mode}
-                      onValueChange={(value) => setMode(value as FreightMode)}
-                    >
+                    <Select value={mode} onValueChange={(value) => setMode(value as FreightMode)}>
                       <SelectTrigger id="quote-mode" className="w-full">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="dryvan">53&apos; Dry Van Full Truckload (FTL)</SelectItem>
+                        <SelectItem value="dryvan">
+                          53&apos; Dry Van Full Truckload (FTL)
+                        </SelectItem>
                         <SelectItem value="drayage">
                           53&apos; Intermodal Rail Ramp Drayage (UIIA)
                         </SelectItem>
                         <SelectItem value="dedicated">
                           Dedicated Contract Fleet (2,500+ mi/wk)
                         </SelectItem>
-                        <SelectItem value="partner3pl">
-                          Partner 3PL / Overflow Brokerage
-                        </SelectItem>
+                        <SelectItem value="partner3pl">Partner 3PL / Overflow Brokerage</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -172,7 +162,7 @@ export function QuoteTrackAndCareers() {
                   </div>
 
                   <Button type="submit" className="w-full">
-                    Calculate Lane Estimate
+                    Request Lane Estimate
                   </Button>
                 </form>
 
@@ -182,73 +172,20 @@ export function QuoteTrackAndCareers() {
                     aria-live="polite"
                   >
                     <strong className="block text-[#0D1624] dark:text-white">
-                      Estimated Linehaul ({quoteOutput.origin} &rarr; {quoteOutput.dest}):
-                      $
+                      Estimated Linehaul ({quoteOutput.origin} &rarr; {quoteOutput.dest}): $
                       {quoteOutput.total.toLocaleString('en-US', {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2,
                       })}
                     </strong>
                     <p>
-                      Basis: {quoteOutput.miles} loaded miles @ $
-                      {quoteOutput.rate.toFixed(2)}/mi target ($1,500/day minimum floor) +
-                      DOE Fuel Surcharge.
+                      Basis: {quoteOutput.miles} loaded miles @ ${quoteOutput.rate.toFixed(2)}/mi
+                      target ($1,500/day minimum floor) + DOE Fuel Surcharge.
                     </p>
                     <p>{quoteOutput.note}</p>
                     <p>
-                      Lock in this rate with Business Development:{' '}
-                      <strong>(708) 439-8493</strong> or Operations:{' '}
-                      <strong>(708) 949-1026</strong>.
-                    </p>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-            <Card data-gsap="slide-right">
-              <CardHeader className="pb-3">
-                <CardTitle>Live ELD Shipment &amp; ePOD Tracker</CardTitle>
-                <CardDescription>
-                  Enter your ASHDEL BOL, PRO, or Container number, or call 24/7 Dispatch
-                  at <strong>(708) 949-1320</strong>.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleTrackSubmit} className="space-y-3.5">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="track-ref">PRO / BOL / Container Reference #</Label>
-                    <Input
-                      id="track-ref"
-                      value={trackRef}
-                      onChange={(e) => setTrackRef(e.target.value)}
-                      placeholder="e.g., AKNN-884210"
-                      required
-                    />
-                  </div>
-                  <Button
-                    type="submit"
-                    className="w-full bg-emerald-600 text-white hover:bg-emerald-700"
-                  >
-                    Locate Freight Now
-                  </Button>
-                </form>
-
-                {trackedRef && (
-                  <div
-                    className="mt-4 rounded-lg bg-emerald-50 border-l-4 border-emerald-600 p-4 text-sm text-slate-800 dark:bg-emerald-950/50 dark:text-slate-200 space-y-1"
-                    aria-live="polite"
-                  >
-                    <strong className="block text-[#0D1624] dark:text-white">
-                      Reference #{trackedRef} — Active ELD Telemetry Connected
-                    </strong>
-                    <p>
-                      Carrier: ASHDEL LLC (USDOT #3628487 | MC #1242182 | SCAC: AKNN)
-                    </p>
-                    <p>
-                      Status: GPS tracking active via FMCSA-registered ELD. For live
-                      customer visibility link or instant ePOD copy, call 24/7 Dispatch at{' '}
-                      <strong>(708) 949-1320</strong> or email{' '}
-                      <strong>Ashdeltruckingllc@gmail.com</strong>.
+                      Lock in this rate with Business Development: <strong>(708) 439-8493</strong>{' '}
+                      or Operations: <strong>(708) 949-1026</strong>.
                     </p>
                   </div>
                 )}
@@ -260,10 +197,7 @@ export function QuoteTrackAndCareers() {
 
       <section id="careers" className="py-16 bg-slate-50 dark:bg-[#0d1522]">
         <div className="w-[92%] max-w-[1240px] mx-auto">
-          <div
-            data-gsap="section-header"
-            className="text-center max-w-[780px] mx-auto mb-10"
-          >
+          <div data-gsap="section-header" className="text-center max-w-[780px] mx-auto mb-10">
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-emerald-600 dark:text-emerald-400 mb-2">
               DRIVE WITH US
             </span>
@@ -271,15 +205,12 @@ export function QuoteTrackAndCareers() {
               CDL-A Career Opportunities — Orland Park, IL &amp; Houston, TX
             </h2>
             <p className="text-slate-600 dark:text-slate-300">
-              Join a 0% FMCSA crash-rated fleet with dedicated lane stability, modern
-              Class 8 sleepers, and transparent driver pay.
+              Join a 0% FMCSA crash-rated fleet with dedicated lane stability, modern Class 8
+              sleepers, and transparent driver pay.
             </p>
           </div>
 
-          <div
-            data-gsap-group="split"
-            className="grid grid-cols-1 lg:grid-cols-2 gap-7"
-          >
+          <div data-gsap-group="split" className="grid grid-cols-1 lg:grid-cols-2 gap-7">
             <Card data-gsap="slide-left">
               <CardHeader className="pb-2">
                 <CardTitle>Why Professional Drivers Choose ASHDEL LLC</CardTitle>
@@ -300,12 +231,12 @@ export function QuoteTrackAndCareers() {
                   </li>
                   <li className="py-2.5">
                     <strong className="text-[#0D1624] dark:text-white">Modern Equipment:</strong>{' '}
-                    Well-maintained Class 8 sleepers &amp; 53&apos; dry vans with 24/7
-                    dispatch support
+                    Well-maintained Class 8 sleepers &amp; 53&apos; dry vans with 24/7 dispatch
+                    support
                   </li>
                   <li className="py-2.5">
-                    <strong className="text-[#0D1624] dark:text-white">Endorsement Bonuses:</strong> Extra
-                    incentives for TWIC, Hazmat (H/X), and Tanker (N/T) credentials
+                    <strong className="text-[#0D1624] dark:text-white">Endorsement Bonuses:</strong>{' '}
+                    Extra incentives for TWIC, Hazmat (H/X), and Tanker (N/T) credentials
                   </li>
                 </ul>
               </CardContent>
@@ -315,8 +246,7 @@ export function QuoteTrackAndCareers() {
               <CardHeader className="pb-3">
                 <CardTitle>Driver Pre-Qualification Form</CardTitle>
                 <CardDescription>
-                  Submit your contact details for same-day review by Operations at (708)
-                  949-1026.
+                  Submit your contact details for same-day review by Operations at (708) 949-1026.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -361,10 +291,7 @@ export function QuoteTrackAndCareers() {
                     </div>
                     <div className="space-y-1.5">
                       <Label htmlFor="driver-endorsement">Primary Endorsement</Label>
-                      <Select
-                        value={driverEndorsement}
-                        onValueChange={setDriverEndorsement}
-                      >
+                      <Select value={driverEndorsement} onValueChange={setDriverEndorsement}>
                         <SelectTrigger id="driver-endorsement" className="w-full">
                           <SelectValue />
                         </SelectTrigger>
@@ -395,9 +322,9 @@ export function QuoteTrackAndCareers() {
                       Application Received for {driverName}
                     </strong>
                     <p>
-                      Profile: {driverExp} ({driverEndorsement}). Our recruiting &amp;
-                      safety desk will contact you at {driverPhone}. For immediate
-                      inquiries, call <strong>(708) 949-1026</strong>.
+                      Profile: {driverExp} ({driverEndorsement}). Our recruiting &amp; safety desk
+                      will contact you at {driverPhone}. For immediate inquiries, call{' '}
+                      <strong>(708) 949-1026</strong>.
                     </p>
                   </div>
                 )}

@@ -90,11 +90,7 @@ const INITIAL_TESTIMONIALS: Testimonial[] = [
   },
 ]
 
-export function ClientsAndTestimonials({
-  clients,
-}: {
-  clients: ClientItem[]
-}) {
+export function ClientsAndTestimonials({ clients }: { clients: ClientItem[] }) {
   const [filter, setFilter] = useState<'all' | TestimonialCategory>('all')
   const [testimonials, setTestimonials] = useState<Testimonial[]>(INITIAL_TESTIMONIALS)
   const [modalOpen, setModalOpen] = useState(false)
@@ -150,9 +146,7 @@ export function ClientsAndTestimonials({
   )
 
   const visibleTestimonials =
-    filter === 'all'
-      ? testimonials
-      : testimonials.filter((item) => item.category === filter)
+    filter === 'all' ? testimonials : testimonials.filter((item) => item.category === filter)
 
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -186,10 +180,7 @@ export function ClientsAndTestimonials({
     <>
       <section id="clients" className="py-16 overflow-x-clip">
         <div className="w-[92%] max-w-[1240px] mx-auto">
-          <div
-            data-gsap="section-header"
-            className="text-center max-w-[780px] mx-auto mb-10"
-          >
+          <div data-gsap="section-header" className="text-center max-w-[780px] mx-auto mb-10">
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 dark:text-sky-400 mb-2">
               OUR CLIENTS &amp; NETWORK PARTNERS
             </span>
@@ -197,15 +188,12 @@ export function ClientsAndTestimonials({
               Trusted by National Leaders, Class I Railroads &amp; Public Agencies
             </h2>
             <p className="text-slate-600 dark:text-slate-300">
-              ASHDEL LLC supports enterprise retail, parcel, intermodal rail networks,
-              and municipal procurement offices across Texas and Illinois.
+              ASHDEL LLC supports enterprise retail, parcel, intermodal rail networks, and municipal
+              procurement offices across Texas and Illinois.
             </p>
           </div>
 
-          <div
-            data-gsap-group="stagger"
-            className="grid grid-cols-1 md:grid-cols-3 gap-6"
-          >
+          <div data-gsap-group="stagger" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Card data-gsap="stagger-item">
               <CardHeader className="pb-2">
                 <Badge className="w-fit mb-2">ENTERPRISE RETAIL &amp; CARRIERS</Badge>
@@ -222,8 +210,8 @@ export function ClientsAndTestimonials({
                     Freight Linehaul Surge Support
                   </li>
                   <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">J.B. Hunt</strong> — Power-Only
-                    &amp; Intermodal Partner Network
+                    <strong className="text-[#0D1624] dark:text-white">J.B. Hunt</strong> —
+                    Power-Only &amp; Intermodal Partner Network
                   </li>
                   <li className="py-2">
                     <strong className="text-[#0D1624] dark:text-white">
@@ -249,11 +237,15 @@ export function ClientsAndTestimonials({
                     Chicagoland &amp; Houston Intermodal Ramps
                   </li>
                   <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">Union Pacific Railroad</strong> —
-                    Gulf Coast &amp; Midwest Container Hubs
+                    <strong className="text-[#0D1624] dark:text-white">
+                      Union Pacific Railroad
+                    </strong>{' '}
+                    — Gulf Coast &amp; Midwest Container Hubs
                   </li>
                   <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">Norfolk Southern &amp; CSX</strong>{' '}
+                    <strong className="text-[#0D1624] dark:text-white">
+                      Norfolk Southern &amp; CSX
+                    </strong>{' '}
                     — Eastern &amp; Midwest Rail Interchange
                   </li>
                   <li className="py-2">
@@ -276,8 +268,8 @@ export function ClientsAndTestimonials({
               <CardContent>
                 <ul className="divide-y divide-slate-200 dark:divide-white/10 text-sm text-slate-600 dark:text-slate-300">
                   <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">City of Houston (TX)</strong> —
-                    Strategic Procurement &amp; Municipal Supply
+                    <strong className="text-[#0D1624] dark:text-white">City of Houston (TX)</strong>{' '}
+                    — Strategic Procurement &amp; Municipal Supply
                   </li>
                   <li className="py-2">
                     <strong className="text-[#0D1624] dark:text-white">Harris County (TX)</strong> —
@@ -316,10 +308,7 @@ export function ClientsAndTestimonials({
             onMouseEnter={() => carouselTweenRef.current?.pause()}
             onMouseLeave={() => carouselTweenRef.current?.resume()}
           >
-            <div
-              ref={carouselTrackRef}
-              className="flex w-max items-center"
-            >
+            <div ref={carouselTrackRef} className="flex w-max items-center">
               {[0, 1].map((dupIndex) => (
                 <div
                   key={dupIndex}
@@ -370,10 +359,7 @@ export function ClientsAndTestimonials({
 
       <section id="testimonials" className="py-16 bg-[#0D1624] text-white">
         <div className="w-[92%] max-w-[1240px] mx-auto">
-          <div
-            data-gsap="section-header"
-            className="text-center max-w-[780px] mx-auto mb-10"
-          >
+          <div data-gsap="section-header" className="text-center max-w-[780px] mx-auto mb-10">
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-amber-400 mb-2">
               CLIENT TESTIMONIALS
             </span>
@@ -381,8 +367,8 @@ export function ClientsAndTestimonials({
               What Shippers, Rail Managers &amp; Public Agencies Say
             </h2>
             <p className="text-slate-300">
-              Verified performance across Midwest–Gulf Coast retail, intermodal ramp
-              drayage, dedicated fleets, and public-sector logistics.
+              Verified performance across Midwest–Gulf Coast retail, intermodal ramp drayage,
+              dedicated fleets, and public-sector logistics.
             </p>
 
             <div className="flex flex-wrap justify-center gap-2.5 mt-5">
@@ -439,7 +425,7 @@ export function ClientsAndTestimonials({
             ))}
           </div>
 
-          <div className="text-center mt-8">
+          {/* <div className="text-center mt-8">
             <Button
               variant="outline"
               className="border-sky-300/60 bg-[#0D1624]/45 text-white backdrop-blur-sm hover:bg-white/15 hover:text-white"
@@ -447,7 +433,7 @@ export function ClientsAndTestimonials({
             >
               + Submit Client Review
             </Button>
-          </div>
+          </div> */}
         </div>
 
         <Dialog open={modalOpen} onOpenChange={setModalOpen}>
