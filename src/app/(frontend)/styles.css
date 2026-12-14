@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-space-grotesk), var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
@@ -51,6 +53,28 @@
   --radius: 0.625rem;
 }
 
+.dark {
+  --background: #09111d;
+  --foreground: #f1f5f9;
+  --card: #0f1a2b;
+  --card-foreground: #f1f5f9;
+  --popover: #0f1a2b;
+  --popover-foreground: #f1f5f9;
+  --primary: #0284c7;
+  --primary-foreground: #ffffff;
+  --secondary: #132033;
+  --secondary-foreground: #f1f5f9;
+  --muted: #132033;
+  --muted-foreground: #94a3b8;
+  --accent: #132033;
+  --accent-foreground: #f1f5f9;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #1e293b;
+  --input: #334155;
+  --ring: #38bdf8;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -61,5 +85,22 @@
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
     letter-spacing: -0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  header,
+  section,
+  footer,
+  [data-slot='card'],
+  [data-slot='input'],
+  [data-slot='textarea'],
+  [data-slot='select-trigger'],
+  [data-slot='dialog-content'] {
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease,
+      color 300ms ease;
   }
 }
