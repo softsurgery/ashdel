@@ -16,18 +16,25 @@ export function HeroAndModes() {
           data-gsap="hero-bg"
           src="/images/trucks.png"
           alt="ASHDEL LLC Class 8 sleeper tractors and 53-foot dry van trailers"
-          className="absolute inset-0 w-full h-full object-cover object-[center_55%] opacity-25 pointer-events-none"
+          className="absolute inset-y-0 right-0 w-full lg:w-[68%] h-full object-cover object-[center_55%] opacity-40 lg:opacity-95 pointer-events-none"
         />
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="absolute inset-0 pointer-events-none lg:hidden"
           style={{
             background:
-              'linear-gradient(115deg, rgba(13,22,36,0.96) 0%, rgba(13,22,36,0.86) 48%, rgba(27,73,101,0.72) 100%)',
+              'linear-gradient(180deg, rgba(13,22,36,0.92) 0%, rgba(13,22,36,0.82) 100%)',
+          }}
+        />
+        <div
+          className="hidden lg:block absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(90deg, #0D1624 0%, #0D1624 34%, rgba(13,22,36,0.72) 48%, rgba(13,22,36,0.10) 68%, rgba(13,22,36,0.18) 100%)',
           }}
         />
 
-        <div className="relative z-10 w-[92%] max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-9 items-center">
-          <div>
+        <div className="relative z-10 w-[92%] max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-9 items-center">
+          <div className="max-w-[540px]">
             <div className="flex flex-wrap gap-2.5 mb-4">
               <Badge
                 data-gsap="hero-badge"
@@ -102,7 +109,7 @@ export function HeroAndModes() {
 
           <div
             data-gsap="hero-metrics"
-            className="rounded-2xl bg-[#0D1624]/85 border border-white/15 p-6 backdrop-blur-md shadow-2xl"
+            className="w-full lg:max-w-[400px] lg:justify-self-end rounded-2xl bg-[#0D1624]/80 border border-white/15 p-5 backdrop-blur-md shadow-2xl"
           >
             <div className="flex items-center justify-between mb-3.5">
               <h3 className="text-xs font-bold uppercase tracking-widest text-sky-300">
