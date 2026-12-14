@@ -24,6 +24,13 @@ import { Textarea } from '@/components/ui/textarea'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 
+export interface ClientItem {
+  id: string
+  name: string
+  logoUrl?: string | null
+  darkLogoUrl?: string | null
+}
+
 type TestimonialCategory = 'retail' | 'rail' | 'gov'
 
 interface Testimonial {
@@ -83,7 +90,11 @@ const INITIAL_TESTIMONIALS: Testimonial[] = [
   },
 ]
 
-export function ClientsAndTestimonials() {
+export function ClientsAndTestimonials({
+  clients,
+}: {
+  clients: ClientItem[]
+}) {
   const [filter, setFilter] = useState<'all' | TestimonialCategory>('all')
   const [testimonials, setTestimonials] = useState<Testimonial[]>(INITIAL_TESTIMONIALS)
   const [modalOpen, setModalOpen] = useState(false)
@@ -93,6 +104,29 @@ export function ClientsAndTestimonials() {
   const [newQuote, setNewQuote] = useState('')
   const testimonialsGridRef = useRef<HTMLDivElement>(null)
   const hasMountedFilterRef = useRef(false)
+  const carouselRef = useRef<HTMLDivElement>(null)
+  const carouselTrackRef = useRef<HTMLDivElement>(null)
+  const carouselTweenRef = useRef<gsap.core.Tween | null>(null)
+
+  useGSAP(
+    () => {
+      if (!carouselTrackRef.current || !clients.length) return
+      const mm = gsap.matchMedia()
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        carouselTweenRef.current = gsap.to(carouselTrackRef.current, {
+          xPercent: -50,
+          duration: 24,
+          ease: 'none',
+          repeat: -1,
+        })
+      })
+      return () => {
+        carouselTweenRef.current?.kill()
+        carouselTweenRef.current = null
+      }
+    },
+    { scope: carouselRef, dependencies: [clients] },
+  )
 
   useGSAP(
     () => {
@@ -150,7 +184,7 @@ export function ClientsAndTestimonials() {
 
   return (
     <>
-      <section id="clients" className="py-16">
+      <section id="clients" className="py-16 overflow-x-clip">
         <div className="w-[92%] max-w-[1240px] mx-auto">
           <div
             data-gsap="section-header"
@@ -271,31 +305,67 @@ export function ClientsAndTestimonials() {
               </CardContent>
             </Card>
           </div>
-
-          <div
-            data-gsap-group="pop"
-            className="mt-7 p-4 rounded-xl bg-slate-100 border border-slate-200 dark:bg-[#0d1522] dark:border-white/10 flex flex-wrap items-center justify-around gap-3"
-            aria-label="Featured Client Ecosystem"
-          >
-            {[
-              'AMAZON',
-              'FEDEX',
-              'J.B. HUNT',
-              'BNSF RAILWAY',
-              'UNION PACIFIC',
-              'CITY OF HOUSTON',
-              'COOK COUNTY / IDOT',
-            ].map((name) => (
-              <span
-                key={name}
-                data-gsap="pop-item"
-                className="font-extrabold text-sm tracking-wide text-slate-700 px-3.5 py-1.5 bg-white rounded-md border border-slate-200 dark:bg-[#0f1a2b] dark:text-slate-200 dark:border-white/10"
-              >
-                {name}
-              </span>
-            ))}
-          </div>
         </div>
+
+        {clients.length > 0 && (
+          <div
+            ref={carouselRef}
+            data-gsap="reveal"
+            className="mt-9 w-screen relative left-1/2 -translate-x-1/2 py-6 bg-slate-100 border-y border-slate-200 dark:bg-[#0d1522] dark:border-white/10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+            aria-label="Featured Client Ecosystem"
+            onMouseEnter={() => carouselTweenRef.current?.pause()}
+            onMouseLeave={() => carouselTweenRef.current?.resume()}
+          >
+            <div
+              ref={carouselTrackRef}
+              className="flex w-max items-center"
+            >
+              {[0, 1].map((dupIndex) => (
+                <div
+                  key={dupIndex}
+                  aria-hidden={dupIndex === 1}
+                  className="flex shrink-0 items-center gap-6 pr-6"
+                >
+                  {clients.map((client) => (
+                    <span
+                      key={`${dupIndex}-${client.id}`}
+                      className="font-extrabold text-base tracking-wide text-slate-700 px-7 py-3.5 bg-white rounded-xl border border-slate-200 dark:bg-[#0f1a2b] dark:text-slate-200 dark:border-white/10 inline-flex items-center justify-center whitespace-nowrap shrink-0"
+                    >
+                      {client.logoUrl || client.darkLogoUrl ? (
+                        <>
+                          {client.logoUrl && (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                              src={client.logoUrl}
+                              alt={dupIndex === 0 ? client.name : ''}
+                              className={cn(
+                                'h-12 sm:h-14 w-auto object-contain',
+                                client.darkLogoUrl && 'dark:hidden',
+                              )}
+                            />
+                          )}
+                          {client.darkLogoUrl && (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                              src={client.darkLogoUrl}
+                              alt={dupIndex === 0 ? client.name : ''}
+                              className={cn(
+                                'h-12 sm:h-14 w-auto object-contain',
+                                client.logoUrl ? 'hidden dark:block' : 'block',
+                              )}
+                            />
+                          )}
+                        </>
+                      ) : (
+                        client.name
+                      )}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       <section id="testimonials" className="py-16 bg-[#0D1624] text-white">
