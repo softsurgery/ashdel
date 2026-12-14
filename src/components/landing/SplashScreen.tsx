@@ -105,29 +105,10 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           data-splash="emblem"
-          src="/images/logo.png"
+          src="/images/logo-dark.png"
           alt="ASHDEL LLC"
-          className="h-12 w-auto object-contain mb-3 drop-shadow-[0_0_24px_rgba(56,189,248,0.25)]"
+          className="h-24 w-auto object-contain mb-3 drop-shadow-[0_0_24px_rgba(56,189,248,0.25)]"
         />
-
-        <div data-splash="title" className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-          ASHDEL <span className="text-sky-300">LLC</span>
-        </div>
-
-        <div
-          data-splash="pills"
-          className="flex flex-wrap items-center justify-center gap-2 mt-4 text-[11px] font-bold text-slate-300"
-        >
-          <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/10">
-            USDOT #3628487
-          </span>
-          <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/10">
-            MC #1242182
-          </span>
-          <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/10">
-            SCAC: AKNN
-          </span>
-        </div>
 
         <div className="w-48 h-1 rounded-full bg-white/10 overflow-hidden mt-6">
           <div

@@ -61,9 +61,15 @@ export function TopHeader() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/logo.png"
+              src="/images/logo.png?v=2"
               alt="ASHDEL LLC"
-              className="h-10 sm:h-11 w-auto object-contain"
+              className="h-10 sm:h-11 w-auto object-contain dark:hidden"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo-dark.png"
+              alt="ASHDEL LLC"
+              className="hidden dark:block h-10 sm:h-11 w-auto object-contain"
             />
           </a>
 
