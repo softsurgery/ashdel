@@ -31,19 +31,6 @@ export function LandingAnimations({ children }: { children: React.ReactNode }) {
           clearProps: 'transform,opacity',
         })
           .from(
-            '[data-gsap="hero-badge"]',
-            {
-              y: 16,
-              scale: 0.92,
-              opacity: 0,
-              stagger: 0.07,
-              duration: 0.45,
-              ease: 'back.out(1.4)',
-              clearProps: 'transform,opacity',
-            },
-            '-=0.25',
-          )
-          .from(
             '[data-gsap="hero-title"]',
             {
               y: 28,

@@ -1,6 +1,5 @@
 import React from 'react'
 import { AlertTriangle, Container, ShieldCheck, TrainFront, Truck } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -35,29 +34,6 @@ export function HeroAndModes() {
 
         <div className="relative z-10 w-[92%] max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-9 items-center">
           <div className="max-w-[540px]">
-            <div className="flex flex-wrap gap-2.5 mb-4">
-              <Badge
-                data-gsap="hero-badge"
-                variant="outline"
-                className="border-emerald-400/70 bg-emerald-500/20 text-emerald-300 rounded-full"
-              >
-                0% FMCSA Crash Rating
-              </Badge>
-              <Badge
-                data-gsap="hero-badge"
-                variant="outline"
-                className="border-amber-400/70 bg-amber-500/20 text-amber-200 rounded-full"
-              >
-                48 Contiguous States + D.C.
-              </Badge>
-              <Badge
-                data-gsap="hero-badge"
-                variant="outline"
-                className="border-sky-300/70 bg-sky-500/20 text-sky-200 rounded-full"
-              >
-                SCAC: AKNN
-              </Badge>
-            </div>
             <h1
               data-gsap="hero-title"
               className="text-3xl sm:text-4xl lg:text-[2.7rem] font-extrabold leading-[1.14] tracking-tight mb-4"
