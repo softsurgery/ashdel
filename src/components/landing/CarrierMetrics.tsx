@@ -5,36 +5,24 @@ const METRICS = [
     count: '14',
     display: '14',
     label: 'Class 8 Sleepers',
-    sub: '4 Owned \u2022 8 Leased \u2022 2 Partner',
-    iconSrc: '/images/metrics/sleepers.png',
-    iconAlt: 'Class 8 Sleeper Tractor icon',
   },
   {
     count: '23',
     display: '23',
     label: 'Active CDL-A Drivers',
-    sub: '12 TWIC \u2022 6 H/X \u2022 6 N/T',
-    iconSrc: '/images/metrics/drivers.png',
-    iconAlt: 'Active CDL-A Drivers icon',
   },
   {
     count: '25',
     prefix: '+',
     display: '+25',
     label: '90-Day Surge Units',
-    sub: '+10 in 30d / +15 in 90d',
-    iconSrc: '/images/metrics/surge.png',
-    iconAlt: '90-Day Surge Units icon',
   },
   {
     count: '2',
     prefix: '$',
     suffix: 'M',
     display: '$2M',
-    label: 'Insurance',
-    sub: '$1M Auto \u2022 $100K+ Cargo',
-    iconSrc: '/images/metrics/insurance.png',
-    iconAlt: 'Insurance coverage icon',
+    label: 'Insurance Coverage',
   },
 ]
 
@@ -49,9 +37,10 @@ export function CarrierMetrics() {
           <h2 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
             Asset-Backed Capacity &amp; Compliance
           </h2>
-          <p className="text-slate-600 dark:text-slate-300">
-            Verified fleet capacity, credentialed CDL-A drivers, and institutional coverage
-            supporting our Midwest and Gulf Coast corridors.
+          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Backed by owned, leased, and partner Class 8 sleepers, TWIC- and endorsement-cleared
+            CDL-A drivers, rapid 30- and 90-day surge capacity, and $2M institutional auto and
+            cargo liability coverage across our Midwest and Gulf Coast corridors.
           </p>
         </div>
 
@@ -59,36 +48,23 @@ export function CarrierMetrics() {
           data-gsap-group="stagger"
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
-          {METRICS.map(({ count, prefix, suffix, display, label, sub, iconSrc, iconAlt }) => (
+          {METRICS.map(({ count, prefix, suffix, display, label }) => (
             <div
               key={label}
               data-gsap="stagger-item"
-              className="h-full min-h-[140px] rounded-xl bg-white text-[#0D1624] border border-slate-200 dark:bg-[#132033]/50 dark:text-white dark:border-white/10 p-5 shadow-sm flex items-center gap-4"
+              className="h-full rounded-xl bg-white text-[#0D1624] border border-slate-200 dark:bg-[#132033]/70 dark:text-white dark:border-white/10 px-5 py-7 shadow-sm flex flex-col items-center justify-center text-center"
             >
-              <span className="inline-flex h-[72px] w-[72px] items-center justify-center rounded-xl overflow-hidden border border-slate-200/80 dark:border-white/15 shrink-0">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={iconSrc}
-                  alt={iconAlt}
-                  className="h-full w-full object-contain dark:invert dark:hue-rotate-180"
-                />
+              <span
+                data-gsap-count={count}
+                data-gsap-prefix={prefix}
+                data-gsap-suffix={suffix}
+                className="block text-4xl font-extrabold text-[#0D1624] dark:text-white leading-none tracking-tight"
+              >
+                {display}
               </span>
-              <div className="min-w-0">
-                <span
-                  data-gsap-count={count}
-                  data-gsap-prefix={prefix}
-                  data-gsap-suffix={suffix}
-                  className="block text-2xl font-extrabold text-[#0D1624] dark:text-white leading-tight"
-                >
-                  {display}
-                </span>
-                <span className="block text-xs font-bold text-sky-600 dark:text-sky-300 mt-0.5">
-                  {label}
-                </span>
-                <span className="block text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
-                  {sub}
-                </span>
-              </div>
+              <span className="block text-sm font-semibold text-slate-600 dark:text-slate-300 mt-2">
+                {label}
+              </span>
             </div>
           ))}
         </div>

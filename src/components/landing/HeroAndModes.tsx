@@ -1,11 +1,10 @@
-import React from 'react'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 export function HeroAndModes() {
   return (
     <>
-      <section id="home" className="relative bg-[#0D1624] text-white pt-16 pb-24 overflow-hidden">
+      <section id="home" className="relative bg-[#0D1624] text-white pt-24 pb-36 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           data-gsap="hero-bg"
@@ -106,9 +105,9 @@ export function HeroAndModes() {
               key={title}
               data-gsap="mode-card"
               href="#services"
-              className="h-full min-h-[160px] rounded-xl bg-white text-[#0D1624] border border-slate-200 dark:bg-[#132033]/50 dark:text-white dark:border-white/10 p-4.5 shadow-xl transition-transform hover:-translate-y-1 flex flex-col gap-2.5"
+              className="h-full rounded-xl bg-white text-[#0D1624] border border-slate-200 dark:bg-[#132033]/75 dark:text-white dark:border-white/10 p-5 shadow-lg transition-transform hover:-translate-y-1 flex flex-col gap-3"
             >
-              <span className="inline-flex h-[72px] w-[72px] items-center justify-center rounded-xl overflow-hidden border border-slate-200/80 dark:border-white/15 shrink-0">
+              <span className="inline-flex h-16 w-16 items-center justify-center shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={iconSrc}
@@ -116,10 +115,10 @@ export function HeroAndModes() {
                   className="h-full w-full object-contain dark:invert dark:hue-rotate-180"
                 />
               </span>
-              <h4 className="text-sm font-extrabold uppercase tracking-wide text-[#0D1624] dark:text-white">
+              <h4 className="text-[15px] font-bold text-[#0D1624] dark:text-white leading-snug">
                 {title}
               </h4>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-snug">{desc}</p>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{desc}</p>
             </a>
           ))}
         </div>

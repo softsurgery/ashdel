@@ -84,20 +84,17 @@ export function TopHeader() {
                 : 'hidden',
             )}
           >
+            <a href="/#clients" className={navLinkClass} onClick={closeMenu}>
+              Our Clients
+            </a>
             <a href="/#about" className={navLinkClass} onClick={closeMenu}>
               About Company
             </a>
             <a href="/#services" className={navLinkClass} onClick={closeMenu}>
               Services &amp; Fleet
             </a>
-            <a href="/#clients" className={navLinkClass} onClick={closeMenu}>
-              Our Clients
-            </a>
             <a href="/#testimonials" className={navLinkClass} onClick={closeMenu}>
               Testimonials
-            </a>
-            <a href="/rate-estimator" className={navLinkClass} onClick={closeMenu}>
-              Rate Estimator
             </a>
             <a href="/careers" className={navLinkClass} onClick={closeMenu}>
               Drive With Us

@@ -7,7 +7,8 @@ import { HeroAndModes } from '@/components/landing/HeroAndModes'
 import { CarrierMetrics } from '@/components/landing/CarrierMetrics'
 import { AboutAndServices } from '@/components/landing/AboutAndServices'
 import {
-  ClientsAndTestimonials,
+  ClientsSection,
+  TestimonialsSection,
   type ClientItem,
   type TestimonialItem,
 } from '@/components/landing/ClientsAndTestimonials'
@@ -65,8 +66,9 @@ export default async function HomePage() {
       <main>
         <HeroAndModes />
         <CarrierMetrics />
+        <ClientsSection clients={clients} />
         <AboutAndServices />
-        <ClientsAndTestimonials clients={clients} testimonials={testimonials} />
+        <TestimonialsSection testimonials={testimonials} />
         <TermsAndFooter />
       </main>
     </LandingAnimations>

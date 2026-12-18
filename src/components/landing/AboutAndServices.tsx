@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 export function AboutAndServices() {
   return (
     <>
-      <section id="about" className="py-16">
+      <section id="about" className="py-16 bg-slate-50 dark:bg-[#0d1522]">
         <div className="w-[92%] max-w-[1240px] mx-auto">
           <div data-gsap="section-header" className="text-center max-w-[780px] mx-auto mb-10">
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 dark:text-sky-400 mb-2">
@@ -77,7 +77,7 @@ export function AboutAndServices() {
         </div>
       </section>
 
-      <section id="services" className="py-16 bg-slate-100 dark:bg-[#0d1522]">
+      <section id="services" className="py-16">
         <div className="w-[92%] max-w-[1240px] mx-auto">
           <div data-gsap="section-header" className="text-center max-w-[780px] mx-auto mb-10">
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-amber-600 dark:text-amber-400 mb-2">
