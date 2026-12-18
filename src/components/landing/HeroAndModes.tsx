@@ -80,25 +80,25 @@ export function HeroAndModes() {
             {
               title: "53' Dry Van FTL",
               desc: '48-state enclosed truckload for retail, CPG & packaging lanes.',
-              iconSrc: '/images/modes/dry-van.jpg',
+              iconSrc: '/images/modes/dry-van.png',
               iconAlt: "53' Dry Van FTL icon",
             },
             {
               title: 'Drop-and-Hook Pools',
               desc: 'Pre-staged trailer pools & power-only rapid dock turns.',
-              iconSrc: '/images/modes/drop-hook.jpg',
+              iconSrc: '/images/modes/drop-hook.png',
               iconAlt: 'Drop-and-Hook Pools icon',
             },
             {
               title: 'Intermodal Rail Drayage',
               desc: 'UIIA Chicago & Houston ramp drayage with 12 TWIC drivers.',
-              iconSrc: '/images/modes/intermodal.jpg',
+              iconSrc: '/images/modes/intermodal.png',
               iconAlt: 'Intermodal Rail Drayage icon',
             },
             {
               title: 'Dedicated Contract Carriage',
               desc: '2,500+ mi/wk dedicated fleets & partner 3PL surge.',
-              iconSrc: '/images/modes/dedicated.jpg',
+              iconSrc: '/images/modes/dedicated.png',
               iconAlt: 'Dedicated Contract Carriage icon',
             },
           ].map(({ title, desc, iconSrc, iconAlt }) => (
@@ -108,12 +108,12 @@ export function HeroAndModes() {
               href="#services"
               className="h-full min-h-[160px] rounded-xl bg-white text-[#0D1624] border border-slate-200 dark:bg-[#132033]/50 dark:text-white dark:border-white/10 p-4.5 shadow-xl transition-transform hover:-translate-y-1 flex flex-col gap-2.5"
             >
-              <span className="inline-flex h-[72px] w-[72px] items-center justify-center rounded-xl overflow-hidden bg-white border border-slate-200/80 dark:border-white/15 shrink-0">
+              <span className="inline-flex h-[72px] w-[72px] items-center justify-center rounded-xl overflow-hidden border border-slate-200/80 dark:border-white/15 shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={iconSrc}
                   alt={iconAlt}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain dark:invert dark:hue-rotate-180"
                 />
               </span>
               <h4 className="text-sm font-extrabold uppercase tracking-wide text-[#0D1624] dark:text-white">

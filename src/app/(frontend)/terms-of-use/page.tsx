@@ -13,13 +13,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const doc = await getContentBySlug(TERMS_SLUGS)
 
   if (!doc) {
-    return { title: 'Terms of Use | ASHDEL LLC' }
+    return { title: 'Terms & Conditions | ASHDEL LLC' }
   }
 
   return {
     title: `${doc.title} | ASHDEL LLC`,
     description:
-      'Terms & Conditions of Carriage, Cargo Liability, Accessorials, and Website Use for ASHDEL LLC (USDOT #3628487 | MC #1242182 | SCAC: AKNN).',
+      'Terms & Conditions and Terms of Use for ASHDEL LLC (USDOT #3628487 | MC #1242182 | SCAC: AKNN).',
   }
 }
 

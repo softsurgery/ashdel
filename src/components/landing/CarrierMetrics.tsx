@@ -6,7 +6,7 @@ const METRICS = [
     display: '14',
     label: 'Class 8 Sleepers',
     sub: '4 Owned \u2022 8 Leased \u2022 2 Partner',
-    iconSrc: '/images/metrics/sleepers.jpg',
+    iconSrc: '/images/metrics/sleepers.png',
     iconAlt: 'Class 8 Sleeper Tractor icon',
   },
   {
@@ -14,7 +14,7 @@ const METRICS = [
     display: '23',
     label: 'Active CDL-A Drivers',
     sub: '12 TWIC \u2022 6 H/X \u2022 6 N/T',
-    iconSrc: '/images/metrics/drivers.jpg',
+    iconSrc: '/images/metrics/drivers.png',
     iconAlt: 'Active CDL-A Drivers icon',
   },
   {
@@ -23,7 +23,7 @@ const METRICS = [
     display: '+25',
     label: '90-Day Surge Units',
     sub: '+10 in 30d / +15 in 90d',
-    iconSrc: '/images/metrics/surge.jpg',
+    iconSrc: '/images/metrics/surge.png',
     iconAlt: '90-Day Surge Units icon',
   },
   {
@@ -33,7 +33,7 @@ const METRICS = [
     display: '$2M',
     label: 'Insurance',
     sub: '$1M Auto \u2022 $100K+ Cargo',
-    iconSrc: '/images/metrics/insurance.jpg',
+    iconSrc: '/images/metrics/insurance.png',
     iconAlt: 'Insurance coverage icon',
   },
 ]
@@ -65,12 +65,12 @@ export function CarrierMetrics() {
               data-gsap="stagger-item"
               className="h-full min-h-[140px] rounded-xl bg-white text-[#0D1624] border border-slate-200 dark:bg-[#132033]/50 dark:text-white dark:border-white/10 p-5 shadow-sm flex items-center gap-4"
             >
-              <span className="inline-flex h-[72px] w-[72px] items-center justify-center rounded-xl overflow-hidden bg-white border border-slate-200/80 dark:border-white/15 shrink-0">
+              <span className="inline-flex h-[72px] w-[72px] items-center justify-center rounded-xl overflow-hidden border border-slate-200/80 dark:border-white/15 shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={iconSrc}
                   alt={iconAlt}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain dark:invert dark:hue-rotate-180"
                 />
               </span>
               <div className="min-w-0">

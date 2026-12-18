@@ -157,38 +157,25 @@ export function AboutAndServices() {
           >
             {[
               {
-                tag: 'MODE 01',
                 title: "53' Dry Van Full Truckload",
                 desc: '48-state enclosed FTL for Retail, CPG, Big-Box Distribution Centers, Paper Rolls, Corrugated Packaging, and Forestry Products.',
-                tagColor: 'text-sky-600',
               },
               {
-                tag: 'MODE 02',
                 title: 'Drop-and-Hook Trailer Pools',
                 desc: "Pre-staged 53' dry van pools, power-only trailer repositioning, and rapid dock turns backed by $50,000 Trailer Interchange coverage.",
-                tagColor: 'text-indigo-700',
               },
               {
-                tag: 'MODE 03',
                 title: 'Intermodal & Rail Drayage',
                 desc: "53' domestic container drayage across Chicago and Houston rail ramps with active UIIA interchange credentials and 12 TWIC drivers.",
-                tagColor: 'text-emerald-600',
               },
               {
-                tag: 'MODE 04',
                 title: 'Dedicated & Partner 3PL',
                 desc: 'Dedicated contract fleets (2,500+ mi/wk floor), JIT milk runs, and liftgate delivery—plus partner 3PL dispatch (in-house Q3/Q4 2027).',
-                tagColor: 'text-amber-600',
               },
             ].map((service) => (
-              <Card key={service.tag} data-gsap="stagger-item">
+              <Card key={service.title} data-gsap="stagger-item">
                 <CardHeader className="pb-2">
-                  <span
-                    className={`text-[11px] font-extrabold tracking-widest ${service.tagColor}`}
-                  >
-                    {service.tag}
-                  </span>
-                  <CardTitle className="mt-1">{service.title}</CardTitle>
+                  <CardTitle>{service.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-slate-600 dark:text-slate-300">{service.desc}</p>

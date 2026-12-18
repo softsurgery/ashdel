@@ -59,7 +59,7 @@ export function TermsAndFooter() {
           <ul className="space-y-2.5">
             <li>
               <Link
-                href="/terms-of-use"
+                href="/privacy-notice"
                 className="text-slate-200 hover:text-white transition-colors"
               >
                 Privacy Notice
@@ -75,7 +75,7 @@ export function TermsAndFooter() {
             </li>
             <li>
               <Link
-                href="/terms-of-use"
+                href="/code-of-conduct"
                 className="text-slate-200 hover:text-white transition-colors"
               >
                 Code of Conduct
