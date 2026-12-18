@@ -1,6 +1,4 @@
-import React from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table'
 
 export function AboutAndServices() {
   return (
@@ -73,63 +71,6 @@ export function AboutAndServices() {
                     <p>sales@ashdelfleet.com</p>
                   </li>
                 </ul>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div
-            data-gsap-group="split"
-            className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-6 mt-7 items-stretch"
-          >
-            <div
-              data-gsap="slide-left"
-              className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 bg-[#0D1624] min-h-[280px]"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/trucks.png"
-                alt="ASHDEL LLC modern Class 8 fleet staged at distribution center"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#0D1624]/95 via-[#0D1624]/70 to-transparent text-white">
-                <strong className="block text-sm">
-                  Modern Class 8 Sleeper Fleet &amp; 53&apos; Dry Vans
-                </strong>
-                <span className="text-xs text-sky-300">
-                  14 active tractors (4 Owned, 8 Leased, 2 Partner) &bull; +10 (30-day) &amp; +15
-                  (90-day) surge capacity
-                </span>
-              </div>
-            </div>
-
-            <Card data-gsap="slide-right">
-              <CardHeader className="pb-2">
-                <CardTitle>Compliance, Insurance &amp; Fleet Profile</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <Table>
-                  <TableBody className="text-xs sm:text-sm">
-                    {[
-                      ['Operating Authority', 'USDOT #3628487 | MC #1242182'],
-                      ['SCAC / NAICS Codes', 'AKNN | 484110, 484121, 484122'],
-                      ['FMCSA Safety Record', '0% Crash Rating (Verified)'],
-                      ['Primary Insurance Carrier', 'Great West Casualty Company'],
-                      ['Auto & General Liability', '$1,000,000 Auto / $2,000,000 Aggregate'],
-                      ['Motor Truck Cargo', '$100,000 Standard ($200K+ Endorsable)'],
-                      ['Trailer Interchange', '$50,000 Active Coverage'],
-                      ['Driver Credentials', '23 CDL-A (12 TWIC, 6 H/X, 6 N/T)'],
-                    ].map(([label, val]) => (
-                      <TableRow key={label} data-gsap="table-row">
-                        <TableCell className="text-slate-600 dark:text-slate-400">
-                          {label}
-                        </TableCell>
-                        <TableCell className="text-right font-bold text-[#0D1624] dark:text-white">
-                          {val}
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
               </CardContent>
             </Card>
           </div>

@@ -9,6 +9,7 @@ import { AboutAndServices } from '@/components/landing/AboutAndServices'
 import {
   ClientsAndTestimonials,
   type ClientItem,
+  type TestimonialItem,
 } from '@/components/landing/ClientsAndTestimonials'
 import { TermsAndFooter } from '@/components/landing/TermsAndFooter'
 import { LandingAnimations } from '@/components/landing/LandingAnimations'
@@ -37,8 +38,26 @@ async function getClients(): Promise<ClientItem[]> {
   }))
 }
 
+async function getTestimonials(): Promise<TestimonialItem[]> {
+  const payload = await getPayload({ config })
+  const result = await payload.find({
+    collection: 'testimonials',
+    sort: 'order',
+    limit: 50,
+  })
+
+  return result.docs.map((doc) => ({
+    id: String(doc.id),
+    category: doc.category,
+    tag: doc.tag,
+    quote: doc.quote,
+    role: doc.role,
+    org: doc.org,
+  }))
+}
+
 export default async function HomePage() {
-  const clients = await getClients()
+  const [clients, testimonials] = await Promise.all([getClients(), getTestimonials()])
 
   return (
     <LandingAnimations>
@@ -47,7 +66,7 @@ export default async function HomePage() {
         <HeroAndModes />
         <CarrierMetrics />
         <AboutAndServices />
-        <ClientsAndTestimonials clients={clients} />
+        <ClientsAndTestimonials clients={clients} testimonials={testimonials} />
         <TermsAndFooter />
       </main>
     </LandingAnimations>

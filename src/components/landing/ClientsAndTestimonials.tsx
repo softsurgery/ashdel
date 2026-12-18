@@ -1,26 +1,6 @@
 'use client'
 
 import React, { useRef, useState } from 'react'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import { Textarea } from '@/components/ui/textarea'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 
@@ -31,9 +11,9 @@ export interface ClientItem {
   darkLogoUrl?: string | null
 }
 
-type TestimonialCategory = 'retail' | 'rail' | 'gov'
+export type TestimonialCategory = 'retail' | 'rail' | 'gov'
 
-interface Testimonial {
+export interface TestimonialItem {
   id: string
   category: TestimonialCategory
   tag: string
@@ -42,67 +22,16 @@ interface Testimonial {
   org: string
 }
 
-const INITIAL_TESTIMONIALS: Testimonial[] = [
-  {
-    id: 't1',
-    category: 'retail',
-    tag: "53' Dry Van & Drop-and-Hook",
-    quote:
-      'ASHDEL LLC has been one of our most dependable asset carriers moving high-velocity retail freight between Chicagoland and Houston. Their 0% crash record, real-time ELD tracking links, and 2-hour ePOD turnaround keep our distribution centers running without a single missed JIT window.',
-    role: 'Director of Regional Linehaul',
-    org: 'National Retail & E-Commerce Fulfillment Partner (Midwest–Gulf Corridor)',
-  },
-  {
-    id: 't2',
-    category: 'rail',
-    tag: 'Intermodal & UIIA Drayage',
-    quote:
-      "Finding a drayage partner with active UIIA credentials, clean equipment, and 12 TWIC-cleared drivers ready on short notice is rare. ASHDEL LLC consistently clears our 53' domestic containers off the Houston and Illinois rail ramps ahead of demurrage deadlines.",
-    role: 'Intermodal Ramp Operations Manager',
-    org: 'Houston & Chicago Rail Drayage Network',
-  },
-  {
-    id: 't3',
-    category: 'retail',
-    tag: 'Dedicated Contract Carriage',
-    quote:
-      "We transitioned three high-volume plant-to-plant lanes to ASHDEL LLC's dedicated fleet, and on-time delivery immediately jumped above 99%. Their Orland Park operations desk communicates proactively and treats our freight like their own.",
-    role: 'Senior Supply Chain Manager',
-    org: 'Corrugated Packaging & Forestry Products Manufacturer',
-  },
-  {
-    id: 't4',
-    category: 'gov',
-    tag: 'TX & IL Municipal Supply',
-    quote:
-      'During urgent municipal supply and public-works staging runs across Harris County, TX and Cook County, IL, ASHDEL LLC delivered liftgate and dry-van loads on exact schedule with full COI documentation and zero safety incidents.',
-    role: 'Procurement & Logistics Coordinator',
-    org: 'Municipal Public Works & Infrastructure Contractor (TX / IL)',
-  },
-  {
-    id: 't5',
-    category: 'rail',
-    tag: '48-State Surge Capacity',
-    quote:
-      'From rapid COI issuance through Great West Casualty to transparent communication from their Business Development ((708) 439-8493) and Operations teams, ASHDEL LLC is our first call whenever we need verified Class 8 sleeper capacity.',
-    role: 'Carrier Relations Lead',
-    org: 'National Tier-1 Freight Brokerage Partner',
-  },
-]
-
-export function ClientsAndTestimonials({ clients }: { clients: ClientItem[] }) {
+export function ClientsAndTestimonials({
+  clients,
+  testimonials,
+}: {
+  clients: ClientItem[]
+  testimonials: TestimonialItem[]
+}) {
   const [filter, setFilter] = useState<'all' | TestimonialCategory>('all')
-  const [testimonials, setTestimonials] = useState<Testimonial[]>(INITIAL_TESTIMONIALS)
-  const [modalOpen, setModalOpen] = useState(false)
-  const [newRole, setNewRole] = useState('')
-  const [newOrg, setNewOrg] = useState('')
-  const [newCategory, setNewCategory] = useState<TestimonialCategory>('retail')
-  const [newQuote, setNewQuote] = useState('')
   const testimonialsGridRef = useRef<HTMLDivElement>(null)
-  const prevTestimonialsFilterRef = useRef({
-    filter,
-    count: testimonials.length,
-  })
+  const prevTestimonialsFilterRef = useRef(filter)
   const carouselRef = useRef<HTMLDivElement>(null)
   const carouselTrackRef = useRef<HTMLDivElement>(null)
   const carouselTweenRef = useRef<gsap.core.Tween | null>(null)
@@ -129,11 +58,10 @@ export function ClientsAndTestimonials({ clients }: { clients: ClientItem[] }) {
 
   useGSAP(
     () => {
-      const prev = prevTestimonialsFilterRef.current
-      if (prev.filter === filter && prev.count === testimonials.length) {
+      if (prevTestimonialsFilterRef.current === filter) {
         return
       }
-      prevTestimonialsFilterRef.current = { filter, count: testimonials.length }
+      prevTestimonialsFilterRef.current = filter
 
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -152,39 +80,11 @@ export function ClientsAndTestimonials({ clients }: { clients: ClientItem[] }) {
         )
       })
     },
-    { scope: testimonialsGridRef, dependencies: [filter, testimonials.length] },
+    { scope: testimonialsGridRef, dependencies: [filter] },
   )
 
   const visibleTestimonials =
     filter === 'all' ? testimonials : testimonials.filter((item) => item.category === filter)
-
-  const handleReviewSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!newRole.trim() || !newOrg.trim() || !newQuote.trim()) return
-
-    const tagMap: Record<TestimonialCategory, string> = {
-      retail: "53' Dry Van & Dedicated",
-      rail: 'Intermodal & UIIA Drayage',
-      gov: 'TX & IL Municipal Supply',
-    }
-
-    setTestimonials((prev) => [
-      {
-        id: `custom-${Date.now()}`,
-        category: newCategory,
-        tag: tagMap[newCategory],
-        quote: newQuote.trim(),
-        role: newRole.trim(),
-        org: newOrg.trim(),
-      },
-      ...prev,
-    ])
-    setNewRole('')
-    setNewOrg('')
-    setNewQuote('')
-    setModalOpen(false)
-    setFilter('all')
-  }
 
   return (
     <>
@@ -202,118 +102,13 @@ export function ClientsAndTestimonials({ clients }: { clients: ClientItem[] }) {
               procurement offices across Texas and Illinois.
             </p>
           </div>
-
-          <div data-gsap-group="stagger" className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card data-gsap="stagger-item">
-              <CardHeader className="pb-2">
-                <Badge className="w-fit mb-2">ENTERPRISE RETAIL &amp; CARRIERS</Badge>
-                <CardTitle>National Shippers &amp; Prime Partners</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="divide-y divide-slate-200 dark:divide-white/10 text-sm text-slate-600 dark:text-slate-300">
-                  <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">Amazon</strong> — Middle-Mile
-                    Fulfillment &amp; Peak Linehaul
-                  </li>
-                  <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">FedEx</strong> — Ground &amp;
-                    Freight Linehaul Surge Support
-                  </li>
-                  <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">J.B. Hunt</strong> —
-                    Power-Only &amp; Intermodal Partner Network
-                  </li>
-                  <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">
-                      Fortune 500 CPG &amp; Packaging
-                    </strong>{' '}
-                    — Big-Box DC &amp; Paper Roll Lanes
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card data-gsap="stagger-item">
-              <CardHeader className="pb-2">
-                <Badge className="w-fit mb-2 bg-amber-600 text-white">
-                  CLASS I RAILROADS &amp; INTERMODAL
-                </Badge>
-                <CardTitle>Rail Ramp &amp; UIIA Terminal Corridors</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="divide-y divide-slate-200 dark:divide-white/10 text-sm text-slate-600 dark:text-slate-300">
-                  <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">BNSF Railway</strong> —
-                    Chicagoland &amp; Houston Intermodal Ramps
-                  </li>
-                  <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">
-                      Union Pacific Railroad
-                    </strong>{' '}
-                    — Gulf Coast &amp; Midwest Container Hubs
-                  </li>
-                  <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">
-                      Norfolk Southern &amp; CSX
-                    </strong>{' '}
-                    — Eastern &amp; Midwest Rail Interchange
-                  </li>
-                  <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">
-                      UIIA Domestic Chassis &amp; Container Pools
-                    </strong>{' '}
-                    — Port &amp; Rail Drayage
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card data-gsap="stagger-item">
-              <CardHeader className="pb-2">
-                <Badge className="w-fit mb-2 bg-emerald-600 text-white">
-                  TEXAS &amp; ILLINOIS GOVERNMENT
-                </Badge>
-                <CardTitle>Local Municipal &amp; Public Sector Agencies</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="divide-y divide-slate-200 dark:divide-white/10 text-sm text-slate-600 dark:text-slate-300">
-                  <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">City of Houston (TX)</strong>{' '}
-                    — Strategic Procurement &amp; Municipal Supply
-                  </li>
-                  <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">Harris County (TX)</strong> —
-                    Public Infrastructure &amp; Logistics Contractors
-                  </li>
-                  <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">
-                      Port Houston Industrial Contractors (TX)
-                    </strong>{' '}
-                    — TWIC Freight
-                  </li>
-                  <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">
-                      Village of Orland Park (IL)
-                    </strong>{' '}
-                    — Public Works &amp; Municipal Support
-                  </li>
-                  <li className="py-2">
-                    <strong className="text-[#0D1624] dark:text-white">
-                      Cook County &amp; Illinois CMS / IDOT Vendors (IL)
-                    </strong>{' '}
-                    — State Supply
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-          </div>
         </div>
 
         {clients.length > 0 && (
           <div
             ref={carouselRef}
             data-gsap="reveal"
-            className="mt-9 w-screen relative left-1/2 -translate-x-1/2 py-6 bg-slate-100 border-y border-slate-200 dark:bg-[#0d1522] dark:border-white/10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+            className="w-screen relative left-1/2 -translate-x-1/2 py-6 bg-slate-100 border-y border-slate-200 dark:bg-[#0d1522] dark:border-white/10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
             aria-label="Featured Client Ecosystem"
             onMouseEnter={() => carouselTweenRef.current?.pause()}
             onMouseLeave={() => carouselTweenRef.current?.resume()}
@@ -328,7 +123,7 @@ export function ClientsAndTestimonials({ clients }: { clients: ClientItem[] }) {
                   {clients.map((client) => (
                     <span
                       key={`${dupIndex}-${client.id}`}
-                      className="font-extrabold text-base tracking-wide text-slate-700 px-7 py-3.5 bg-white rounded-xl border border-slate-200 dark:bg-[#0f1a2b] dark:text-slate-200 dark:border-white/10 inline-flex items-center justify-center whitespace-nowrap shrink-0"
+                      className="font-extrabold text-base tracking-wide text-slate-700 px-9 py-5 bg-white rounded-xl border border-slate-200 dark:bg-[#0f1a2b] dark:text-slate-200 dark:border-white/10 inline-flex items-center justify-center whitespace-nowrap shrink-0"
                     >
                       {client.logoUrl || client.darkLogoUrl ? (
                         <>
@@ -338,7 +133,7 @@ export function ClientsAndTestimonials({ clients }: { clients: ClientItem[] }) {
                               src={client.logoUrl}
                               alt={dupIndex === 0 ? client.name : ''}
                               className={cn(
-                                'h-12 sm:h-14 w-auto object-contain',
+                                'h-20 sm:h-24 w-auto object-contain',
                                 client.darkLogoUrl && 'dark:hidden',
                               )}
                             />
@@ -349,7 +144,7 @@ export function ClientsAndTestimonials({ clients }: { clients: ClientItem[] }) {
                               src={client.darkLogoUrl}
                               alt={dupIndex === 0 ? client.name : ''}
                               className={cn(
-                                'h-12 sm:h-14 w-auto object-contain',
+                                'h-20 sm:h-24 w-auto object-contain',
                                 client.logoUrl ? 'hidden dark:block' : 'block',
                               )}
                             />
@@ -435,79 +230,7 @@ export function ClientsAndTestimonials({ clients }: { clients: ClientItem[] }) {
             ))}
           </div>
 
-          {/* <div className="text-center mt-8">
-            <Button
-              variant="outline"
-              className="border-sky-300/60 bg-[#0D1624]/45 text-white backdrop-blur-sm hover:bg-white/15 hover:text-white"
-              onClick={() => setModalOpen(true)}
-            >
-              + Submit Client Review
-            </Button>
-          </div> */}
         </div>
-
-        <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Submit Client Endorsement</DialogTitle>
-              <DialogDescription>
-                Share your experience shipping with ASHDEL LLC (SCAC: AKNN).
-              </DialogDescription>
-            </DialogHeader>
-            <form onSubmit={handleReviewSubmit} className="space-y-3.5">
-              <div className="space-y-1.5">
-                <Label htmlFor="review-role">Your Role / Title</Label>
-                <Input
-                  id="review-role"
-                  value={newRole}
-                  onChange={(e) => setNewRole(e.target.value)}
-                  placeholder="e.g., Logistics Manager"
-                  required
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="review-org">Company or Agency</Label>
-                <Input
-                  id="review-org"
-                  value={newOrg}
-                  onChange={(e) => setNewOrg(e.target.value)}
-                  placeholder="e.g., Midwest Retail Distribution"
-                  required
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="review-sector">Freight Sector</Label>
-                <Select
-                  value={newCategory}
-                  onValueChange={(value) => setNewCategory(value as TestimonialCategory)}
-                >
-                  <SelectTrigger id="review-sector" className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="retail">Enterprise Retail &amp; Dedicated</SelectItem>
-                    <SelectItem value="rail">Rail &amp; Intermodal Drayage</SelectItem>
-                    <SelectItem value="gov">TX &amp; IL Government / Municipal</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="review-quote">Testimonial</Label>
-                <Textarea
-                  id="review-quote"
-                  rows={3}
-                  value={newQuote}
-                  onChange={(e) => setNewQuote(e.target.value)}
-                  placeholder="Describe on-time performance, ELD tracking, or dispatch communication..."
-                  required
-                />
-              </div>
-              <Button type="submit" className="w-full">
-                Publish Endorsement
-              </Button>
-            </form>
-          </DialogContent>
-        </Dialog>
       </section>
     </>
   )
