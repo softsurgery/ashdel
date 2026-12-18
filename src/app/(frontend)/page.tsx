@@ -4,12 +4,12 @@ import config from '@payload-config'
 import type { Media } from '@/payload-types'
 import { TopHeader } from '@/components/landing/TopHeader'
 import { HeroAndModes } from '@/components/landing/HeroAndModes'
+import { CarrierMetrics } from '@/components/landing/CarrierMetrics'
 import { AboutAndServices } from '@/components/landing/AboutAndServices'
 import {
   ClientsAndTestimonials,
   type ClientItem,
 } from '@/components/landing/ClientsAndTestimonials'
-import { QuoteTrackAndCareers } from '@/components/landing/QuoteTrackAndCareers'
 import { TermsAndFooter } from '@/components/landing/TermsAndFooter'
 import { LandingAnimations } from '@/components/landing/LandingAnimations'
 
@@ -45,9 +45,9 @@ export default async function HomePage() {
       <TopHeader />
       <main>
         <HeroAndModes />
+        <CarrierMetrics />
         <AboutAndServices />
         <ClientsAndTestimonials clients={clients} />
-        <QuoteTrackAndCareers />
         <TermsAndFooter />
       </main>
     </LandingAnimations>

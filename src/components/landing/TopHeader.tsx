@@ -23,27 +23,21 @@ export function TopHeader() {
       >
         <div className="w-[92%] max-w-[1240px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge className="border-slate-700 bg-slate-800 text-slate-50">
-              USDOT #3628487
-            </Badge>
+            <Badge className="border-slate-700 bg-slate-800 text-slate-50">USDOT #3628487</Badge>
             <Badge className="bg-sky-600 text-white">MC #1242182</Badge>
             <Badge className="bg-emerald-600 text-white">SCAC: AKNN</Badge>
             <Badge className="bg-[#1B4965] text-sky-200">ASHDELFLEET.COM</Badge>
           </div>
           <div className="flex flex-wrap items-center gap-1.5 text-slate-100">
             <a href="tel:7089491026" className="hover:text-sky-300 transition-colors">
-              <strong>Business Ops:</strong> (708) 949-1026
+              <strong>Operations Support:</strong> (708) 949-1320
             </a>
             <span className="mx-1.5 text-slate-500">|</span>
             <a
               href="tel:7084398493"
               className="text-amber-300 hover:text-amber-200 transition-colors"
             >
-              <strong>Business Dev:</strong> (708) 439-8493
-            </a>
-            <span className="mx-1.5 text-slate-500">|</span>
-            <a href="tel:7089491320" className="hover:text-sky-300 transition-colors">
-              <strong>24/7 Dispatch:</strong> (708) 949-1320
+              <strong>Sales Support:</strong> (708) 439-8493
             </a>
           </div>
         </div>
@@ -54,11 +48,7 @@ export function TopHeader() {
         className="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200 dark:bg-[#0D1624]/95 dark:border-white/10"
       >
         <div className="w-[92%] max-w-[1240px] mx-auto flex items-center justify-between py-2.5 relative">
-          <a
-            href="/#home"
-            className="flex items-center no-underline"
-            onClick={closeMenu}
-          >
+          <a href="/#home" className="flex items-center no-underline" onClick={closeMenu}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/logo.png?v=2"
@@ -106,17 +96,14 @@ export function TopHeader() {
             <a href="/#testimonials" className={navLinkClass} onClick={closeMenu}>
               Testimonials
             </a>
-            <a href="/#quote-track" className={navLinkClass} onClick={closeMenu}>
-              Quote &amp; Track
+            <a href="/rate-estimator" className={navLinkClass} onClick={closeMenu}>
+              Rate Estimator
             </a>
-            <a href="/#careers" className={navLinkClass} onClick={closeMenu}>
+            <a href="/careers" className={navLinkClass} onClick={closeMenu}>
               Drive With Us
             </a>
-            <a href="/terms-of-use" className={navLinkClass} onClick={closeMenu}>
-              Terms &amp; Conditions
-            </a>
             <a
-              href="/#quote-track"
+              href="/rate-estimator"
               className={buttonVariants({ variant: 'default', size: 'sm' })}
               onClick={closeMenu}
             >

@@ -23,7 +23,7 @@ export function AboutAndServices() {
 
           <div data-gsap-group="stagger" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Card data-gsap="slide-right">
-              <CardHeader className="pb-2">
+              <CardHeader>
                 <CardTitle>Midwest Headquarters</CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-slate-600 dark:text-slate-300 space-y-2">
@@ -38,7 +38,7 @@ export function AboutAndServices() {
             </Card>
 
             <Card data-gsap="slide-right">
-              <CardHeader className="pb-2">
+              <CardHeader>
                 <CardTitle>Gulf Coast Terminal &amp; Yard</CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-slate-600 dark:text-slate-300 space-y-2">
@@ -53,22 +53,24 @@ export function AboutAndServices() {
             </Card>
 
             <Card data-gsap="slide-right">
-              <CardHeader className="pb-2">
-                <CardTitle>Executive Leadership &amp; Governance</CardTitle>
+              <CardHeader>
+                <CardTitle>Business Support</CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-slate-600 dark:text-slate-300 space-y-2">
-                <p className="font-semibold text-[#0D1624] dark:text-white">
-                  Fadel Almobayed — President (100% Owner)
-                </p>
-                <ul>
+                <ul className="space-y-4">
                   <li>
-                    <strong>Business Ops:</strong> (708) 949-1320
+                    <strong className="font-semibold text-[#0D1624] dark:text-white">
+                      Operations Support:
+                    </strong>
+                    <p>(708) 949-1320</p>
+                    <p>operations@ashdelfleet.com</p>
                   </li>
                   <li>
-                    <strong>Business Dev:</strong> (708) 439-8493
-                  </li>
-                  <li>
-                    <strong>Email:</strong> Ashdeltruckingllc@gmail.com
+                    <strong className="font-semibold text-[#0D1624] dark:text-white">
+                      Sales Support:
+                    </strong>
+                    <p>(708) 439-8493</p>
+                    <p>sales@ashdelfleet.com</p>
                   </li>
                 </ul>
               </CardContent>
