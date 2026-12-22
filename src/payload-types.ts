@@ -72,6 +72,7 @@ export interface Config {
     clients: Client;
     content: Content;
     testimonials: Testimonial;
+    'lane-quotes': LaneQuote;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -84,6 +85,7 @@ export interface Config {
     clients: ClientsSelect<false> | ClientsSelect<true>;
     content: ContentSelect<false> | ContentSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    'lane-quotes': LaneQuotesSelect<false> | LaneQuotesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -231,6 +233,110 @@ export interface Testimonial {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lane-quotes".
+ */
+export interface LaneQuote {
+  id: number;
+  status: 'draft' | 'submitted';
+  draftToken?: string | null;
+  lastSavedStep?: number | null;
+  serviceType: 'dryvan' | 'drayage' | 'dedicated' | 'partner3pl';
+  requesterInfo: {
+    requesterType: 'company' | 'person';
+    companyName?: string | null;
+    contactName?: string | null;
+    fullName?: string | null;
+    email: string;
+    phone?: string | null;
+    preferredContactMethod?: ('Email' | 'Phone') | null;
+  };
+  shipmentDetails?: {
+    customer?: string | null;
+    pickupLocation?: string | null;
+    deliveryLocation?: string | null;
+    pickupDate?: string | null;
+    deliveryDate?: string | null;
+    stops?: number | null;
+    loadedMiles?: number | null;
+    deadheadMiles?: number | null;
+    totalRouteMiles?: number | null;
+    commodityPreset?:
+      | (
+          | 'Retail & Consumer Goods'
+          | 'Palletized General Freight'
+          | 'Corrugated Packaging & Paper'
+          | 'Intermodal Containerized Freight'
+          | 'Industrial & Construction Materials'
+          | 'Municipal / Public Works Supply'
+          | 'Other'
+        )
+      | null;
+    weightLbs?: number | null;
+    specialHandling?:
+      | (
+          | 'None (Standard Dry Van)'
+          | 'Drop-and-Hook Pool'
+          | 'Liftgate Required'
+          | 'TWIC Escort / Port Access'
+          | 'JIT / Strict Appointment Window'
+          | 'Hazmat / Placarded'
+          | 'Team / Expedited'
+        )
+      | null;
+    customCommodity?: string | null;
+  };
+  dryVan?: {
+    truckUnitNumber?: string | null;
+    tractorMakeModelYear?: string | null;
+    trailerNumber?: string | null;
+    trailerLength?: string | null;
+    trailerType?: string | null;
+    maxPayloadCapacity?: number | null;
+    fuelEfficiencyMpg?: number | null;
+    assignedDriver?: string | null;
+  };
+  drayage?: {
+    truckUnitNumber?: string | null;
+    tractorMakeModelYear?: string | null;
+    containerSize?: ("20'" | "40'" | "45'" | "53'") | null;
+    containerType?: string | null;
+    chassisNumber?: string | null;
+    chassisType?: string | null;
+    axleConfiguration?: string | null;
+    maxPayloadCapacity?: number | null;
+    uiiaCompliance?: string | null;
+    assignedDriver?: string | null;
+  };
+  dedicated?: {
+    truckUnitNumber?: string | null;
+    tractorMakeModelYear?: string | null;
+    trailerNumber?: string | null;
+    trailerType?: string | null;
+    trailerLength?: string | null;
+    maxPayloadCapacity?: number | null;
+    fuelEfficiencyMpg?: number | null;
+    ownershipStatus?: ('Owned' | 'Leased') | null;
+    assignedDriver?: string | null;
+    weeklyMileageCapacity?: number | null;
+    fleetAvailability?: string | null;
+  };
+  partner3pl?: {
+    carrierCompanyName?: string | null;
+    carrierMcDotNumber?: string | null;
+    truckUnitNumber?: string | null;
+    tractorType?: string | null;
+    trailerType?: string | null;
+    trailerLength?: string | null;
+    maxPayloadCapacity?: number | null;
+    carrierInsuranceStatus?: string | null;
+    driverAvailability?: string | null;
+    truckAvailability?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -272,6 +378,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'testimonials';
         value: number | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'lane-quotes';
+        value: number | LaneQuote;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -391,6 +501,101 @@ export interface TestimonialsSelect<T extends boolean = true> {
   role?: T;
   org?: T;
   order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lane-quotes_select".
+ */
+export interface LaneQuotesSelect<T extends boolean = true> {
+  status?: T;
+  draftToken?: T;
+  lastSavedStep?: T;
+  serviceType?: T;
+  requesterInfo?:
+    | T
+    | {
+        requesterType?: T;
+        companyName?: T;
+        contactName?: T;
+        fullName?: T;
+        email?: T;
+        phone?: T;
+        preferredContactMethod?: T;
+      };
+  shipmentDetails?:
+    | T
+    | {
+        customer?: T;
+        pickupLocation?: T;
+        deliveryLocation?: T;
+        pickupDate?: T;
+        deliveryDate?: T;
+        stops?: T;
+        loadedMiles?: T;
+        deadheadMiles?: T;
+        totalRouteMiles?: T;
+        commodityPreset?: T;
+        weightLbs?: T;
+        specialHandling?: T;
+        customCommodity?: T;
+      };
+  dryVan?:
+    | T
+    | {
+        truckUnitNumber?: T;
+        tractorMakeModelYear?: T;
+        trailerNumber?: T;
+        trailerLength?: T;
+        trailerType?: T;
+        maxPayloadCapacity?: T;
+        fuelEfficiencyMpg?: T;
+        assignedDriver?: T;
+      };
+  drayage?:
+    | T
+    | {
+        truckUnitNumber?: T;
+        tractorMakeModelYear?: T;
+        containerSize?: T;
+        containerType?: T;
+        chassisNumber?: T;
+        chassisType?: T;
+        axleConfiguration?: T;
+        maxPayloadCapacity?: T;
+        uiiaCompliance?: T;
+        assignedDriver?: T;
+      };
+  dedicated?:
+    | T
+    | {
+        truckUnitNumber?: T;
+        tractorMakeModelYear?: T;
+        trailerNumber?: T;
+        trailerType?: T;
+        trailerLength?: T;
+        maxPayloadCapacity?: T;
+        fuelEfficiencyMpg?: T;
+        ownershipStatus?: T;
+        assignedDriver?: T;
+        weeklyMileageCapacity?: T;
+        fleetAvailability?: T;
+      };
+  partner3pl?:
+    | T
+    | {
+        carrierCompanyName?: T;
+        carrierMcDotNumber?: T;
+        truckUnitNumber?: T;
+        tractorType?: T;
+        trailerType?: T;
+        trailerLength?: T;
+        maxPayloadCapacity?: T;
+        carrierInsuranceStatus?: T;
+        driverAvailability?: T;
+        truckAvailability?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
