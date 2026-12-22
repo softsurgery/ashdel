@@ -85,3 +85,58 @@ src/
     ├── gsap.ts                           # GSAP & ScrollTrigger registration
     └── utils.ts                          # Utility helpers
 ```
+
+## Deployment (GitHub Actions + Docker)
+
+Production deployments are automated via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). The Docker image is built on GitHub Actions (avoiding high memory usage on the production server), pushed to GitHub Container Registry (`ghcr.io/zc-houssem/ashdel`), and deployed over SSH using `docker-compose.prod.yml`.
+
+### Triggers
+
+- **Tag push** (any tag, e.g. `v1.0.0`) — pushing to `main` alone does **not** trigger a deployment.
+- **Manual run** via `workflow_dispatch` in the GitHub Actions tab.
+
+Images are tagged in GHCR with `latest`, the git tag name, and the short commit SHA.
+
+### Deploy a Release
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+### Required GitHub Secrets
+
+Configure these under **Settings → Secrets and variables → Actions**:
+
+| Secret | Description |
+| --- | --- |
+| `SERVER_HOST` | Production server IP or hostname |
+| `SERVER_USER` | SSH user for deployment (e.g. `root`) |
+| `SERVER_SSH_KEY` | Private SSH key authorized on the server |
+| `SERVER_PORT` | SSH port *(optional, defaults to `22`)* |
+
+Also ensure **Settings → Actions → General → Workflow permissions** has **Read and write permissions** enabled so GitHub Actions can push images to GHCR.
+
+### Server Setup (`/opt/ashdel`)
+
+The production server hosts:
+
+- `/opt/ashdel/docker-compose.prod.yml` — Runs `ashdel-app` (Next.js standalone) and `ashdel-postgres` (`postgres:16-alpine`).
+- `/opt/ashdel/media/` — Persistent volume mounted to `/app/media` for Payload CMS uploads.
+- `/opt/ashdel/.env` — Production environment variables (`chmod 600`):
+
+```env
+POSTGRES_DB=ashdel
+POSTGRES_USER=ashdel
+POSTGRES_PASSWORD=<strong-password>
+DATABASE_URL=postgres://ashdel:<strong-password>@postgres:5432/ashdel
+PAYLOAD_SECRET=<strong-secret>
+ALLOWED_DEV_ORIGINS=
+
+# Namecheap Private Email SMTP
+SMTP_HOST=mail.privateemail.com
+SMTP_PORT=465
+SMTP_USER=support@ashdelfleet.com
+SMTP_PASS=<smtp-password>
+SMTP_FROM=support@ashdelfleet.com
+```
