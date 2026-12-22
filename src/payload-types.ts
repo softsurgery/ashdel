@@ -74,6 +74,7 @@ export interface Config {
     testimonials: Testimonial;
     'lane-quotes': LaneQuote;
     'driver-applications': DriverApplication;
+    'investor-inquiries': InvestorInquiry;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -88,6 +89,7 @@ export interface Config {
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     'lane-quotes': LaneQuotesSelect<false> | LaneQuotesSelect<true>;
     'driver-applications': DriverApplicationsSelect<false> | DriverApplicationsSelect<true>;
+    'investor-inquiries': InvestorInquiriesSelect<false> | InvestorInquiriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -363,6 +365,49 @@ export interface DriverApplication {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "investor-inquiries".
+ */
+export interface InvestorInquiry {
+  id: number;
+  fullName: string;
+  companyName?: string | null;
+  email: string;
+  phone: string;
+  cityState: string;
+  truckCount: number;
+  equipmentType:
+    'Class 8 Sleeper Tractor' | 'Day Cab Tractor' | 'Box Truck / Straight Truck' | 'Mixed Fleet (Sleeper + Day Cab)';
+  fleetAge: '2023 or Newer' | '2020 - 2022' | '2017 - 2019' | 'Mixed Model Years';
+  trailerOwnership:
+    | 'Power-Only (No Trailers)'
+    | '53ft Dry Van Trailers'
+    | 'Reefer Trailers'
+    | 'Flatbed / Step-Deck'
+    | 'Intermodal Chassis';
+  trailerCount?: number | null;
+  authorityStatus:
+    | 'Own MC/DOT Authority + Drivers'
+    | 'Own Trucks Only — Need ASHDEL Drivers & Authority'
+    | 'Lease-On Under ASHDEL Authority (With Drivers)'
+    | 'Passive Fleet Investor — Turnkey Management';
+  partnershipModel:
+    | 'Dedicated Lane Placement'
+    | 'Full Fleet Dispatch & Management'
+    | 'Drop-and-Hook / Trailer Pool Program'
+    | 'Intermodal Rail Ramp Drayage'
+    | 'Revenue-Share / Turnkey Lease-On';
+  preferredDivision:
+    "53' Dry Van FTL" | 'Intermodal Rail Drayage' | 'Dedicated Contract Fleet' | 'Flexible / Highest Yield';
+  preferredRegion:
+    'Midwest (Chicago / Orland Park, IL)' | 'Gulf Coast (Houston, TX)' | 'Midwest <-> Texas Corridor' | '48-State OTR';
+  availabilityTimeline: 'Immediate (Ready Now)' | 'Within 30 Days' | '1-3 Months' | '3+ Months / Planning Phase';
+  targetWeeklyGross?: string | null;
+  additionalNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -412,6 +457,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'driver-applications';
         value: number | DriverApplication;
+      } | null)
+    | ({
+        relationTo: 'investor-inquiries';
+        value: number | InvestorInquiry;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -649,6 +698,31 @@ export interface DriverApplicationsSelect<T extends boolean = true> {
   availableStartDate?: T;
   cv?: T;
   coverNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "investor-inquiries_select".
+ */
+export interface InvestorInquiriesSelect<T extends boolean = true> {
+  fullName?: T;
+  companyName?: T;
+  email?: T;
+  phone?: T;
+  cityState?: T;
+  truckCount?: T;
+  equipmentType?: T;
+  fleetAge?: T;
+  trailerOwnership?: T;
+  trailerCount?: T;
+  authorityStatus?: T;
+  partnershipModel?: T;
+  preferredDivision?: T;
+  preferredRegion?: T;
+  availabilityTimeline?: T;
+  targetWeeklyGross?: T;
+  additionalNotes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

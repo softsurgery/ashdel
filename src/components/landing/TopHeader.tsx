@@ -99,6 +99,9 @@ export function TopHeader() {
             <a href="/careers" className={navLinkClass} onClick={closeMenu}>
               Drive With Us
             </a>
+            <a href="/invest" className={navLinkClass} onClick={closeMenu}>
+              Investor Relations
+            </a>
             <a
               href="/request-lane-quote"
               className={buttonVariants({ variant: 'default', size: 'sm' })}

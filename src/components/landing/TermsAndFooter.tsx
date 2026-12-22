@@ -32,12 +32,9 @@ export function TermsAndFooter() {
           <h4 className="text-white font-bold text-base">Investor Relations</h4>
           <ul className="space-y-2">
             <li>
-              <a
-                href="mailto:invest@ashdelfleet.com?subject=Investor%20Relations"
-                className="text-sky-300 hover:underline"
-              >
+              <Link href="/invest" className="text-sky-300 hover:underline">
                 Investor Relations
-              </a>
+              </Link>
             </li>
             <li>
               Contact us at{' '}
