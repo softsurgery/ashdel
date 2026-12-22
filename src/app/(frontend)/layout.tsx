@@ -1,6 +1,7 @@
 import React from 'react'
 import { DM_Sans, Space_Grotesk } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
+import { ScrollProgressBar } from '@/components/shared/ScrollProgressBar'
 import './styles.css'
 
 const dmSans = DM_Sans({
@@ -36,6 +37,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
           defaultTheme="system"
           enableSystem
         >
+          <ScrollProgressBar />
           {children}
         </ThemeProvider>
       </body>

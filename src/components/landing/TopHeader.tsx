@@ -1,16 +1,28 @@
 'use client'
 
 import React from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
 import { ModeToggle } from '@/components/ui/mode-toggle'
+import { scrollToTop } from '@/lib/scroll'
 import { cn } from '@/lib/utils'
 
 export function TopHeader() {
   const [menuOpen, setMenuOpen] = React.useState(false)
+  const pathname = usePathname()
 
   const closeMenu = () => setMenuOpen(false)
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    closeMenu()
+    if (pathname === '/') {
+      e.preventDefault()
+      scrollToTop()
+    }
+  }
 
   const navLinkClass =
     'text-sm font-semibold text-slate-800 hover:text-sky-600 dark:text-slate-200 dark:hover:text-sky-400 transition-colors whitespace-nowrap'
@@ -48,7 +60,7 @@ export function TopHeader() {
         className="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200 dark:bg-[#0D1624]/95 dark:border-white/10"
       >
         <div className="w-[92%] max-w-[1240px] mx-auto flex items-center justify-between py-2.5 relative">
-          <a href="/#home" className="flex items-center no-underline" onClick={closeMenu}>
+          <Link href="/" className="flex items-center no-underline" onClick={handleLogoClick}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/logo.png?v=2"
@@ -61,7 +73,7 @@ export function TopHeader() {
               alt="ASHDEL LLC"
               className="hidden dark:block h-10 sm:h-11 w-auto object-contain"
             />
-          </a>
+          </Link>
 
           <div className="flex items-center gap-2 lg:hidden">
             <ModeToggle />
