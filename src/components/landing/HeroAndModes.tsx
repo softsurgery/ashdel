@@ -49,7 +49,7 @@ export function HeroAndModes() {
             <div className="flex flex-wrap gap-3.5">
               <a
                 data-gsap="hero-cta"
-                href="/rate-estimator"
+                href="/request-lane-quote"
                 className={buttonVariants({ variant: 'default', size: 'lg' })}
               >
                 Request a Lane Quote
