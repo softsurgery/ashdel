@@ -1,4 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -24,6 +25,21 @@ export default buildConfig({
   },
   collections: [Users, Media, Clients, Content, Testimonials, LaneQuotes],
   editor: lexicalEditor(),
+  email: nodemailerAdapter({
+    defaultFromAddress: process.env.SMTP_FROM || process.env.SMTP_USER || 'no-reply@ashdel.com',
+    defaultFromName: 'ASHDEL LLC',
+    transportOptions: process.env.SMTP_HOST
+      ? {
+          host: process.env.SMTP_HOST,
+          port: Number(process.env.SMTP_PORT || 587),
+          secure: Number(process.env.SMTP_PORT || 587) === 465,
+          auth: {
+            user: process.env.SMTP_USER,
+            pass: process.env.SMTP_PASS,
+          },
+        }
+      : undefined,
+  }),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
