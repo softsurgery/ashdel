@@ -50,7 +50,7 @@ export function TermsAndFooter() {
             </li>
           </ul>
           <p className="text-xs text-slate-500 pt-2">
-            &copy; 2026 ASHDEL LLC. All Rights Reserved.
+            &copy; {new Date().getFullYear()} ASHDEL LLC. All Rights Reserved.
           </p>
         </div>
 
