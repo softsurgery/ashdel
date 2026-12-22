@@ -69,7 +69,7 @@ export function VerticalStepper({
                 aria-current={isActive ? 'step' : undefined}
                 aria-label={`Step ${index + 1}: ${step.title}`}
                 className={cn(
-                  'relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500',
+                  'relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500',
                   step.hasError
                     ? 'border-destructive bg-destructive/10 text-destructive'
                     : isActive
@@ -92,7 +92,7 @@ export function VerticalStepper({
                 <div
                   aria-hidden="true"
                   className={cn(
-                    'w-0.5 flex-1 my-1.5 transition-colors',
+                    'w-0.5 flex-1 my-1.5 transition-colors duration-300 ease-in-out',
                     isCompleted ? 'bg-sky-600 dark:bg-sky-500' : 'bg-slate-200 dark:bg-white/10',
                   )}
                 />
@@ -130,39 +130,48 @@ export function VerticalStepper({
                 )}
               </button>
 
-              {isActive && (
-                <div className="mt-4">
-                  {step.content}
+              <div
+                aria-hidden={!isActive}
+                inert={!isActive ? true : undefined}
+                className={cn(
+                  'grid transition-[grid-template-rows,opacity] duration-300 ease-in-out',
+                  isActive ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none',
+                )}
+              >
+                <div className="overflow-hidden">
+                  <div className="mt-4 px-0.5">
+                    {step.content}
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-white/10">
-                    <div>
-                      {index > 0 && (
-                        <Button
-                          type="button"
-                          variant="outline"
-                          onClick={handlePrevious}
-                          className="gap-1.5"
-                        >
-                          <ChevronLeft className="h-4 w-4" />
-                          Previous
-                        </Button>
-                      )}
-                    </div>
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-white/10">
+                      <div>
+                        {index > 0 && (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={handlePrevious}
+                            className="gap-1.5"
+                          >
+                            <ChevronLeft className="h-4 w-4" />
+                            Previous
+                          </Button>
+                        )}
+                      </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
-                      {secondaryAction}
-                      {!isLast ? (
-                        <Button type="button" onClick={handleNext} className="gap-1.5">
-                          Next
-                          <ChevronRight className="h-4 w-4" />
-                        </Button>
-                      ) : (
-                        submitButton
-                      )}
+                      <div className="flex flex-wrap items-center gap-3">
+                        {secondaryAction}
+                        {!isLast ? (
+                          <Button type="button" onClick={handleNext} className="gap-1.5">
+                            Next
+                            <ChevronRight className="h-4 w-4" />
+                          </Button>
+                        ) : (
+                          submitButton
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
-              )}
+              </div>
             </div>
           </div>
         )
