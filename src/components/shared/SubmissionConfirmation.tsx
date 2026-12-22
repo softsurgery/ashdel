@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect } from 'react'
+import React from 'react'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { AnimatedTruck } from '@/components/shared/AnimatedTruck'
@@ -16,7 +16,7 @@ interface SubmissionConfirmationProps {
  * Simple confirmation screen displayed in place of a form after successful submission.
  */
 export function SubmissionConfirmation({ title, message }: SubmissionConfirmationProps) {
-  useEffect(() => {
+  React.useEffect(() => {
     scrollToTop()
   }, [])
   return (

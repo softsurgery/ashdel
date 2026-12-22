@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useRef } from 'react'
+import React from 'react'
 import { TabsField, useFormFields, useTabsField } from '@payloadcms/ui'
 import type { TabsFieldClientProps } from 'payload'
 
@@ -12,7 +12,7 @@ const SERVICE_TYPE_TO_TAB_INDEX: Record<string, number> = {
 }
 
 export const ServiceTypeTabsField: React.FC<TabsFieldClientProps> = (props) => {
-  const wrapperRef = useRef<HTMLDivElement>(null)
+  const wrapperRef = React.useRef<HTMLDivElement>(null)
   const serviceType = useFormFields(
     ([fields]) => (fields.serviceType?.value as string | undefined) ?? 'dryvan',
   )
@@ -20,13 +20,13 @@ export const ServiceTypeTabsField: React.FC<TabsFieldClientProps> = (props) => {
 
   const targetIndex = SERVICE_TYPE_TO_TAB_INDEX[serviceType] ?? 0
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (activeTab !== targetIndex) {
       setActiveTab(targetIndex, { saveToPreferences: false })
     }
   }, [activeTab, setActiveTab, targetIndex])
 
-  useEffect(() => {
+  React.useEffect(() => {
     const container = wrapperRef.current
     if (!container) return
 

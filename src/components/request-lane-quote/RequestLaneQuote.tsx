@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { Bookmark } from 'lucide-react'
 import { FormBuilder, FormStructure } from '@/components/shared/form-builder'
 import { SubmissionConfirmation } from '@/components/shared/SubmissionConfirmation'
@@ -61,16 +61,16 @@ export function RequestLaneQuote() {
     laneQuoteStore,
   })
 
-  const [submittedQuote, setSubmittedQuote] = useState<SubmittedQuoteResult | null>(null)
-  const [submitting, setSubmitting] = useState(false)
-  const [savingDraft, setSavingDraft] = useState(false)
-  const [submitError, setSubmitError] = useState<string | null>(null)
-  const [draftNotice, setDraftNotice] = useState<string | null>(null)
-  const [draftToken, setDraftToken] = useState<string | null>(null)
-  const [loadingDraft, setLoadingDraft] = useState(false)
-  const [activeStep, setActiveStep] = useState(0)
+  const [submittedQuote, setSubmittedQuote] = React.useState<SubmittedQuoteResult | null>(null)
+  const [submitting, setSubmitting] = React.useState(false)
+  const [savingDraft, setSavingDraft] = React.useState(false)
+  const [submitError, setSubmitError] = React.useState<string | null>(null)
+  const [draftNotice, setDraftNotice] = React.useState<string | null>(null)
+  const [draftToken, setDraftToken] = React.useState<string | null>(null)
+  const [loadingDraft, setLoadingDraft] = React.useState(false)
+  const [activeStep, setActiveStep] = React.useState(0)
 
-  useEffect(() => {
+  React.useEffect(() => {
     const token = new URLSearchParams(window.location.search).get('draft')?.trim()
     if (!token) return
 

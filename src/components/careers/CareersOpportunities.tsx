@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React from 'react'
 import { FormBuilder } from '@/components/shared/form-builder'
 import { SubmissionConfirmation } from '@/components/shared/SubmissionConfirmation'
 import { Button } from '@/components/ui/button'
@@ -37,10 +37,10 @@ export function CareersOpportunities() {
     driverApplicationStore,
   })
 
-  const [submitting, setSubmitting] = useState(false)
-  const [submitError, setSubmitError] = useState<string | null>(null)
+  const [submitting, setSubmitting] = React.useState(false)
+  const [submitError, setSubmitError] = React.useState<string | null>(null)
   const [submittedApplication, setSubmittedApplication] =
-    useState<SubmittedDriverApplication | null>(null)
+    React.useState<SubmittedDriverApplication | null>(null)
 
   const validate = (): boolean => {
     const nextErrors: DriverApplicationDtoErrors = {}

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React from 'react'
 import { Menu, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
@@ -8,7 +8,7 @@ import { ModeToggle } from '@/components/ui/mode-toggle'
 import { cn } from '@/lib/utils'
 
 export function TopHeader() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = React.useState(false)
 
   const closeMenu = () => setMenuOpen(false)
 

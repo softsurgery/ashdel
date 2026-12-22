@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useRef, useState } from 'react'
+import React from 'react'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 
@@ -23,9 +23,9 @@ export interface TestimonialItem {
 }
 
 export function ClientsSection({ clients }: { clients: ClientItem[] }) {
-  const carouselRef = useRef<HTMLDivElement>(null)
-  const carouselTrackRef = useRef<HTMLDivElement>(null)
-  const carouselTweenRef = useRef<gsap.core.Tween | null>(null)
+  const carouselRef = React.useRef<HTMLDivElement>(null)
+  const carouselTrackRef = React.useRef<HTMLDivElement>(null)
+  const carouselTweenRef = React.useRef<gsap.core.Tween | null>(null)
 
   useGSAP(
     () => {
@@ -125,9 +125,9 @@ export function ClientsSection({ clients }: { clients: ClientItem[] }) {
 }
 
 export function TestimonialsSection({ testimonials }: { testimonials: TestimonialItem[] }) {
-  const [filter, setFilter] = useState<'all' | TestimonialCategory>('all')
-  const testimonialsGridRef = useRef<HTMLDivElement>(null)
-  const prevTestimonialsFilterRef = useRef(filter)
+  const [filter, setFilter] = React.useState<'all' | TestimonialCategory>('all')
+  const testimonialsGridRef = React.useRef<HTMLDivElement>(null)
+  const prevTestimonialsFilterRef = React.useRef(filter)
 
   useGSAP(
     () => {

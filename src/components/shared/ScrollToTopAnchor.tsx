@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { ArrowUp } from 'lucide-react'
 import { scrollToTop } from '@/lib/scroll'
 import { cn } from '@/lib/utils'
@@ -13,9 +13,9 @@ interface ScrollToTopAnchorProps {
  * Floating anchor that appears after scrolling down and smoothly scrolls back to top.
  */
 export function ScrollToTopAnchor({ threshold = 320 }: ScrollToTopAnchorProps) {
-  const [visible, setVisible] = useState(false)
+  const [visible, setVisible] = React.useState(false)
 
-  useEffect(() => {
+  React.useEffect(() => {
     const handleScroll = () => {
       setVisible(window.scrollY > threshold)
     }

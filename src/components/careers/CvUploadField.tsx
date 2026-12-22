@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useRef, useState } from 'react'
+import React from 'react'
 import { FileText, Loader2, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -21,9 +21,9 @@ const ACCEPTED_EXTENSIONS = /\.(pdf|doc|docx)$/i
  * Uploads the selected document to `/api/driver-applications/cv` and stores the Media ID.
  */
 export function CvUploadField({ value, fileName, error, onUploaded, onError }: CvUploadFieldProps) {
-  const inputRef = useRef<HTMLInputElement | null>(null)
-  const [uploading, setUploading] = useState(false)
-  const [dragActive, setDragActive] = useState(false)
+  const inputRef = React.useRef<HTMLInputElement | null>(null)
+  const [uploading, setUploading] = React.useState(false)
+  const [dragActive, setDragActive] = React.useState(false)
 
   const handleFile = async (file: File) => {
     if (file.size > MAX_CV_SIZE_BYTES) {

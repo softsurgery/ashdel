@@ -1,14 +1,14 @@
 'use client'
 
-import React, { useCallback, useRef, useState } from 'react'
+import React from 'react'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { SplashScreen } from '@/components/landing/SplashScreen'
 
 export function LandingAnimations({ children }: { children: React.ReactNode }) {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const [splashDone, setSplashDone] = useState(false)
+  const containerRef = React.useRef<HTMLDivElement>(null)
+  const [splashDone, setSplashDone] = React.useState(false)
 
-  const handleSplashComplete = useCallback(() => {
+  const handleSplashComplete = React.useCallback(() => {
     setSplashDone(true)
   }, [])
 

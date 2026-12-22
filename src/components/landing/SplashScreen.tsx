@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useRef, useState } from 'react'
+import React from 'react'
 import { gsap, useGSAP } from '@/lib/gsap'
 
 interface SplashScreenProps {
@@ -8,8 +8,8 @@ interface SplashScreenProps {
 }
 
 export function SplashScreen({ onComplete }: SplashScreenProps) {
-  const [hidden, setHidden] = useState(false)
-  const overlayRef = useRef<HTMLDivElement>(null)
+  const [hidden, setHidden] = React.useState(false)
+  const overlayRef = React.useRef<HTMLDivElement>(null)
 
   useGSAP(
     () => {
