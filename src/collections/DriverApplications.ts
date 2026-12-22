@@ -1,4 +1,84 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionAfterChangeHook, CollectionConfig } from 'payload'
+import type { DriverApplication } from '@/payload-types'
+
+const sendDriverApplicationEmail: CollectionAfterChangeHook<DriverApplication> = async ({
+  doc,
+  operation,
+  req,
+}) => {
+  if (operation !== 'create' || !doc.email) return doc
+
+  let cvSummary = 'Not provided'
+  if (doc.cv && typeof doc.cv === 'object' && 'filename' in doc.cv) {
+    cvSummary = doc.cv.filename || 'Uploaded'
+  } else if (typeof doc.cv === 'number') {
+    cvSummary = `Media ID #${doc.cv}`
+  }
+
+  const summaryEntries: Array<[string, string | number | null | undefined]> = [
+    ['Full Name', doc.fullName],
+    ['Email', doc.email],
+    ['Phone', doc.phone],
+    ['Home City & State', doc.cityState],
+    ['Preferred Terminal', doc.preferredTerminal],
+    ['CDL-A Number', doc.cdlNumber],
+    ['Issuing State', doc.cdlState],
+    ['CDL-A Experience', doc.cdlExperience],
+    ['Primary Endorsement', doc.primaryEndorsement],
+    ['Clean MVR (Last 3 Years)', doc.cleanMvrLast3Years],
+    ['Preferred Division', doc.preferredDivision],
+    ['Position Type', doc.employmentType],
+    ['Earliest Start Date', doc.availableStartDate],
+    ['CV / Resume', cvSummary],
+    ['Additional Notes', doc.coverNotes],
+  ]
+
+  const filtered = summaryEntries.filter(
+    ([, val]) => val !== undefined && val !== null && val !== '',
+  )
+  const textRows = filtered.map(([label, val]) => `${label}: ${val}`).join('\n')
+  const htmlRows = filtered
+    .map(
+      ([label, val]) =>
+        `<tr><td style="padding:6px 12px 6px 0;color:#475569;font-weight:600;vertical-align:top;">${label}</td><td style="padding:6px 0;color:#0D1624;">${String(val)}</td></tr>`,
+    )
+    .join('')
+
+  const recipients = [doc.email]
+  if (process.env.ADMIN_EMAIL && process.env.ADMIN_EMAIL !== doc.email) {
+    recipients.push(process.env.ADMIN_EMAIL)
+  }
+
+  try {
+    await req.payload.sendEmail({
+      to: recipients,
+      subject: `ASHDEL CDL-A Driver Application Received (#${doc.id})`,
+      text: [
+        `Hello ${doc.fullName},`,
+        '',
+        'Thank you for applying to drive with ASHDEL LLC. Here is a summary of your submitted application:',
+        '',
+        textRows,
+        '',
+        'Our recruiting & safety desk will review your application and contact you shortly.',
+      ].join('\n'),
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;color:#0D1624;">
+          <h2 style="color:#059669;">CDL-A Driver Application Received</h2>
+          <p>Hello ${doc.fullName},</p>
+          <p>Thank you for applying to drive with ASHDEL LLC. Here is a summary of your submitted application:</p>
+          <table style="border-collapse:collapse;width:100%;font-size:14px;">${htmlRows}</table>
+          <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0;" />
+          <p style="font-size:12px;color:#64748b;">ASHDEL LLC &bull; Recruiting &amp; Safety Desk</p>
+        </div>
+      `,
+    })
+  } catch (err) {
+    req.payload.logger.error({ err, msg: 'Failed to send driver application email' })
+  }
+
+  return doc
+}
 
 export const DriverApplications: CollectionConfig = {
   slug: 'driver-applications',
@@ -19,6 +99,9 @@ export const DriverApplications: CollectionConfig = {
     read: ({ req: { user } }) => Boolean(user),
     update: ({ req: { user } }) => Boolean(user),
     delete: ({ req: { user } }) => Boolean(user),
+  },
+  hooks: {
+    afterChange: [sendDriverApplicationEmail],
   },
   fields: [
     {

@@ -1,4 +1,110 @@
-import type { CollectionConfig, Validate } from 'payload'
+import type { CollectionAfterChangeHook, CollectionConfig, Validate } from 'payload'
+import type { LaneQuote } from '@/payload-types'
+import { SERVICE_TYPE_LABELS } from '@/types/lane-quote'
+
+function formatKeyValueRows(entries: Array<[string, string | number | null | undefined]>): string {
+  return entries
+    .filter(([, val]) => val !== undefined && val !== null && val !== '')
+    .map(([label, val]) => `${label}: ${val}`)
+    .join('\n')
+}
+
+function formatHtmlTable(entries: Array<[string, string | number | null | undefined]>): string {
+  const rows = entries
+    .filter(([, val]) => val !== undefined && val !== null && val !== '')
+    .map(
+      ([label, val]) =>
+        `<tr><td style="padding:6px 12px 6px 0;color:#475569;font-weight:600;vertical-align:top;">${label}</td><td style="padding:6px 0;color:#0D1624;">${String(val)}</td></tr>`,
+    )
+    .join('')
+  return `<table style="border-collapse:collapse;width:100%;font-size:14px;">${rows}</table>`
+}
+
+const sendSubmittedQuoteEmail: CollectionAfterChangeHook<LaneQuote> = async ({
+  doc,
+  previousDoc,
+  operation,
+  req,
+}) => {
+  const justSubmitted =
+    doc.status === 'submitted' &&
+    (operation === 'create' || previousDoc?.status !== 'submitted')
+
+  if (!justSubmitted || !doc.requesterInfo?.email) return doc
+
+  const reqInfo = doc.requesterInfo
+  const ship = doc.shipmentDetails ?? {}
+  const equipmentMap: Record<LaneQuote['serviceType'], Record<string, unknown> | undefined> = {
+    dryvan: doc.dryVan,
+    drayage: doc.drayage,
+    dedicated: doc.dedicated,
+    partner3pl: doc.partner3pl,
+  }
+  const activeEquipment = equipmentMap[doc.serviceType] ?? {}
+  const equipmentEntries = Object.entries(activeEquipment).map(([key, val]) => [
+    key,
+    val as string | number | null | undefined,
+  ]) as Array<[string, string | number | null | undefined]>
+
+  const summaryEntries: Array<[string, string | number | null | undefined]> = [
+    ['Requesting As', reqInfo.requesterType === 'company' ? 'Company' : 'Person'],
+    ['Company Name', reqInfo.companyName],
+    ['Contact Person', reqInfo.contactName],
+    ['Full Name', reqInfo.fullName],
+    ['Email', reqInfo.email],
+    ['Phone', reqInfo.phone],
+    ['Preferred Contact', reqInfo.preferredContactMethod],
+    ['Service Type', SERVICE_TYPE_LABELS[doc.serviceType]],
+    ['Customer / Shipper', ship.customer],
+    ['Pickup Location', ship.pickupLocation],
+    ['Delivery Location', ship.deliveryLocation],
+    ['Pickup Date', ship.pickupDate],
+    ['Delivery Date', ship.deliveryDate],
+    ['Stops', ship.stops],
+    ['Loaded Miles', ship.loadedMiles],
+    ['Deadhead Miles', ship.deadheadMiles],
+    ['Total Route Miles', ship.totalRouteMiles],
+    [
+      'Commodity',
+      ship.commodityPreset === 'Other' ? ship.customCommodity : ship.commodityPreset,
+    ],
+    ['Weight (lbs)', ship.weightLbs],
+    ['Special Handling', ship.specialHandling],
+    ...equipmentEntries,
+  ]
+
+  const recipients = [reqInfo.email]
+  if (process.env.ADMIN_EMAIL && process.env.ADMIN_EMAIL !== reqInfo.email) {
+    recipients.push(process.env.ADMIN_EMAIL)
+  }
+
+  try {
+    await req.payload.sendEmail({
+      to: recipients,
+      subject: `ASHDEL Lane Quote Request Submitted (#${doc.id})`,
+      text: [
+        'Your freight quote request has been received. Summary of your submission:',
+        '',
+        formatKeyValueRows(summaryEntries),
+        '',
+        'Our admin & dispatch team will review your request and follow up shortly.',
+      ].join('\n'),
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;color:#0D1624;">
+          <h2 style="color:#0284c7;">Freight Quote Request Submitted</h2>
+          <p>Thank you. Your lane quote request has been sent to our admin &amp; dispatch team. Here is a summary of your submitted details:</p>
+          ${formatHtmlTable(summaryEntries)}
+          <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0;" />
+          <p style="font-size:12px;color:#64748b;">ASHDEL LLC &bull; Dispatch &amp; Operations</p>
+        </div>
+      `,
+    })
+  } catch (err) {
+    req.payload.logger.error({ err, msg: 'Failed to send submitted lane quote email' })
+  }
+
+  return doc
+}
 
 const requiredWhenSubmitted: Validate = (value, { data }) => {
   if (data?.status === 'draft') return true
@@ -28,6 +134,9 @@ export const LaneQuotes: CollectionConfig = {
     read: ({ req: { user } }) => Boolean(user),
     update: ({ req: { user } }) => Boolean(user),
     delete: ({ req: { user } }) => Boolean(user),
+  },
+  hooks: {
+    afterChange: [sendSubmittedQuoteEmail],
   },
   fields: [
     {
