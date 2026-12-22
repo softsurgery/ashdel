@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
-import { ModeToggle } from '@/components/mode-toggle'
+import { ModeToggle } from '@/components/ui/mode-toggle'
 import { cn } from '@/lib/utils'
 
 export function TopHeader() {
