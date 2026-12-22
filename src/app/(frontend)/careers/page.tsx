@@ -32,19 +32,6 @@ export default function CareersPage() {
               </Link>
             </div>
 
-            <div className="text-center max-w-[780px] mx-auto mb-10">
-              <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-emerald-600 dark:text-emerald-400 mb-2">
-                DRIVE WITH US
-              </span>
-              <h1 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
-                CDL-A Career Opportunities — Orland Park, IL &amp; Houston, TX
-              </h1>
-              <p className="text-slate-600 dark:text-slate-300">
-                Join a 0% FMCSA crash-rated fleet with dedicated lane stability, modern Class 8
-                sleepers, and transparent driver pay.
-              </p>
-            </div>
-
             <CareersOpportunities />
           </div>
         </section>

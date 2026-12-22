@@ -14,6 +14,7 @@ import {
 } from '@/components/landing/ClientsAndTestimonials'
 import { TermsAndFooter } from '@/components/landing/TermsAndFooter'
 import { LandingAnimations } from '@/components/landing/LandingAnimations'
+import { ScrollToTopAnchor } from '@/components/shared/ScrollToTopAnchor'
 
 export const dynamic = 'force-dynamic'
 
@@ -71,6 +72,7 @@ export default async function HomePage() {
         <TestimonialsSection testimonials={testimonials} />
         <TermsAndFooter />
       </main>
+      <ScrollToTopAnchor />
     </LandingAnimations>
   )
 }

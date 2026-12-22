@@ -183,7 +183,48 @@
   }
 }
 
+@keyframes truck-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes road-flow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .animate-truck-enter {
+    animation: truck-enter 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-road-flow {
+    animation: road-flow 0.9s linear infinite;
+  }
+
+  .animate-wheel-spin {
+    animation: wheel-spin 1.1s linear infinite;
+  }
+
   body,
   header,
   section,
