@@ -1,8 +1,8 @@
 'use client'
 
 import React, { useState } from 'react'
-import { CheckCircle2 } from 'lucide-react'
 import { FormBuilder } from '@/components/shared/form-builder'
+import { SubmissionConfirmation } from '@/components/shared/SubmissionConfirmation'
 import { Button } from '@/components/ui/button'
 import { useDriverApplicationFormStructure } from '@/hooks/forms/useDriverApplicationFormStructure'
 import { useDriverApplicationStore } from '@/hooks/stores/useDriverApplicationStore'
@@ -128,8 +128,42 @@ export function CareersOpportunities() {
     }
   }
 
+  if (submittedApplication) {
+    return (
+      <SubmissionConfirmation
+        title="Application Submitted"
+        message={
+          <>
+            Thank you,{' '}
+            <strong className="font-semibold text-[#0D1624] dark:text-white">
+              {submittedApplication.fullName}
+            </strong>
+            . A summary of your CDL-A driver application has been sent to{' '}
+            <strong className="font-semibold text-[#0D1624] dark:text-white">
+              {submittedApplication.email}
+            </strong>
+            . Our recruiting &amp; safety desk will review your details and reach out shortly.
+          </>
+        }
+      />
+    )
+  }
+
   return (
     <div className="space-y-8">
+      <div className="text-center max-w-[780px] mx-auto mb-10">
+        <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-emerald-600 dark:text-emerald-400 mb-2">
+          DRIVE WITH US
+        </span>
+        <h1 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
+          CDL-A Career Opportunities — Orland Park, IL &amp; Houston, TX
+        </h1>
+        <p className="text-slate-600 dark:text-slate-300">
+          Join a 0% FMCSA crash-rated fleet with dedicated lane stability, modern Class 8 sleepers,
+          and transparent driver pay.
+        </p>
+      </div>
+
       <form onSubmit={handleDriverSubmit} className="space-y-6">
         <FormBuilder structure={driverApplicationFormStructure} />
 
@@ -148,31 +182,6 @@ export function CareersOpportunities() {
           {submitting ? 'Submitting Application...' : 'Submit Driver Application'}
         </Button>
       </form>
-
-      {submittedApplication && (
-        <div
-          className="rounded-lg bg-emerald-50 border-l-4 border-emerald-600 p-5 text-sm text-slate-800 dark:bg-emerald-950/50 dark:text-slate-200 space-y-1.5"
-          aria-live="polite"
-        >
-          <div className="flex items-center gap-2 font-bold text-base text-[#0D1624] dark:text-white">
-            <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-            Driver Application Received for {submittedApplication.fullName}
-          </div>
-          <p>
-            Division: <strong>{submittedApplication.preferredDivision}</strong> &bull; Terminal:{' '}
-            <strong>{submittedApplication.preferredTerminal}</strong> &bull; Experience:{' '}
-            <strong>{submittedApplication.cdlExperience}</strong> (
-            {submittedApplication.primaryEndorsement})
-            {submittedApplication.hasCv ? ' • CV attached' : ''}.
-          </p>
-          <p>
-            Our recruiting &amp; safety desk will review your application and contact you at{' '}
-            <strong>{submittedApplication.phone}</strong> or{' '}
-            <strong>{submittedApplication.email}</strong>. For immediate inquiries, call{' '}
-            <strong>(708) 949-1026</strong>.
-          </p>
-        </div>
-      )}
     </div>
   )
 }

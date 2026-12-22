@@ -1,12 +1,11 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import { Bookmark, CheckCircle2 } from 'lucide-react'
+import { Bookmark } from 'lucide-react'
 import { FormBuilder, FormStructure } from '@/components/shared/form-builder'
+import { SubmissionConfirmation } from '@/components/shared/SubmissionConfirmation'
 import { VerticalStepper, VerticalStepperStep } from '@/components/shared/VerticalStepper'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useDedicatedEquipmentFormStructure } from '@/hooks/forms/useDedicatedEquipmentFormStructure'
 import { useDrayageEquipmentFormStructure } from '@/hooks/forms/useDrayageEquipmentFormStructure'
 import { useDryVanEquipmentFormStructure } from '@/hooks/forms/useDryVanEquipmentFormStructure'
@@ -512,8 +511,43 @@ export function RequestLaneQuote() {
     },
   ]
 
+  if (submittedQuote) {
+    return (
+      <SubmissionConfirmation
+        title="Quote Request Submitted"
+        message={
+          <>
+            Thank you,{' '}
+            <strong className="font-semibold text-[#0D1624] dark:text-white">
+              {submittedQuote.requesterDisplayName}
+            </strong>
+            . A summary of your freight quote request has been sent to{' '}
+            <strong className="font-semibold text-[#0D1624] dark:text-white">
+              {submittedQuote.requesterEmail}
+            </strong>
+            . Our admin &amp; dispatch team will review your request and follow up via{' '}
+            {submittedQuote.preferredContactMethod}.
+          </>
+        }
+      />
+    )
+  }
+
   return (
     <div className="space-y-8">
+      <div className="text-center max-w-[780px] mx-auto mb-10">
+        <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 dark:text-sky-400 mb-2">
+          DIGITAL DISPATCH TOOLS
+        </span>
+        <h1 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
+          Request Rate Quote
+        </h1>
+        <p className="text-slate-600 dark:text-slate-300">
+          Provide your contact details, lane parameters, and equipment specifications to submit a
+          freight quote request. Our admin team will review and follow up with your custom rate.
+        </p>
+      </div>
+
       <form onSubmit={handleSubmit} className="space-y-6">
         {loadingDraft && (
           <p className="text-sm text-slate-600 dark:text-slate-300">Loading your saved draft...</p>
@@ -558,91 +592,6 @@ export function RequestLaneQuote() {
           </p>
         )}
       </form>
-
-      {submittedQuote && (
-        <Card className="border-sky-600/40 bg-sky-50/70 dark:bg-sky-950/30" aria-live="polite">
-          <CardHeader className="pb-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <CardTitle className="text-xl flex items-center gap-2 text-[#0D1624] dark:text-white">
-                <CheckCircle2 className="h-5 w-5 text-sky-600 dark:text-sky-400" />
-                Quote Request Submitted
-              </CardTitle>
-              <Badge>{SERVICE_TYPE_LABELS[submittedQuote.serviceType]}</Badge>
-            </div>
-            <CardDescription>
-              Requested by{' '}
-              <strong className="text-[#0D1624] dark:text-white">
-                {submittedQuote.requesterDisplayName}
-              </strong>{' '}
-              ({submittedQuote.requesterType === 'company' ? 'Company' : 'Person'}) &bull;{' '}
-              {submittedQuote.requesterEmail} &bull; {submittedQuote.requesterPhone}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4 text-sm text-slate-700 dark:text-slate-300">
-            <p className="font-medium text-[#0D1624] dark:text-white">
-              Your lane and equipment details have been sent to the ASHDEL admin team. We will
-              review your request and follow up via {submittedQuote.preferredContactMethod} with your
-              custom rate.
-            </p>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-lg bg-white/80 dark:bg-[#0D1624]/60 p-3.5 border border-slate-200 dark:border-white/10">
-              <div>
-                <span className="block text-xs text-slate-500">Customer &amp; Route</span>
-                <strong className="text-[#0D1624] dark:text-white">
-                  {submittedQuote.customer}
-                </strong>
-                <span className="block text-xs text-slate-500">
-                  {submittedQuote.pickupLocation} &rarr; {submittedQuote.deliveryLocation} (
-                  {submittedQuote.pickupDate} to {submittedQuote.deliveryDate})
-                </span>
-              </div>
-              <div>
-                <span className="block text-xs text-slate-500">Total Route Miles</span>
-                <strong className="text-[#0D1624] dark:text-white">
-                  {submittedQuote.totalRouteMiles.toLocaleString()} mi
-                </strong>
-                <span className="block text-xs text-slate-500">
-                  ({submittedQuote.loadedMiles} loaded + {submittedQuote.deadheadMiles} DH)
-                </span>
-              </div>
-              <div>
-                <span className="block text-xs text-slate-500">Stops &amp; Weight</span>
-                <strong className="text-[#0D1624] dark:text-white">
-                  {submittedQuote.stops} stop{submittedQuote.stops > 1 ? 's' : ''} &bull;{' '}
-                  {submittedQuote.weightLbs.toLocaleString()} lbs
-                </strong>
-              </div>
-              <div>
-                <span className="block text-xs text-slate-500">Commodity &amp; Handling</span>
-                <strong className="text-[#0D1624] dark:text-white">
-                  {submittedQuote.commodity}
-                </strong>
-                <span className="block text-xs text-slate-500">
-                  {submittedQuote.specialHandling}
-                </span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-              {submittedQuote.equipmentSummary.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-md bg-white/60 dark:bg-white/5 px-3 py-2 border border-slate-200/80 dark:border-white/10"
-                >
-                  <span className="block text-slate-500">{item.label}</span>
-                  <strong className="text-[#0D1624] dark:text-white">{item.value}</strong>
-                </div>
-              ))}
-            </div>
-
-            <p>{submittedQuote.note}</p>
-            <p>
-              Need immediate assistance? Business Development: <strong>(708) 439-8493</strong> or
-              Operations: <strong>(708) 949-1026</strong>.
-            </p>
-          </CardContent>
-        </Card>
-      )}
     </div>
   )
 }

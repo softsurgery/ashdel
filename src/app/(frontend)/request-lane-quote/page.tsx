@@ -32,20 +32,6 @@ export default function RequestLaneQuotePage() {
               </Link>
             </div>
 
-            <div className="text-center max-w-[780px] mx-auto mb-10">
-              <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 dark:text-sky-400 mb-2">
-                DIGITAL DISPATCH TOOLS
-              </span>
-              <h1 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
-                Request Rate Quote
-              </h1>
-              <p className="text-slate-600 dark:text-slate-300">
-                Provide your contact details, lane parameters, and equipment specifications to
-                submit a freight quote request. Our admin team will review and follow up with your
-                custom rate.
-              </p>
-            </div>
-
             <RequestLaneQuote />
           </div>
         </section>
