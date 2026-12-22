@@ -73,6 +73,7 @@ export interface Config {
     content: Content;
     testimonials: Testimonial;
     'lane-quotes': LaneQuote;
+    'driver-applications': DriverApplication;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -86,6 +87,7 @@ export interface Config {
     content: ContentSelect<false> | ContentSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     'lane-quotes': LaneQuotesSelect<false> | LaneQuotesSelect<true>;
+    'driver-applications': DriverApplicationsSelect<false> | DriverApplicationsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -337,6 +339,30 @@ export interface LaneQuote {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "driver-applications".
+ */
+export interface DriverApplication {
+  id: number;
+  fullName: string;
+  email: string;
+  phone: string;
+  cityState: string;
+  preferredTerminal: 'Orland Park, IL' | 'Houston, TX' | 'OTR / Flexible';
+  cdlNumber: string;
+  cdlState: string;
+  cdlExperience: '1-2 years CDL-A' | '2+ years CDL-A' | '5+ years CDL-A' | '10+ years CDL-A';
+  primaryEndorsement: 'Standard CDL-A' | 'TWIC Card' | 'Hazmat (H/X)' | 'Tanker (N/T)' | 'Doubles/Triples (T)';
+  cleanMvrLast3Years: 'Yes' | 'No';
+  preferredDivision: "53' Dry Van FTL" | 'Intermodal Rail Drayage' | 'Dedicated Contract Fleet';
+  employmentType: 'Company Driver (W-2)' | 'Owner-Operator';
+  availableStartDate: string;
+  cv?: (number | null) | Media;
+  coverNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -382,6 +408,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'lane-quotes';
         value: number | LaneQuote;
+      } | null)
+    | ({
+        relationTo: 'driver-applications';
+        value: number | DriverApplication;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -596,6 +626,29 @@ export interface LaneQuotesSelect<T extends boolean = true> {
         driverAvailability?: T;
         truckAvailability?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "driver-applications_select".
+ */
+export interface DriverApplicationsSelect<T extends boolean = true> {
+  fullName?: T;
+  email?: T;
+  phone?: T;
+  cityState?: T;
+  preferredTerminal?: T;
+  cdlNumber?: T;
+  cdlState?: T;
+  cdlExperience?: T;
+  primaryEndorsement?: T;
+  cleanMvrLast3Years?: T;
+  preferredDivision?: T;
+  employmentType?: T;
+  availableStartDate?: T;
+  cv?: T;
+  coverNotes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

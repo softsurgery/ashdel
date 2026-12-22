@@ -12,6 +12,7 @@ import { Clients } from './collections/Clients'
 import { Content } from './collections/Content'
 import { Testimonials } from './collections/Testimonials'
 import { LaneQuotes } from './collections/LaneQuotes'
+import { DriverApplications } from './collections/DriverApplications'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -23,7 +24,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Clients, Content, Testimonials, LaneQuotes],
+  collections: [Users, Media, Clients, Content, Testimonials, LaneQuotes, DriverApplications],
   editor: lexicalEditor(),
   email: nodemailerAdapter({
     defaultFromAddress: process.env.SMTP_FROM || process.env.SMTP_USER || 'no-reply@ashdel.com',
