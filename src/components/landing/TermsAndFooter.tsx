@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import packageJson from '../../../package.json'
 
 export function TermsAndFooter() {
   return (
@@ -47,7 +48,8 @@ export function TermsAndFooter() {
             </li>
           </ul>
           <p className="text-xs text-slate-500 pt-2">
-            &copy; {new Date().getFullYear()} ASHDEL LLC. All Rights Reserved.
+            &copy; {new Date().getFullYear()} ASHDEL LLC. All Rights Reserved. &bull; v
+            {packageJson.version}
           </p>
         </div>
 
