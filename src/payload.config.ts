@@ -39,11 +39,13 @@ export default buildConfig({
   email: nodemailerAdapter({
     defaultFromAddress: process.env.SMTP_FROM || process.env.SMTP_USER || 'no-reply@ashdel.com',
     defaultFromName: 'ASHDEL LLC',
+    skipVerify: true,
     transportOptions: process.env.SMTP_HOST
       ? {
           host: process.env.SMTP_HOST,
           port: Number(process.env.SMTP_PORT || 587),
           secure: Number(process.env.SMTP_PORT || 587) === 465,
+          connectionTimeout: 10000,
           auth: {
             user: process.env.SMTP_USER,
             pass: process.env.SMTP_PASS,

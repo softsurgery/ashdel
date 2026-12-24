@@ -1,6 +1,6 @@
 services:
   app:
-    image: ${IMAGE_NAME:-ghcr.io/zc-houssem/ashdel:latest}
+    image: ${IMAGE_NAME:-ghcr.io/softsurgery/ashdel:latest}
     container_name: ashdel-app
     restart: unless-stopped
     ports:
