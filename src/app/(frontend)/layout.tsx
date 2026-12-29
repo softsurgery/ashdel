@@ -31,7 +31,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
       className={`${dmSans.variable} ${spaceGrotesk.variable}`}
       suppressHydrationWarning
     >
-      <body>
+      <body className="min-h-screen flex flex-col">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

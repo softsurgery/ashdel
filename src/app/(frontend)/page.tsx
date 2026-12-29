@@ -67,8 +67,8 @@ export default async function HomePage() {
       <main>
         <HeroAndModes />
         <CarrierMetrics />
-        <ClientsSection clients={clients} />
         <AboutAndServices />
+        <ClientsSection clients={clients} />
         <TestimonialsSection testimonials={testimonials} />
         <TermsAndFooter />
       </main>
