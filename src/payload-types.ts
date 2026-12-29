@@ -353,7 +353,7 @@ export interface DriverApplication {
   cdlNumber: string;
   cdlState: string;
   cdlExperience: '1-2 years CDL-A' | '2+ years CDL-A' | '5+ years CDL-A' | '10+ years CDL-A';
-  primaryEndorsement: 'Standard CDL-A' | 'TWIC Card' | 'Hazmat (H/X)' | 'Tanker (N/T)' | 'Doubles/Triples (T)';
+  primaryEndorsement: 'Standard CDL-A' | 'TWIC Card' | 'Tanker (N/T)' | 'Doubles/Triples (T)';
   cleanMvrLast3Years: 'Yes' | 'No';
   preferredDivision: "53' Dry Van FTL" | 'Intermodal Rail Drayage' | 'Dedicated Contract Fleet';
   employmentType: 'Company Driver (W-2)' | 'Owner-Operator';
