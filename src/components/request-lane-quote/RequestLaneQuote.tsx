@@ -235,36 +235,27 @@ export function RequestLaneQuote() {
         const dv = createDto.dryVan ?? {}
         return [
           { label: 'Truck Unit', value: dv.truckUnitNumber ?? '' },
-          { label: 'Tractor', value: dv.tractorMakeModelYear ?? '' },
-          { label: 'Trailer', value: `${dv.trailerNumber ?? ''} (${dv.trailerLength ?? ''})` },
           { label: 'Max Payload', value: `${dv.maxPayloadCapacity ?? 0} lbs` },
-          { label: 'Fuel Efficiency', value: `${dv.fuelEfficiencyMpg ?? 0} MPG` },
-          { label: 'Assigned Driver', value: dv.assignedDriver ?? '' },
+          { label: 'Assigned Drivers', value: dv.assignedDriver ?? '' },
+          { label: 'Trucks Availability', value: dv.truckAvailability ?? '' },
         ]
       }
       case 'drayage': {
         const dr = createDto.drayage ?? {}
         return [
           { label: 'Truck Unit', value: dr.truckUnitNumber ?? '' },
-          { label: 'Container', value: `${dr.containerSize ?? ''} ${dr.containerType ?? ''}` },
-          { label: 'Chassis', value: `${dr.chassisNumber ?? ''} (${dr.chassisType ?? ''})` },
-          { label: 'Axle Config', value: dr.axleConfiguration ?? '' },
-          { label: 'UIIA Compliance', value: dr.uiiaCompliance ?? '' },
-          { label: 'Assigned Driver', value: dr.assignedDriver ?? '' },
+          { label: 'Max Payload', value: `${dr.maxPayloadCapacity ?? 0} lbs` },
+          { label: 'Assigned Drivers', value: dr.assignedDriver ?? '' },
+          { label: 'Trucks Availability', value: dr.truckAvailability ?? '' },
         ]
       }
       case 'dedicated': {
         const ded = createDto.dedicated ?? {}
         return [
-          {
-            label: 'Truck Unit',
-            value: `${ded.truckUnitNumber ?? ''} (${ded.ownershipStatus ?? 'Owned'})`,
-          },
-          { label: 'Trailer', value: `${ded.trailerNumber ?? ''} (${ded.trailerLength ?? ''})` },
-          { label: 'Weekly Capacity', value: `${ded.weeklyMileageCapacity ?? 0} mi/wk` },
-          { label: 'Fleet Status', value: ded.fleetAvailability ?? '' },
+          { label: 'Truck Unit', value: ded.truckUnitNumber ?? '' },
           { label: 'Max Payload', value: `${ded.maxPayloadCapacity ?? 0} lbs` },
-          { label: 'Assigned Driver', value: ded.assignedDriver ?? '' },
+          { label: 'Assigned Drivers', value: ded.assignedDriver ?? '' },
+          { label: 'Trucks Availability', value: ded.truckAvailability ?? '' },
         ]
       }
       case 'partner3pl': {
@@ -272,13 +263,9 @@ export function RequestLaneQuote() {
         return [
           { label: 'Carrier', value: p3.carrierCompanyName ?? '' },
           { label: 'MC / DOT', value: p3.carrierMcDotNumber ?? '' },
-          {
-            label: 'Truck / Trailer',
-            value: `${p3.truckUnitNumber ?? ''} / ${p3.trailerLength ?? ''} ${p3.trailerType ?? ''}`,
-          },
-          { label: 'Insurance', value: p3.carrierInsuranceStatus ?? '' },
-          { label: 'Driver Status', value: p3.driverAvailability ?? '' },
-          { label: 'Truck Status', value: p3.truckAvailability ?? '' },
+          { label: 'Max Payload', value: `${p3.maxPayloadCapacity ?? 0} lbs` },
+          { label: 'Drivers Availability', value: p3.driverAvailability ?? '' },
+          { label: 'Trucks Availability', value: p3.truckAvailability ?? '' },
         ]
       }
     }

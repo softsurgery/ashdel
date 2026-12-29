@@ -291,48 +291,26 @@ export interface LaneQuote {
   };
   dryVan?: {
     truckUnitNumber?: string | null;
-    tractorMakeModelYear?: string | null;
-    trailerNumber?: string | null;
-    trailerLength?: string | null;
-    trailerType?: string | null;
     maxPayloadCapacity?: number | null;
-    fuelEfficiencyMpg?: number | null;
     assignedDriver?: string | null;
+    truckAvailability?: string | null;
   };
   drayage?: {
     truckUnitNumber?: string | null;
-    tractorMakeModelYear?: string | null;
-    containerSize?: ("20'" | "40'" | "45'" | "53'") | null;
-    containerType?: string | null;
-    chassisNumber?: string | null;
-    chassisType?: string | null;
-    axleConfiguration?: string | null;
     maxPayloadCapacity?: number | null;
-    uiiaCompliance?: string | null;
     assignedDriver?: string | null;
+    truckAvailability?: string | null;
   };
   dedicated?: {
     truckUnitNumber?: string | null;
-    tractorMakeModelYear?: string | null;
-    trailerNumber?: string | null;
-    trailerType?: string | null;
-    trailerLength?: string | null;
     maxPayloadCapacity?: number | null;
-    fuelEfficiencyMpg?: number | null;
-    ownershipStatus?: ('Owned' | 'Leased') | null;
     assignedDriver?: string | null;
-    weeklyMileageCapacity?: number | null;
-    fleetAvailability?: string | null;
+    truckAvailability?: string | null;
   };
   partner3pl?: {
     carrierCompanyName?: string | null;
     carrierMcDotNumber?: string | null;
-    truckUnitNumber?: string | null;
-    tractorType?: string | null;
-    trailerType?: string | null;
-    trailerLength?: string | null;
     maxPayloadCapacity?: number | null;
-    carrierInsuranceStatus?: string | null;
     driverAvailability?: string | null;
     truckAvailability?: string | null;
   };
@@ -624,54 +602,32 @@ export interface LaneQuotesSelect<T extends boolean = true> {
     | T
     | {
         truckUnitNumber?: T;
-        tractorMakeModelYear?: T;
-        trailerNumber?: T;
-        trailerLength?: T;
-        trailerType?: T;
         maxPayloadCapacity?: T;
-        fuelEfficiencyMpg?: T;
         assignedDriver?: T;
+        truckAvailability?: T;
       };
   drayage?:
     | T
     | {
         truckUnitNumber?: T;
-        tractorMakeModelYear?: T;
-        containerSize?: T;
-        containerType?: T;
-        chassisNumber?: T;
-        chassisType?: T;
-        axleConfiguration?: T;
         maxPayloadCapacity?: T;
-        uiiaCompliance?: T;
         assignedDriver?: T;
+        truckAvailability?: T;
       };
   dedicated?:
     | T
     | {
         truckUnitNumber?: T;
-        tractorMakeModelYear?: T;
-        trailerNumber?: T;
-        trailerType?: T;
-        trailerLength?: T;
         maxPayloadCapacity?: T;
-        fuelEfficiencyMpg?: T;
-        ownershipStatus?: T;
         assignedDriver?: T;
-        weeklyMileageCapacity?: T;
-        fleetAvailability?: T;
+        truckAvailability?: T;
       };
   partner3pl?:
     | T
     | {
         carrierCompanyName?: T;
         carrierMcDotNumber?: T;
-        truckUnitNumber?: T;
-        tractorType?: T;
-        trailerType?: T;
-        trailerLength?: T;
         maxPayloadCapacity?: T;
-        carrierInsuranceStatus?: T;
         driverAvailability?: T;
         truckAvailability?: T;
       };

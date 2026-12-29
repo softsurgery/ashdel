@@ -43,58 +43,6 @@ export const usePartner3plEquipmentFormStructure = ({
     },
   }
 
-  const truckUnitNumberField: Field<TextFieldProps> = {
-    id: 'p3pl-unit',
-    label: 'Truck Unit Number',
-    variant: FieldVariant.TEXT,
-    required: true,
-    placeholder: 'e.g., UNIT-402',
-    props: {
-      value: partner3pl.truckUnitNumber,
-      required: true,
-      onChange: (value) => setNested('createDto.partner3pl.truckUnitNumber', value),
-    },
-  }
-
-  const tractorTypeField: Field<TextFieldProps> = {
-    id: 'p3pl-tractor',
-    label: 'Tractor Type',
-    variant: FieldVariant.TEXT,
-    required: true,
-    placeholder: 'e.g., Class 8 Sleeper',
-    props: {
-      value: partner3pl.tractorType,
-      required: true,
-      onChange: (value) => setNested('createDto.partner3pl.tractorType', value),
-    },
-  }
-
-  const trailerTypeField: Field<TextFieldProps> = {
-    id: 'p3pl-trailer-type',
-    label: 'Trailer Type',
-    variant: FieldVariant.TEXT,
-    required: true,
-    placeholder: 'e.g., 53 ft Dry Van',
-    props: {
-      value: partner3pl.trailerType,
-      required: true,
-      onChange: (value) => setNested('createDto.partner3pl.trailerType', value),
-    },
-  }
-
-  const trailerLengthField: Field<TextFieldProps> = {
-    id: 'p3pl-trailer-len',
-    label: 'Trailer Length',
-    variant: FieldVariant.TEXT,
-    required: true,
-    placeholder: 'e.g., 53 ft',
-    props: {
-      value: partner3pl.trailerLength,
-      required: true,
-      onChange: (value) => setNested('createDto.partner3pl.trailerLength', value),
-    },
-  }
-
   const maxPayloadCapacityField: Field<NumberFieldProps> = {
     id: 'p3pl-payload',
     label: 'Maximum Payload Capacity (lbs)',
@@ -109,22 +57,9 @@ export const usePartner3plEquipmentFormStructure = ({
     },
   }
 
-  const carrierInsuranceStatusField: Field<TextFieldProps> = {
-    id: 'p3pl-insurance',
-    label: 'Carrier Insurance Status',
-    variant: FieldVariant.TEXT,
-    required: true,
-    placeholder: 'e.g., Verified ($1M Auto / $100K Cargo)',
-    props: {
-      value: partner3pl.carrierInsuranceStatus,
-      required: true,
-      onChange: (value) => setNested('createDto.partner3pl.carrierInsuranceStatus', value),
-    },
-  }
-
   const driverAvailabilityField: Field<TextFieldProps> = {
     id: 'p3pl-driver-avail',
-    label: 'Driver Availability',
+    label: 'Drivers Availability',
     variant: FieldVariant.TEXT,
     required: true,
     placeholder: 'e.g., Confirmed Available',
@@ -137,7 +72,7 @@ export const usePartner3plEquipmentFormStructure = ({
 
   const truckAvailabilityField: Field<TextFieldProps> = {
     id: 'p3pl-truck-avail',
-    label: 'Truck Availability',
+    label: 'Trucks Availability',
     variant: FieldVariant.TEXT,
     required: true,
     placeholder: 'e.g., Ready at Origin',
@@ -156,20 +91,7 @@ export const usePartner3plEquipmentFormStructure = ({
         gap: 16,
         rows: [
           {
-            fields: [
-              carrierCompanyNameField,
-              carrierMcDotNumberField,
-              truckUnitNumberField,
-              tractorTypeField,
-            ],
-          },
-          {
-            fields: [
-              trailerTypeField,
-              trailerLengthField,
-              maxPayloadCapacityField,
-              carrierInsuranceStatusField,
-            ],
+            fields: [carrierCompanyNameField, carrierMcDotNumberField, maxPayloadCapacityField],
           },
           {
             fields: [driverAvailabilityField, truckAvailabilityField],

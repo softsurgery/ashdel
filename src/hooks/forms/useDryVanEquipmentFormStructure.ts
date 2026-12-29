@@ -30,58 +30,6 @@ export const useDryVanEquipmentFormStructure = ({
     },
   }
 
-  const tractorMakeModelYearField: Field<TextFieldProps> = {
-    id: 'dv-tractor',
-    label: 'Tractor Make / Model / Year',
-    variant: FieldVariant.TEXT,
-    required: true,
-    placeholder: 'e.g., Freightliner Cascadia 2024',
-    props: {
-      value: dryVan.tractorMakeModelYear,
-      required: true,
-      onChange: (value) => setNested('createDto.dryVan.tractorMakeModelYear', value),
-    },
-  }
-
-  const trailerNumberField: Field<TextFieldProps> = {
-    id: 'dv-trailer-num',
-    label: 'Trailer Number',
-    variant: FieldVariant.TEXT,
-    required: true,
-    placeholder: 'e.g., TRL-5308',
-    props: {
-      value: dryVan.trailerNumber,
-      required: true,
-      onChange: (value) => setNested('createDto.dryVan.trailerNumber', value),
-    },
-  }
-
-  const trailerLengthField: Field<TextFieldProps> = {
-    id: 'dv-trailer-len',
-    label: 'Trailer Length (53 ft)',
-    variant: FieldVariant.TEXT,
-    required: true,
-    placeholder: 'e.g., 53 ft',
-    props: {
-      value: dryVan.trailerLength,
-      required: true,
-      onChange: (value) => setNested('createDto.dryVan.trailerLength', value),
-    },
-  }
-
-  const trailerTypeField: Field<TextFieldProps> = {
-    id: 'dv-trailer-type',
-    label: 'Trailer Type',
-    variant: FieldVariant.TEXT,
-    required: true,
-    placeholder: 'e.g., 53 ft Dry Van (Air Ride)',
-    props: {
-      value: dryVan.trailerType,
-      required: true,
-      onChange: (value) => setNested('createDto.dryVan.trailerType', value),
-    },
-  }
-
   const maxPayloadCapacityField: Field<NumberFieldProps> = {
     id: 'dv-payload',
     label: 'Maximum Payload Capacity (lbs)',
@@ -96,24 +44,9 @@ export const useDryVanEquipmentFormStructure = ({
     },
   }
 
-  const fuelEfficiencyMpgField: Field<NumberFieldProps> = {
-    id: 'dv-mpg',
-    label: 'Fuel Efficiency (MPG)',
-    variant: FieldVariant.NUMBER,
-    required: true,
-    placeholder: 'e.g., 7.4',
-    props: {
-      value: dryVan.fuelEfficiencyMpg,
-      min: 1,
-      step: '0.1',
-      required: true,
-      onChange: (value) => setNested('createDto.dryVan.fuelEfficiencyMpg', value),
-    },
-  }
-
   const assignedDriverField: Field<TextFieldProps> = {
     id: 'dv-driver',
-    label: 'Assigned Driver',
+    label: 'Assigned Drivers',
     variant: FieldVariant.TEXT,
     required: true,
     placeholder: 'e.g., M. Rodriguez (CDL-A)',
@@ -121,6 +54,19 @@ export const useDryVanEquipmentFormStructure = ({
       value: dryVan.assignedDriver,
       required: true,
       onChange: (value) => setNested('createDto.dryVan.assignedDriver', value),
+    },
+  }
+
+  const truckAvailabilityField: Field<TextFieldProps> = {
+    id: 'dv-truck-avail',
+    label: 'Trucks Availability',
+    variant: FieldVariant.TEXT,
+    required: true,
+    placeholder: 'e.g., Ready at Origin',
+    props: {
+      value: dryVan.truckAvailability,
+      required: true,
+      onChange: (value) => setNested('createDto.dryVan.truckAvailability', value),
     },
   }
 
@@ -132,20 +78,10 @@ export const useDryVanEquipmentFormStructure = ({
         gap: 16,
         rows: [
           {
-            fields: [
-              truckUnitNumberField,
-              tractorMakeModelYearField,
-              trailerNumberField,
-              trailerLengthField,
-            ],
+            fields: [truckUnitNumberField, maxPayloadCapacityField, assignedDriverField],
           },
           {
-            fields: [
-              trailerTypeField,
-              maxPayloadCapacityField,
-              fuelEfficiencyMpgField,
-              assignedDriverField,
-            ],
+            fields: [truckAvailabilityField],
           },
         ],
       },
