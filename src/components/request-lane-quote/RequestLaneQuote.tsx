@@ -2,16 +2,13 @@
 
 import React from 'react'
 import { Bookmark } from 'lucide-react'
+import { RouteSummary } from './RouteSummary'
 import { FormBuilder, FormStructure } from '@/components/shared/form-builder'
 import { SubmissionConfirmation } from '@/components/shared/SubmissionConfirmation'
 import { VerticalStepper, VerticalStepperStep } from '@/components/shared/VerticalStepper'
 import { Button } from '@/components/ui/button'
-import { useDedicatedEquipmentFormStructure } from '@/hooks/forms/useDedicatedEquipmentFormStructure'
-import { useDrayageEquipmentFormStructure } from '@/hooks/forms/useDrayageEquipmentFormStructure'
-import { useDryVanEquipmentFormStructure } from '@/hooks/forms/useDryVanEquipmentFormStructure'
 import { useLaneQuoteRequesterFormStructure } from '@/hooks/forms/useLaneQuoteRequesterFormStructure'
 import { useLaneQuoteShipmentFormStructure } from '@/hooks/forms/useLaneQuoteShipmentFormStructure'
-import { usePartner3plEquipmentFormStructure } from '@/hooks/forms/usePartner3plEquipmentFormStructure'
 import { useLaneQuoteStore } from '@/hooks/stores/useLaneQuoteStore'
 import {
   LaneQuoteDtoErrors,
@@ -48,17 +45,47 @@ interface SubmittedQuoteResult {
  */
 export function RequestLaneQuote() {
   const laneQuoteStore = useLaneQuoteStore()
-  const { createDto, setErrors } = laneQuoteStore
+  const { createDto, setErrors, setNested } = laneQuoteStore
+
+  const [calculatingRoute, setCalculatingRoute] = React.useState(false)
+  const [nearestTerminal, setNearestTerminal] = React.useState<'OP, IL' | 'HOU, TX' | null>(null)
+
+  const [hasStops, setHasStops] = React.useState(false)
+  const [stopLocations, setStopLocations] = React.useState<string[]>([])
+
+  const handleHasStopsChange = React.useCallback(
+    (checked: boolean) => {
+      setHasStops(checked)
+      if (checked) {
+        if (!createDto.shipmentDetails?.stops || createDto.shipmentDetails.stops < 1) {
+          setNested('createDto.shipmentDetails.stops', 1)
+        }
+      } else {
+        setNested('createDto.shipmentDetails.stops', 0)
+        setNested('createDtoErrors.stops', [])
+        setStopLocations([])
+      }
+    },
+    [createDto.shipmentDetails?.stops, setNested],
+  )
+
+  const handleStopLocationChange = React.useCallback((index: number, value: string) => {
+    setStopLocations((prev) => {
+      const next = [...prev]
+      next[index] = value
+      return next
+    })
+  }, [])
 
   const { laneQuoteRequesterFormStructure } = useLaneQuoteRequesterFormStructure({
     laneQuoteStore,
   })
-  const { laneQuoteShipmentFormStructure } = useLaneQuoteShipmentFormStructure({ laneQuoteStore })
-  const { dryVanEquipmentFormStructure } = useDryVanEquipmentFormStructure({ laneQuoteStore })
-  const { drayageEquipmentFormStructure } = useDrayageEquipmentFormStructure({ laneQuoteStore })
-  const { dedicatedEquipmentFormStructure } = useDedicatedEquipmentFormStructure({ laneQuoteStore })
-  const { partner3plEquipmentFormStructure } = usePartner3plEquipmentFormStructure({
+  const { laneQuoteShipmentFormStructure } = useLaneQuoteShipmentFormStructure({
     laneQuoteStore,
+    hasStops,
+    onHasStopsChange: handleHasStopsChange,
+    stopLocations,
+    onStopLocationChange: handleStopLocationChange,
   })
 
   const [submittedQuote, setSubmittedQuote] = React.useState<SubmittedQuoteResult | null>(null)
@@ -69,6 +96,88 @@ export function RequestLaneQuote() {
   const [draftToken, setDraftToken] = React.useState<string | null>(null)
   const [loadingDraft, setLoadingDraft] = React.useState(false)
   const [activeStep, setActiveStep] = React.useState(0)
+
+  const pickupLocation = createDto.shipmentDetails?.pickupLocation?.trim() ?? ''
+  const deliveryLocation = createDto.shipmentDetails?.deliveryLocation?.trim() ?? ''
+  const stopsCount = hasStops
+    ? Math.max(0, Math.min(25, Math.round(createDto.shipmentDetails?.stops ?? 0)))
+    : 0
+
+  React.useEffect(() => {
+    if ((createDto.shipmentDetails?.stops ?? 0) > 0) {
+      setHasStops(true)
+    }
+  }, [createDto.shipmentDetails?.stops])
+
+  React.useEffect(() => {
+    setStopLocations((prev) => {
+      if (prev.length === stopsCount) return prev
+      if (prev.length > stopsCount) return prev.slice(0, stopsCount)
+      return [...prev, ...Array(stopsCount - prev.length).fill('')]
+    })
+  }, [stopsCount])
+
+  const activeStopsKey = stopLocations
+    .slice(0, stopsCount)
+    .map((s) => s.trim())
+    .join('|')
+
+  React.useEffect(() => {
+    if (pickupLocation.length < 3) {
+      setNearestTerminal(null)
+      return
+    }
+
+    const controller = new AbortController()
+    const timer = window.setTimeout(async () => {
+      setCalculatingRoute(true)
+      try {
+        const params = new URLSearchParams({ from: pickupLocation })
+        if (deliveryLocation.length >= 3) {
+          params.set('to', deliveryLocation)
+        }
+        const validStops = activeStopsKey
+          ? activeStopsKey.split('|').filter((s) => s.length >= 3)
+          : []
+        if (validStops.length > 0) {
+          params.set('stops', JSON.stringify(validStops))
+        }
+        const res = await fetch(`/api/locations/distance?${params.toString()}`, {
+          signal: controller.signal,
+        })
+        if (!res.ok) return
+        const data = (await res.json()) as {
+          miles?: number | null
+          deadheadMiles?: number | null
+          nearestTerminal?: 'OP, IL' | 'HOU, TX' | null
+        }
+        if (typeof data.miles === 'number' && data.miles > 0) {
+          setNested('createDto.shipmentDetails.loadedMiles', data.miles)
+          setNested('createDtoErrors.loadedMiles', [])
+        }
+        if (typeof data.deadheadMiles === 'number' && data.deadheadMiles >= 0) {
+          setNested('createDto.shipmentDetails.deadheadMiles', data.deadheadMiles)
+          setNested('createDtoErrors.deadheadMiles', [])
+        }
+        if (data.nearestTerminal === 'OP, IL' || data.nearestTerminal === 'HOU, TX') {
+          setNearestTerminal(data.nearestTerminal)
+        }
+      } catch (err) {
+        if ((err as Error).name !== 'AbortError') {
+          // Leave current values intact if distance lookup fails
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setCalculatingRoute(false)
+        }
+      }
+    }, 500)
+
+    return () => {
+      window.clearTimeout(timer)
+      controller.abort()
+    }
+  }, [pickupLocation, deliveryLocation, activeStopsKey, setNested])
 
   React.useEffect(() => {
     const token = new URLSearchParams(window.location.search).get('draft')?.trim()
@@ -119,19 +228,6 @@ export function RequestLaneQuote() {
       includeHeader: false,
     })),
   })
-
-  const activeEquipmentFormStructure = (() => {
-    switch (createDto.serviceType) {
-      case 'dryvan':
-        return dryVanEquipmentFormStructure
-      case 'drayage':
-        return drayageEquipmentFormStructure
-      case 'dedicated':
-        return dedicatedEquipmentFormStructure
-      case 'partner3pl':
-        return partner3plEquipmentFormStructure
-    }
-  })()
 
   const buildEquipmentSummary = (): Array<{ label: string; value: string }> => {
     switch (createDto.serviceType) {
@@ -354,7 +450,7 @@ export function RequestLaneQuote() {
     const parsedLoadedMiles = Math.max(0, shipment.loadedMiles ?? 0)
     const parsedDeadheadMiles = Math.max(0, shipment.deadheadMiles ?? 0)
     const totalRouteMiles = parsedLoadedMiles + parsedDeadheadMiles
-    const parsedStops = Math.max(1, Math.round(shipment.stops ?? 1))
+    const parsedStops = Math.max(0, Math.round(shipment.stops ?? 0))
     const parsedWeight = Math.max(0, shipment.weightLbs ?? 0)
 
     const note =
@@ -505,12 +601,6 @@ export function RequestLaneQuote() {
         />
       ),
     },
-    {
-      id: 'equipment-specs',
-      title: '4. Equipment Specifications',
-      description: `Configure ${SERVICE_TYPE_LABELS[createDto.serviceType]} details`,
-      content: <FormBuilder structure={withoutFieldsetHeaders(activeEquipmentFormStructure)} />,
-    },
   ]
 
   if (submittedQuote) {
@@ -562,29 +652,43 @@ export function RequestLaneQuote() {
           </div>
         )}
 
-        <VerticalStepper
-          steps={stepperSteps}
-          activeStep={activeStep}
-          onStepChange={setActiveStep}
-          onNext={handleStepNext}
-          secondaryAction={
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleSaveDraft}
-              disabled={savingDraft || submitting}
-              className="gap-1.5 cursor-pointer border-slate-300 bg-white text-slate-700 hover:border-sky-500 hover:bg-sky-50 hover:text-sky-700 dark:border-white/20 dark:bg-transparent dark:text-slate-200 dark:hover:border-sky-400 dark:hover:bg-sky-950/60 dark:hover:text-sky-300 transition-colors"
-            >
-              <Bookmark className="h-4 w-4" />
-              {savingDraft ? 'Saving Draft...' : 'Save as Draft'}
-            </Button>
-          }
-          submitButton={
-            <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={submitting}>
-              {submitting ? 'Submitting Request...' : 'Submit Freight Quote Request'}
-            </Button>
-          }
-        />
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] items-start">
+          <div className="min-w-0">
+            <VerticalStepper
+              steps={stepperSteps}
+              activeStep={activeStep}
+              onStepChange={setActiveStep}
+              onNext={handleStepNext}
+              secondaryAction={
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handleSaveDraft}
+                  disabled={savingDraft || submitting}
+                  className="gap-1.5 cursor-pointer border-slate-300 bg-white text-slate-700 hover:border-sky-500 hover:bg-sky-50 hover:text-sky-700 dark:border-white/20 dark:bg-transparent dark:text-slate-200 dark:hover:border-sky-400 dark:hover:bg-sky-950/60 dark:hover:text-sky-300 transition-colors"
+                >
+                  <Bookmark className="h-4 w-4" />
+                  {savingDraft ? 'Saving Draft...' : 'Save as Draft'}
+                </Button>
+              }
+              submitButton={
+                <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={submitting}>
+                  {submitting ? 'Submitting Request...' : 'Submit Freight Quote Request'}
+                </Button>
+              }
+            />
+          </div>
+
+          <RouteSummary
+            nearestTerminal={nearestTerminal}
+            deadheadMiles={createDto.shipmentDetails?.deadheadMiles}
+            loadedMiles={createDto.shipmentDetails?.loadedMiles}
+            stopsCount={stopsCount}
+            calculating={calculatingRoute}
+            loadedMilesError={createDtoErrors.loadedMiles?.[0]}
+            deadheadMilesError={createDtoErrors.deadheadMiles?.[0]}
+          />
+        </div>
 
         {submitError && (
           <p role="alert" className="text-sm font-medium text-destructive">

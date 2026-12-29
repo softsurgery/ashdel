@@ -1,4 +1,6 @@
 import {
+  CheckboxFieldProps,
+  CustomFieldProps,
   DateFieldProps,
   Field,
   FieldVariant,
@@ -7,6 +9,7 @@ import {
   SelectFieldProps,
   TextFieldProps,
 } from '@/components/shared/form-builder'
+import { LocationAutocomplete } from '@/components/shared/form-builder/components/LocationAutocomplete'
 import { LaneQuoteStore } from '@/hooks/stores/useLaneQuoteStore'
 import {
   COMMODITY_PRESETS,
@@ -17,15 +20,21 @@ import {
 
 interface LaneQuoteShipmentFormStructureProps {
   laneQuoteStore: LaneQuoteStore
+  hasStops?: boolean
+  onHasStopsChange?: (checked: boolean) => void
+  stopLocations?: string[]
+  onStopLocationChange?: (index: number, value: string) => void
 }
 
 export const useLaneQuoteShipmentFormStructure = ({
   laneQuoteStore,
+  hasStops = false,
+  onHasStopsChange,
+  stopLocations = [],
+  onStopLocationChange,
 }: LaneQuoteShipmentFormStructureProps) => {
   const { createDto, createDtoErrors, setNested } = laneQuoteStore
   const shipment = createDto.shipmentDetails ?? {}
-  const totalRouteMiles =
-    Math.max(0, shipment.loadedMiles ?? 0) + Math.max(0, shipment.deadheadMiles ?? 0)
 
   const customerField: Field<TextFieldProps> = {
     id: 'est-customer',
@@ -44,43 +53,57 @@ export const useLaneQuoteShipmentFormStructure = ({
     },
   }
 
-  const pickupLocationField: Field<TextFieldProps> = {
+  const pickupLocationField: Field<CustomFieldProps> = {
     id: 'est-pickup-loc',
     label: 'Pickup Location (Address / ZIP)',
-    variant: FieldVariant.TEXT,
+    variant: FieldVariant.CUSTOM,
     required: true,
-    placeholder: 'Street, City, State ZIP',
     error: createDtoErrors?.pickupLocation?.[0],
     props: {
-      value: shipment.pickupLocation,
-      required: true,
-      onChange: (value) => {
-        setNested('createDto.shipmentDetails.pickupLocation', value)
-        setNested('createDtoErrors.pickupLocation', [])
-      },
+      includeLabel: true,
+      children: (
+        <LocationAutocomplete
+          id="est-pickup-loc"
+          value={shipment.pickupLocation ?? ''}
+          placeholder="Street, City, State ZIP"
+          required
+          error={Boolean(createDtoErrors?.pickupLocation?.[0])}
+          onChange={(value) => {
+            setNested('createDto.shipmentDetails.pickupLocation', value)
+            setNested('createDtoErrors.pickupLocation', [])
+          }}
+        />
+      ),
     },
   }
 
-  const deliveryLocationField: Field<TextFieldProps> = {
+  const deliveryLocationField: Field<CustomFieldProps> = {
     id: 'est-delivery-loc',
     label: 'Delivery Location (Address / ZIP)',
-    variant: FieldVariant.TEXT,
+    variant: FieldVariant.CUSTOM,
     required: true,
-    placeholder: 'Street, City, State ZIP',
     error: createDtoErrors?.deliveryLocation?.[0],
     props: {
-      value: shipment.deliveryLocation,
-      required: true,
-      onChange: (value) => {
-        setNested('createDto.shipmentDetails.deliveryLocation', value)
-        setNested('createDtoErrors.deliveryLocation', [])
-      },
+      includeLabel: true,
+      children: (
+        <LocationAutocomplete
+          id="est-delivery-loc"
+          value={shipment.deliveryLocation ?? ''}
+          placeholder="Street, City, State ZIP"
+          required
+          error={Boolean(createDtoErrors?.deliveryLocation?.[0])}
+          onChange={(value) => {
+            setNested('createDto.shipmentDetails.deliveryLocation', value)
+            setNested('createDtoErrors.deliveryLocation', [])
+          }}
+        />
+      ),
     },
   }
 
   const pickupDateField: Field<DateFieldProps> = {
     id: 'est-pickup-date',
-    label: 'Pickup Date',
+    label: 'Estimated Pickup Date',
     variant: FieldVariant.DATE,
     required: true,
     error: createDtoErrors?.pickupDate?.[0],
@@ -96,7 +119,7 @@ export const useLaneQuoteShipmentFormStructure = ({
 
   const deliveryDateField: Field<DateFieldProps> = {
     id: 'est-delivery-date',
-    label: 'Delivery Date',
+    label: 'Estimated Delivery Date',
     variant: FieldVariant.DATE,
     required: true,
     error: createDtoErrors?.deliveryDate?.[0],
@@ -108,6 +131,18 @@ export const useLaneQuoteShipmentFormStructure = ({
         setNested('createDto.shipmentDetails.deliveryDate', value)
         setNested('createDtoErrors.deliveryDate', [])
       },
+    },
+  }
+
+  const hasStopsField: Field<CheckboxFieldProps> = {
+    id: 'est-has-stops',
+    label: 'Additional Stops',
+    variant: FieldVariant.CHECKBOX,
+    description: 'This shipment has intermediate stops',
+    required: false,
+    props: {
+      checked: hasStops,
+      onCheckedChange: (checked) => onHasStopsChange?.(Boolean(checked)),
     },
   }
 
@@ -130,55 +165,30 @@ export const useLaneQuoteShipmentFormStructure = ({
     },
   }
 
-  const loadedMilesField: Field<NumberFieldProps> = {
-    id: 'est-loaded-miles',
-    label: 'Loaded Miles',
-    variant: FieldVariant.NUMBER,
-    required: true,
-    placeholder: 'e.g., 1080',
-    error: createDtoErrors?.loadedMiles?.[0],
-    props: {
-      value: shipment.loadedMiles,
-      min: 1,
-      max: 5000,
-      required: true,
-      onChange: (value) => {
-        setNested('createDto.shipmentDetails.loadedMiles', value ?? 0)
-        setNested('createDtoErrors.loadedMiles', [])
-      },
-    },
-  }
-
-  const deadheadMilesField: Field<NumberFieldProps> = {
-    id: 'est-deadhead-miles',
-    label: 'Deadhead Miles',
-    variant: FieldVariant.NUMBER,
-    required: true,
-    placeholder: 'e.g., 35',
-    error: createDtoErrors?.deadheadMiles?.[0],
-    props: {
-      value: shipment.deadheadMiles,
-      min: 0,
-      max: 2000,
-      required: true,
-      onChange: (value) => {
-        setNested('createDto.shipmentDetails.deadheadMiles', value ?? 0)
-        setNested('createDtoErrors.deadheadMiles', [])
-      },
-    },
-  }
-
-  const totalRouteMilesField: Field<NumberFieldProps> = {
-    id: 'est-total-miles',
-    label: 'Total Route Miles (Automatic)',
-    variant: FieldVariant.NUMBER,
-    required: false,
-    placeholder: 'Calculated automatically',
-    className: 'bg-slate-100 dark:bg-white/5 font-semibold cursor-not-allowed',
-    props: {
-      value: totalRouteMiles,
-      readOnly: true,
-    },
+  const stopCount = hasStops ? Math.max(0, Math.min(25, Math.round(shipment.stops ?? 0))) : 0
+  const stopLocationRows: Array<{ fields: Array<Field<CustomFieldProps>> }> = []
+  for (let i = 0; i < stopCount; i += 2) {
+    const rowFields: Array<Field<CustomFieldProps>> = []
+    for (let j = i; j < Math.min(i + 2, stopCount); j++) {
+      rowFields.push({
+        id: `est-stop-loc-${j + 1}`,
+        label: `Stop ${j + 1} Location (Address / ZIP)`,
+        variant: FieldVariant.CUSTOM,
+        required: false,
+        props: {
+          includeLabel: true,
+          children: (
+            <LocationAutocomplete
+              id={`est-stop-loc-${j + 1}`}
+              value={stopLocations[j] ?? ''}
+              placeholder="Street, City, State ZIP"
+              onChange={(value) => onStopLocationChange?.(j, value)}
+            />
+          ),
+        },
+      })
+    }
+    stopLocationRows.push({ fields: rowFields })
   }
 
   const commodityPresetField: Field<SelectFieldProps> = {
@@ -200,7 +210,7 @@ export const useLaneQuoteShipmentFormStructure = ({
 
   const weightLbsField: Field<NumberFieldProps> = {
     id: 'est-weight',
-    label: 'Weight (lbs)',
+    label: 'Approximate Weight (lbs)',
     variant: FieldVariant.NUMBER,
     required: true,
     placeholder: 'e.g., 42000',
@@ -285,9 +295,13 @@ export const useLaneQuoteShipmentFormStructure = ({
         },
         gap: 16,
         rows: [
-          { fields: [customerField, pickupLocationField, deliveryLocationField] },
-          { fields: [pickupDateField, deliveryDateField, stopsField] },
-          { fields: [loadedMilesField, deadheadMilesField, totalRouteMilesField] },
+          { fields: [customerField] },
+          { fields: [pickupLocationField, deliveryLocationField] },
+          { fields: [pickupDateField, deliveryDateField] },
+          {
+            fields: hasStops ? [hasStopsField, stopsField] : [hasStopsField],
+          },
+          ...(hasStops ? stopLocationRows : []),
           { fields: [commodityPresetField, weightLbsField, specialHandlingField] },
           ...(shipment.commodityPreset === 'Other'
             ? [{ className: 'max-w-md', fields: [customCommodityField] }]
