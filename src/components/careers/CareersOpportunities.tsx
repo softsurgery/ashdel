@@ -135,11 +135,11 @@ export function CareersOpportunities() {
         message={
           <>
             Thank you,{' '}
-            <strong className="font-semibold text-[#0D1624] dark:text-white">
+            <strong className="font-semibold text-navy dark:text-white">
               {submittedApplication.fullName}
             </strong>
             . A summary of your CDL-A driver application has been sent to{' '}
-            <strong className="font-semibold text-[#0D1624] dark:text-white">
+            <strong className="font-semibold text-navy dark:text-white">
               {submittedApplication.email}
             </strong>
             . Our recruiting &amp; safety desk will review your details and reach out shortly.
@@ -155,7 +155,7 @@ export function CareersOpportunities() {
         <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-emerald-600 dark:text-emerald-400 mb-2">
           DRIVE WITH US
         </span>
-        <h1 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
+        <h1 className="text-3xl font-extrabold text-navy dark:text-white mb-3">
           CDL-A Career Opportunities — Orland Park, IL &amp; Houston, TX
         </h1>
         <p className="text-slate-600 dark:text-slate-300">

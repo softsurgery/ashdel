@@ -20,7 +20,7 @@ export default function InvestPage() {
     <>
       <TopHeader />
       <main>
-        <section className="py-16 bg-slate-50 dark:bg-[#0d1522] min-h-[75vh]">
+        <section className="py-16 bg-slate-50 dark:bg-section-odd min-h-[75vh]">
           <div className="w-[92%] max-w-[1240px] mx-auto">
             <div className="mb-8">
               <Link

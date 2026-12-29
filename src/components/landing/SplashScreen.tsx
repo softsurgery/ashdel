@@ -100,7 +100,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
     <div
       ref={overlayRef}
       aria-hidden="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D1624] text-white overflow-hidden select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-navy text-white overflow-hidden select-none"
     >
       <div
         className="absolute inset-0 pointer-events-none opacity-40"

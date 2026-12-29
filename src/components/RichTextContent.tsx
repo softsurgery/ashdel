@@ -17,10 +17,10 @@ export function RichTextContent({ data, className }: RichTextContentProps) {
       data={data}
       className={cn(
         'space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed',
-        '[&_h1]:text-2xl [&_h1]:font-extrabold [&_h1]:text-[#0D1624] dark:[&_h1]:text-white',
-        '[&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#0D1624] dark:[&_h2]:text-white [&_h2]:pt-2',
-        '[&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-[#0D1624] dark:[&_h3]:text-white [&_h3]:pt-1',
-        '[&_strong]:text-[#0D1624] dark:[&_strong]:text-white [&_strong]:font-semibold',
+        '[&_h1]:text-2xl [&_h1]:font-extrabold [&_h1]:text-navy dark:[&_h1]:text-white',
+        '[&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-navy dark:[&_h2]:text-white [&_h2]:pt-2',
+        '[&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-navy dark:[&_h3]:text-white [&_h3]:pt-1',
+        '[&_strong]:text-navy dark:[&_strong]:text-white [&_strong]:font-semibold',
         '[&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2',
         '[&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2',
         '[&_a]:text-sky-600 dark:[&_a]:text-sky-400 [&_a]:underline [&_a:hover]:text-sky-700 dark:[&_a:hover]:text-sky-300',

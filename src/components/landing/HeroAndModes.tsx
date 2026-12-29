@@ -4,7 +4,11 @@ import { cn } from '@/lib/utils'
 export function HeroAndModes() {
   return (
     <>
-      <section id="home" className="relative bg-[#0D1624] text-white pt-24 pb-36 overflow-hidden">
+      <section
+        id="home"
+        data-section-bg="fixed"
+        className="relative bg-navy text-white pt-24 pb-36 overflow-hidden"
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           data-gsap="hero-bg"
@@ -22,7 +26,7 @@ export function HeroAndModes() {
           className="hidden lg:block absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(90deg, #0D1624 0%, #0D1624 34%, rgba(13,22,36,0.72) 48%, rgba(13,22,36,0.10) 68%, rgba(13,22,36,0.18) 100%)',
+              'linear-gradient(90deg, var(--navy) 0%, var(--navy) 34%, rgba(13,22,36,0.72) 48%, rgba(13,22,36,0.10) 68%, rgba(13,22,36,0.18) 100%)',
           }}
         />
 
@@ -52,7 +56,7 @@ export function HeroAndModes() {
                 href="/request-lane-quote"
                 className={buttonVariants({ variant: 'default', size: 'lg' })}
               >
-                Request a Lane Quote
+                Get a Quote
               </a>
 
               <a
@@ -60,7 +64,7 @@ export function HeroAndModes() {
                 href="#clients"
                 className={cn(
                   buttonVariants({ variant: 'outline', size: 'lg' }),
-                  'border-sky-300/60 bg-[#0D1624]/45 text-white backdrop-blur-sm hover:bg-white/15 hover:text-white',
+                  'border-sky-300/60 bg-navy/45 text-white backdrop-blur-sm hover:bg-white/15 hover:text-white',
                 )}
               >
                 Explore Our Clients
@@ -105,7 +109,7 @@ export function HeroAndModes() {
               key={title}
               data-gsap="mode-card"
               href="#services"
-              className="h-full rounded-xl bg-white text-[#0D1624] border border-slate-200 dark:bg-[#132033]/75 dark:text-white dark:border-white/10 p-5 shadow-lg transition-transform hover:-translate-y-1 flex flex-col gap-3"
+              className="h-full rounded-xl bg-white text-navy border border-slate-200 dark:bg-secondary/75 dark:text-white dark:border-white/10 p-5 shadow-lg transition-transform hover:-translate-y-1 flex flex-col gap-3"
             >
               <span className="inline-flex h-16 w-16 items-center justify-center shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -115,7 +119,7 @@ export function HeroAndModes() {
                   className="h-full w-full object-contain dark:invert dark:hue-rotate-180"
                 />
               </span>
-              <h4 className="text-[15px] font-bold text-[#0D1624] dark:text-white leading-snug">
+              <h4 className="text-[15px] font-bold text-navy dark:text-white leading-snug">
                 {title}
               </h4>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{desc}</p>

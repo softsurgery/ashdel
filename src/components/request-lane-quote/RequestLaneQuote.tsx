@@ -92,7 +92,9 @@ export function RequestLaneQuote() {
           if (typeof result.lastSavedStep === 'number') {
             setActiveStep(result.lastSavedStep)
           }
-          setDraftNotice('Resumed your saved draft. Continue where you left off or save again anytime.')
+          setDraftNotice(
+            'Resumed your saved draft. Continue where you left off or save again anytime.',
+          )
         }
       })
       .catch((err: Error) => {
@@ -448,23 +450,23 @@ export function RequestLaneQuote() {
   const { createDtoErrors } = laneQuoteStore
   const hasRequesterErrors = Boolean(
     createDtoErrors.companyName?.length ||
-      createDtoErrors.contactName?.length ||
-      createDtoErrors.fullName?.length ||
-      createDtoErrors.email?.length ||
-      createDtoErrors.phone?.length,
+    createDtoErrors.contactName?.length ||
+    createDtoErrors.fullName?.length ||
+    createDtoErrors.email?.length ||
+    createDtoErrors.phone?.length,
   )
   const hasShipmentErrors = Boolean(
     createDtoErrors.customer?.length ||
-      createDtoErrors.pickupLocation?.length ||
-      createDtoErrors.deliveryLocation?.length ||
-      createDtoErrors.pickupDate?.length ||
-      createDtoErrors.deliveryDate?.length ||
-      createDtoErrors.stops?.length ||
-      createDtoErrors.loadedMiles?.length ||
-      createDtoErrors.deadheadMiles?.length ||
-      createDtoErrors.commodityPreset?.length ||
-      createDtoErrors.customCommodity?.length ||
-      createDtoErrors.weightLbs?.length,
+    createDtoErrors.pickupLocation?.length ||
+    createDtoErrors.deliveryLocation?.length ||
+    createDtoErrors.pickupDate?.length ||
+    createDtoErrors.deliveryDate?.length ||
+    createDtoErrors.stops?.length ||
+    createDtoErrors.loadedMiles?.length ||
+    createDtoErrors.deadheadMiles?.length ||
+    createDtoErrors.commodityPreset?.length ||
+    createDtoErrors.customCommodity?.length ||
+    createDtoErrors.weightLbs?.length,
   )
 
   const stepperSteps: VerticalStepperStep[] = [
@@ -518,11 +520,11 @@ export function RequestLaneQuote() {
         message={
           <>
             Thank you,{' '}
-            <strong className="font-semibold text-[#0D1624] dark:text-white">
+            <strong className="font-semibold text-navy dark:text-white">
               {submittedQuote.requesterDisplayName}
             </strong>
             . A summary of your freight quote request has been sent to{' '}
-            <strong className="font-semibold text-[#0D1624] dark:text-white">
+            <strong className="font-semibold text-navy dark:text-white">
               {submittedQuote.requesterEmail}
             </strong>
             . Our admin &amp; dispatch team will review your request and follow up via{' '}
@@ -539,9 +541,7 @@ export function RequestLaneQuote() {
         <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 dark:text-sky-400 mb-2">
           DIGITAL DISPATCH TOOLS
         </span>
-        <h1 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
-          Request Rate Quote
-        </h1>
+        <h1 className="text-3xl font-extrabold text-navy dark:text-white mb-3">Get a Quote</h1>
         <p className="text-slate-600 dark:text-slate-300">
           Provide your contact details, lane parameters, and equipment specifications to submit a
           freight quote request. Our admin team will review and follow up with your custom rate.

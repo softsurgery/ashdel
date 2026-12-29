@@ -76,7 +76,7 @@ export function VerticalStepper({
                       ? 'border-sky-600 bg-sky-600 text-white dark:border-sky-500 dark:bg-sky-500'
                       : isCompleted
                         ? 'border-sky-600 bg-sky-50 text-sky-700 dark:border-sky-500 dark:bg-sky-950/60 dark:text-sky-300'
-                        : 'border-slate-300 bg-white text-slate-500 hover:border-slate-400 dark:border-white/20 dark:bg-[#0D1624] dark:text-slate-400',
+                        : 'border-slate-300 bg-white text-slate-500 hover:border-slate-400 dark:border-white/20 dark:bg-navy dark:text-slate-400',
                 )}
               >
                 {step.hasError ? (

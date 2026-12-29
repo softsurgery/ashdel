@@ -20,7 +20,7 @@ export function ContentPageView({ eyebrow, title, children }: ContentPageViewPro
       <main>
         <section
           id="terms"
-          className="py-16 bg-slate-100 dark:bg-[#0d1522] min-h-[70vh]"
+          className="py-16 bg-slate-100 dark:bg-section-odd min-h-[70vh]"
         >
           <div className="w-[92%] max-w-[1240px] mx-auto">
             <div className="mb-8">
@@ -35,11 +35,11 @@ export function ContentPageView({ eyebrow, title, children }: ContentPageViewPro
 
             <div className="text-center max-w-[780px] mx-auto mb-10">
               {eyebrow ? (
-                <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-[#0D1624] dark:text-sky-400 mb-2">
+                <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-navy dark:text-sky-400 mb-2">
                   {eyebrow}
                 </span>
               ) : null}
-              <h1 className="text-3xl font-extrabold text-[#0D1624] dark:text-white">
+              <h1 className="text-3xl font-extrabold text-navy dark:text-white">
                 {title}
               </h1>
             </div>

@@ -253,15 +253,15 @@ export function InvestorOpportunities() {
         message={
           <>
             Thank you,{' '}
-            <strong className="font-semibold text-[#0D1624] dark:text-white">
+            <strong className="font-semibold text-navy dark:text-white">
               {submittedInquiry.fullName}
             </strong>
             . A summary of your{' '}
-            <strong className="font-semibold text-[#0D1624] dark:text-white">
+            <strong className="font-semibold text-navy dark:text-white">
               {submittedInquiry.truckCount}-truck
             </strong>{' '}
             fleet profile has been sent to{' '}
-            <strong className="font-semibold text-[#0D1624] dark:text-white">
+            <strong className="font-semibold text-navy dark:text-white">
               {submittedInquiry.email}
             </strong>
             . Our fleet partnerships team will review your equipment and reach out with matching
@@ -278,7 +278,7 @@ export function InvestorOpportunities() {
         <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 dark:text-sky-400 mb-2">
           FLEET PARTNERSHIPS &amp; INVESTORS
         </span>
-        <h1 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
+        <h1 className="text-3xl font-extrabold text-navy dark:text-white mb-3">
           Deploy Your Trucks on Dedicated Freight Opportunities
         </h1>
         <p className="text-slate-600 dark:text-slate-300">
