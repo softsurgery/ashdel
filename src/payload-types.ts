@@ -291,48 +291,26 @@ export interface LaneQuote {
   };
   dryVan?: {
     truckUnitNumber?: string | null;
-    tractorMakeModelYear?: string | null;
-    trailerNumber?: string | null;
-    trailerLength?: string | null;
-    trailerType?: string | null;
     maxPayloadCapacity?: number | null;
-    fuelEfficiencyMpg?: number | null;
     assignedDriver?: string | null;
+    truckAvailability?: string | null;
   };
   drayage?: {
     truckUnitNumber?: string | null;
-    tractorMakeModelYear?: string | null;
-    containerSize?: ("20'" | "40'" | "45'" | "53'") | null;
-    containerType?: string | null;
-    chassisNumber?: string | null;
-    chassisType?: string | null;
-    axleConfiguration?: string | null;
     maxPayloadCapacity?: number | null;
-    uiiaCompliance?: string | null;
     assignedDriver?: string | null;
+    truckAvailability?: string | null;
   };
   dedicated?: {
     truckUnitNumber?: string | null;
-    tractorMakeModelYear?: string | null;
-    trailerNumber?: string | null;
-    trailerType?: string | null;
-    trailerLength?: string | null;
     maxPayloadCapacity?: number | null;
-    fuelEfficiencyMpg?: number | null;
-    ownershipStatus?: ('Owned' | 'Leased') | null;
     assignedDriver?: string | null;
-    weeklyMileageCapacity?: number | null;
-    fleetAvailability?: string | null;
+    truckAvailability?: string | null;
   };
   partner3pl?: {
     carrierCompanyName?: string | null;
     carrierMcDotNumber?: string | null;
-    truckUnitNumber?: string | null;
-    tractorType?: string | null;
-    trailerType?: string | null;
-    trailerLength?: string | null;
     maxPayloadCapacity?: number | null;
-    carrierInsuranceStatus?: string | null;
     driverAvailability?: string | null;
     truckAvailability?: string | null;
   };
@@ -353,7 +331,7 @@ export interface DriverApplication {
   cdlNumber: string;
   cdlState: string;
   cdlExperience: '1-2 years CDL-A' | '2+ years CDL-A' | '5+ years CDL-A' | '10+ years CDL-A';
-  primaryEndorsement: 'Standard CDL-A' | 'TWIC Card' | 'Hazmat (H/X)' | 'Tanker (N/T)' | 'Doubles/Triples (T)';
+  primaryEndorsement: 'Standard CDL-A' | 'TWIC Card' | 'Tanker (N/T)' | 'Doubles/Triples (T)';
   cleanMvrLast3Years: 'Yes' | 'No';
   preferredDivision: "53' Dry Van FTL" | 'Intermodal Rail Drayage' | 'Dedicated Contract Fleet';
   employmentType: 'Company Driver (W-2)' | 'Owner-Operator';
@@ -373,35 +351,68 @@ export interface InvestorInquiry {
   companyName?: string | null;
   email: string;
   phone: string;
-  cityState: string;
-  truckCount: number;
-  equipmentType:
-    'Class 8 Sleeper Tractor' | 'Day Cab Tractor' | 'Box Truck / Straight Truck' | 'Mixed Fleet (Sleeper + Day Cab)';
-  fleetAge: '2023 or Newer' | '2020 - 2022' | '2017 - 2019' | 'Mixed Model Years';
-  trailerOwnership:
-    | 'Power-Only (No Trailers)'
-    | '53ft Dry Van Trailers'
-    | 'Reefer Trailers'
-    | 'Flatbed / Step-Deck'
-    | 'Intermodal Chassis';
+  hasFleet?: ('yes' | 'no') | null;
+  cityState?: string | null;
+  truckCount?: number | null;
+  equipmentType?:
+    | ('Class 8 Sleeper Tractor' | 'Day Cab Tractor' | 'Box Truck / Straight Truck' | 'Mixed Fleet (Sleeper + Day Cab)')
+    | null;
+  fleetAge?: ('2023 or Newer' | '2020 - 2022' | '2017 - 2019' | 'Mixed Model Years') | null;
+  trailerOwnership?:
+    | (
+        | 'Power-Only (No Trailers)'
+        | '53ft Dry Van Trailers'
+        | 'Reefer Trailers'
+        | 'Flatbed / Step-Deck'
+        | 'Intermodal Chassis'
+      )
+    | null;
   trailerCount?: number | null;
-  authorityStatus:
-    | 'Own MC/DOT Authority + Drivers'
-    | 'Own Trucks Only — Need ASHDEL Drivers & Authority'
-    | 'Lease-On Under ASHDEL Authority (With Drivers)'
-    | 'Passive Fleet Investor — Turnkey Management';
-  partnershipModel:
-    | 'Dedicated Lane Placement'
-    | 'Full Fleet Dispatch & Management'
-    | 'Drop-and-Hook / Trailer Pool Program'
-    | 'Intermodal Rail Ramp Drayage'
-    | 'Revenue-Share / Turnkey Lease-On';
-  preferredDivision:
-    "53' Dry Van FTL" | 'Intermodal Rail Drayage' | 'Dedicated Contract Fleet' | 'Flexible / Highest Yield';
-  preferredRegion:
-    'Midwest (Chicago / Orland Park, IL)' | 'Gulf Coast (Houston, TX)' | 'Midwest <-> Texas Corridor' | '48-State OTR';
-  availabilityTimeline: 'Immediate (Ready Now)' | 'Within 30 Days' | '1-3 Months' | '3+ Months / Planning Phase';
+  authorityStatus?:
+    | (
+        | 'Own MC/DOT Authority + Drivers'
+        | 'Own Trucks Only — Need ASHDEL Drivers & Authority'
+        | 'Lease-On Under ASHDEL Authority (With Drivers)'
+        | 'Passive Fleet Investor — Turnkey Management'
+      )
+    | null;
+  partnershipModel?:
+    | (
+        | 'Dedicated Lane Placement'
+        | 'Full Fleet Dispatch & Management'
+        | 'Drop-and-Hook / Trailer Pool Program'
+        | 'Intermodal Rail Ramp Drayage'
+        | 'Revenue-Share / Turnkey Lease-On'
+      )
+    | null;
+  preferredDivision?:
+    ("53' Dry Van FTL" | 'Intermodal Rail Drayage' | 'Dedicated Contract Fleet' | 'Flexible / Highest Yield') | null;
+  preferredRegion?:
+    | (
+        | 'Midwest (Chicago / Orland Park, IL)'
+        | 'Gulf Coast (Houston, TX)'
+        | 'Midwest <-> Texas Corridor'
+        | '48-State OTR'
+      )
+    | null;
+  availabilityTimeline?:
+    ('Immediate (Ready Now)' | 'Within 30 Days' | '1-3 Months' | '3+ Months / Planning Phase') | null;
   targetWeeklyGross?: string | null;
+  investmentAmount?:
+    | ('$100,000.00 - $250,000.00' | '$250,000.00 - $500,000.00' | '$500,000.00 - $1,000,000.00' | '$1,000,000.00+')
+    | null;
+  investmentStructure?:
+    | (
+        | 'Truck Acquisition / Equipment Financing'
+        | 'Fleet Expansion Equity'
+        | 'Revenue-Sharing / Fixed Return'
+        | 'Open to Discussion'
+      )
+    | null;
+  investmentHorizon?: ('Short-term (6-12 months)' | 'Medium-term (1-3 years)' | 'Long-term (3+ years)') | null;
+  fundingTimeline?: ('Ready immediately' | 'Within 30-60 days' | 'Within 3-6 months' | 'Exploring options') | null;
+  investmentExperience?:
+    ('First-time investor' | 'Invested in other industries' | 'Experience in trucking / logistics') | null;
   additionalNotes?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -624,54 +635,32 @@ export interface LaneQuotesSelect<T extends boolean = true> {
     | T
     | {
         truckUnitNumber?: T;
-        tractorMakeModelYear?: T;
-        trailerNumber?: T;
-        trailerLength?: T;
-        trailerType?: T;
         maxPayloadCapacity?: T;
-        fuelEfficiencyMpg?: T;
         assignedDriver?: T;
+        truckAvailability?: T;
       };
   drayage?:
     | T
     | {
         truckUnitNumber?: T;
-        tractorMakeModelYear?: T;
-        containerSize?: T;
-        containerType?: T;
-        chassisNumber?: T;
-        chassisType?: T;
-        axleConfiguration?: T;
         maxPayloadCapacity?: T;
-        uiiaCompliance?: T;
         assignedDriver?: T;
+        truckAvailability?: T;
       };
   dedicated?:
     | T
     | {
         truckUnitNumber?: T;
-        tractorMakeModelYear?: T;
-        trailerNumber?: T;
-        trailerType?: T;
-        trailerLength?: T;
         maxPayloadCapacity?: T;
-        fuelEfficiencyMpg?: T;
-        ownershipStatus?: T;
         assignedDriver?: T;
-        weeklyMileageCapacity?: T;
-        fleetAvailability?: T;
+        truckAvailability?: T;
       };
   partner3pl?:
     | T
     | {
         carrierCompanyName?: T;
         carrierMcDotNumber?: T;
-        truckUnitNumber?: T;
-        tractorType?: T;
-        trailerType?: T;
-        trailerLength?: T;
         maxPayloadCapacity?: T;
-        carrierInsuranceStatus?: T;
         driverAvailability?: T;
         truckAvailability?: T;
       };
@@ -710,6 +699,7 @@ export interface InvestorInquiriesSelect<T extends boolean = true> {
   companyName?: T;
   email?: T;
   phone?: T;
+  hasFleet?: T;
   cityState?: T;
   truckCount?: T;
   equipmentType?: T;
@@ -722,6 +712,11 @@ export interface InvestorInquiriesSelect<T extends boolean = true> {
   preferredRegion?: T;
   availabilityTimeline?: T;
   targetWeeklyGross?: T;
+  investmentAmount?: T;
+  investmentStructure?: T;
+  investmentHorizon?: T;
+  fundingTimeline?: T;
+  investmentExperience?: T;
   additionalNotes?: T;
   updatedAt?: T;
   createdAt?: T;

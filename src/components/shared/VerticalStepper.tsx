@@ -60,7 +60,7 @@ export function VerticalStepper({
         const isLast = index === steps.length - 1
 
         return (
-          <div key={step.id} className="relative flex gap-4">
+          <div key={step.id} className={cn('relative flex gap-4', isActive && 'z-20')}>
             {/* Left rail: step indicator + vertical connector line */}
             <div className="flex flex-col items-center">
               <button
@@ -76,7 +76,7 @@ export function VerticalStepper({
                       ? 'border-sky-600 bg-sky-600 text-white dark:border-sky-500 dark:bg-sky-500'
                       : isCompleted
                         ? 'border-sky-600 bg-sky-50 text-sky-700 dark:border-sky-500 dark:bg-sky-950/60 dark:text-sky-300'
-                        : 'border-slate-300 bg-white text-slate-500 hover:border-slate-400 dark:border-white/20 dark:bg-[#0D1624] dark:text-slate-400',
+                        : 'border-slate-300 bg-white text-slate-500 hover:border-slate-400 dark:border-white/20 dark:bg-navy dark:text-slate-400',
                 )}
               >
                 {step.hasError ? (
@@ -138,7 +138,7 @@ export function VerticalStepper({
                   isActive ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none',
                 )}
               >
-                <div className="overflow-hidden">
+                <div className={cn(isActive ? 'overflow-visible' : 'overflow-hidden')}>
                   <div className="mt-4 px-0.5">
                     {step.content}
 

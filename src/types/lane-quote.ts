@@ -35,6 +35,5 @@ export const SPECIAL_HANDLING_OPTIONS: ReadonlyArray<
   'Liftgate Required',
   'TWIC Escort / Port Access',
   'JIT / Strict Appointment Window',
-  'Hazmat / Placarded',
   'Team / Expedited',
 ]

@@ -161,7 +161,6 @@ export const DriverApplications: CollectionConfig = {
           options: [
             { label: 'Standard CDL-A', value: 'Standard CDL-A' },
             { label: 'TWIC Card', value: 'TWIC Card' },
-            { label: 'Hazmat (H/X)', value: 'Hazmat (H/X)' },
             { label: 'Tanker (N/T)', value: 'Tanker (N/T)' },
             { label: 'Doubles/Triples (T)', value: 'Doubles/Triples (T)' },
           ],

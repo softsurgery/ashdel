@@ -28,13 +28,13 @@ const METRICS = [
 
 export function CarrierMetrics() {
   return (
-    <section id="metrics" className="py-14 bg-slate-50 dark:bg-[#0d1522]">
+    <section id="metrics" className="py-14 bg-section-even">
       <div className="w-[92%] max-w-[1240px] mx-auto">
         <div data-gsap="section-header" className="text-center max-w-[780px] mx-auto mb-10">
           <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 dark:text-sky-400 mb-2">
             VERIFIED CARRIER METRICS
           </span>
-          <h2 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
+          <h2 className="text-3xl font-extrabold text-navy dark:text-white mb-3">
             Asset-Backed Capacity &amp; Compliance
           </h2>
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -52,13 +52,13 @@ export function CarrierMetrics() {
             <div
               key={label}
               data-gsap="stagger-item"
-              className="h-full rounded-xl bg-white text-[#0D1624] border border-slate-200 dark:bg-[#132033]/70 dark:text-white dark:border-white/10 px-5 py-7 shadow-sm flex flex-col items-center justify-center text-center"
+              className="h-full rounded-xl bg-white text-navy border border-slate-200 dark:bg-secondary/70 dark:text-white dark:border-white/10 px-5 py-7 shadow-sm flex flex-col items-center justify-center text-center"
             >
               <span
                 data-gsap-count={count}
                 data-gsap-prefix={prefix}
                 data-gsap-suffix={suffix}
-                className="block text-4xl font-extrabold text-[#0D1624] dark:text-white leading-none tracking-tight"
+                className="block text-4xl font-extrabold text-navy dark:text-white leading-none tracking-tight"
               >
                 {display}
               </span>

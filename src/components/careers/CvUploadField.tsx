@@ -88,7 +88,7 @@ export function CvUploadField({ value, fileName, error, onUploaded, onError }: C
           <div className="flex items-center gap-2.5 min-w-0">
             <FileText className="h-5 w-5 shrink-0 text-sky-600 dark:text-sky-400" />
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-[#0D1624] dark:text-white">
+              <p className="truncate text-sm font-medium text-navy dark:text-white">
                 {fileName}
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">CV uploaded</p>
@@ -148,7 +148,7 @@ export function CvUploadField({ value, fileName, error, onUploaded, onError }: C
             <>
               <Upload className="h-6 w-6 text-sky-600 dark:text-sky-400" />
               <div className="space-y-0.5">
-                <p className="text-sm font-medium text-[#0D1624] dark:text-white">
+                <p className="text-sm font-medium text-navy dark:text-white">
                   Click to upload or drag and drop your CV / Resume
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">

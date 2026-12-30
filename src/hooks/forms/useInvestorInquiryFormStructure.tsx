@@ -1,4 +1,5 @@
 import {
+  CustomFieldProps,
   EmailFieldProps,
   Field,
   FieldVariant,
@@ -8,12 +9,19 @@ import {
   TextareaFieldProps,
   TextFieldProps,
 } from '@/components/shared/form-builder'
+import { Input } from '@/components/ui/input'
 import { InvestorInquiryStore } from '@/hooks/stores/useInvestorInquiryStore'
+import { US_STATES } from '@/lib/us-states'
 import {
   AUTHORITY_STATUS_OPTIONS,
   AVAILABILITY_TIMELINE_OPTIONS,
   EQUIPMENT_TYPE_OPTIONS,
   FLEET_AGE_OPTIONS,
+  FUNDING_TIMELINE_OPTIONS,
+  INVESTMENT_AMOUNT_OPTIONS,
+  INVESTMENT_EXPERIENCE_OPTIONS,
+  INVESTMENT_HORIZON_OPTIONS,
+  INVESTMENT_STRUCTURE_OPTIONS,
   INVESTOR_DIVISION_OPTIONS,
   InvestorAuthorityStatus,
   InvestorAvailabilityTimeline,
@@ -30,10 +38,14 @@ import {
 
 interface InvestorInquiryFormStructureProps {
   investorInquiryStore: InvestorInquiryStore
+  hasHomeBase?: boolean
+  onHasHomeBaseChange?: (checked: boolean) => void
 }
 
 export const useInvestorInquiryFormStructure = ({
   investorInquiryStore,
+  hasHomeBase = false,
+  onHasHomeBaseChange,
 }: InvestorInquiryFormStructureProps) => {
   const { createDto, createDtoErrors, setNested } = investorInquiryStore
 
@@ -100,16 +112,33 @@ export const useInvestorInquiryFormStructure = ({
     },
   }
 
-  const cityStateField: Field<TextFieldProps> = {
+  const hasHomeBaseField: Field<SelectFieldProps> = {
+    id: 'investor-has-home-base',
+    label: 'Do you currently have a fleet?',
+    variant: FieldVariant.SELECT,
+    required: false,
+    placeholder: 'Select Yes or No',
+    props: {
+      value: hasHomeBase ? 'yes' : 'no',
+      options: [
+        { label: 'Yes', value: 'yes' },
+        { label: 'No', value: 'no' },
+      ],
+      onValueChange: (value) => onHasHomeBaseChange?.(value === 'yes'),
+    },
+  }
+
+  const cityStateField: Field<SelectFieldProps> = {
     id: 'investor-city-state',
-    label: 'Fleet Home Base (City & State)',
-    variant: FieldVariant.TEXT,
+    label: 'Fleet Home Base (State)',
+    variant: FieldVariant.SELECT,
     required: true,
-    placeholder: 'e.g., Chicago, IL or Houston, TX',
+    placeholder: 'Select state',
     error: createDtoErrors?.cityState?.[0],
     props: {
-      value: createDto.cityState,
-      onChange: (value) => {
+      value: createDto.cityState || undefined,
+      options: US_STATES,
+      onValueChange: (value) => {
         setNested('createDto.cityState', value)
         setNested('createDtoErrors.cityState', [])
       },
@@ -289,17 +318,118 @@ export const useInvestorInquiryFormStructure = ({
     },
   }
 
-  const targetWeeklyGrossField: Field<TextFieldProps> = {
+  const targetWeeklyGrossField: Field<CustomFieldProps> = {
     id: 'investor-target-gross',
     label: 'Target Weekly Gross / Truck (Optional)',
-    variant: FieldVariant.TEXT,
-    placeholder: 'e.g., $6,500+ / week or Open to contract rates',
+    variant: FieldVariant.CUSTOM,
     error: createDtoErrors?.targetWeeklyGross?.[0],
     props: {
-      value: createDto.targetWeeklyGross,
-      onChange: (value) => {
-        setNested('createDto.targetWeeklyGross', value)
-        setNested('createDtoErrors.targetWeeklyGross', [])
+      includeLabel: true,
+      children: (
+        <div className="relative">
+          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+            $
+          </span>
+          <Input
+            id="investor-target-gross"
+            type="number"
+            inputMode="decimal"
+            min={0}
+            className="pl-7"
+            placeholder="e.g., 6500"
+            value={createDto.targetWeeklyGross ?? ''}
+            onChange={(e) => {
+              const sanitized = e.target.value.replace(/[^0-9.]/g, '')
+              setNested('createDto.targetWeeklyGross', sanitized)
+              setNested('createDtoErrors.targetWeeklyGross', [])
+            }}
+          />
+        </div>
+      ),
+    },
+  }
+
+  const investmentAmountField: Field<SelectFieldProps> = {
+    id: 'investor-amount',
+    label: 'Estimated Investment Amount',
+    variant: FieldVariant.SELECT,
+    required: true,
+    placeholder: 'Select investment range',
+    error: createDtoErrors?.investmentAmount?.[0],
+    props: {
+      value: createDto.investmentAmount || undefined,
+      options: [...INVESTMENT_AMOUNT_OPTIONS],
+      onValueChange: (value) => {
+        setNested('createDto.investmentAmount', value)
+        setNested('createDtoErrors.investmentAmount', [])
+      },
+    },
+  }
+
+  const investmentStructureField: Field<SelectFieldProps> = {
+    id: 'investor-structure',
+    label: 'Preferred Investment Structure',
+    variant: FieldVariant.SELECT,
+    required: true,
+    placeholder: 'Select investment structure',
+    error: createDtoErrors?.investmentStructure?.[0],
+    props: {
+      value: createDto.investmentStructure || undefined,
+      options: [...INVESTMENT_STRUCTURE_OPTIONS],
+      onValueChange: (value) => {
+        setNested('createDto.investmentStructure', value)
+        setNested('createDtoErrors.investmentStructure', [])
+      },
+    },
+  }
+
+  const investmentHorizonField: Field<SelectFieldProps> = {
+    id: 'investor-horizon',
+    label: 'Target Investment Horizon',
+    variant: FieldVariant.SELECT,
+    required: true,
+    placeholder: 'Select investment horizon',
+    error: createDtoErrors?.investmentHorizon?.[0],
+    props: {
+      value: createDto.investmentHorizon || undefined,
+      options: [...INVESTMENT_HORIZON_OPTIONS],
+      onValueChange: (value) => {
+        setNested('createDto.investmentHorizon', value)
+        setNested('createDtoErrors.investmentHorizon', [])
+      },
+    },
+  }
+
+  const fundingTimelineField: Field<SelectFieldProps> = {
+    id: 'investor-funding-timeline',
+    label: 'Target Funding Timeline',
+    variant: FieldVariant.SELECT,
+    required: true,
+    placeholder: 'Select funding timeline',
+    error: createDtoErrors?.fundingTimeline?.[0],
+    props: {
+      value: createDto.fundingTimeline || undefined,
+      options: [...FUNDING_TIMELINE_OPTIONS],
+      onValueChange: (value) => {
+        setNested('createDto.fundingTimeline', value)
+        setNested('createDtoErrors.fundingTimeline', [])
+      },
+    },
+  }
+
+  const investmentExperienceField: Field<SelectFieldProps> = {
+    id: 'investor-experience',
+    label: 'Prior Logistics / Fleet Investment Experience (Optional)',
+    variant: FieldVariant.SELECT,
+    required: false,
+    placeholder: 'Select experience level',
+    error: createDtoErrors?.investmentExperience?.[0],
+    props: {
+      value: createDto.investmentExperience || undefined,
+      options: [...INVESTMENT_EXPERIENCE_OPTIONS],
+      onValueChange: (value) => {
+        setNested('createDto.investmentExperience', value)
+        setNested('createDtoErrors.investmentExperience', [])
       },
     },
   }
@@ -324,8 +454,11 @@ export const useInvestorInquiryFormStructure = ({
         title: '1. Contact & Entity Information',
         includeHeader: true,
         rows: [
-          { fields: [fullNameField, companyNameField, emailField] },
-          { fields: [phoneField, cityStateField] },
+          { fields: [fullNameField, companyNameField] },
+          { fields: [emailField, phoneField] },
+          {
+            fields: hasHomeBase ? [hasHomeBaseField, cityStateField] : [hasHomeBaseField],
+          },
         ],
       },
       {
@@ -346,6 +479,15 @@ export const useInvestorInquiryFormStructure = ({
           { fields: [partnershipModelField, preferredDivisionField, preferredRegionField] },
           { fields: [availabilityTimelineField, targetWeeklyGrossField] },
           { fields: [additionalNotesField] },
+        ],
+      },
+      {
+        title: '2. Capital Investment Details',
+        description: 'Tell us about your investment goals for ASHDEL LLC fleet operations.',
+        includeHeader: true,
+        rows: [
+          { fields: [investmentAmountField, investmentStructureField] },
+          { fields: [investmentHorizonField, fundingTimelineField, investmentExperienceField] },
         ],
       },
     ],

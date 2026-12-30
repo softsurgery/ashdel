@@ -1,4 +1,7 @@
+import { format } from 'date-fns'
 import { CvUploadField } from '@/components/careers/CvUploadField'
+import { LocationAutocomplete } from '@/components/shared/form-builder/components/LocationAutocomplete'
+import { US_STATES } from '@/lib/us-states'
 import {
   CustomFieldProps,
   DateFieldProps,
@@ -85,20 +88,27 @@ export const useDriverApplicationFormStructure = ({
     },
   }
 
-  const cityStateField: Field<TextFieldProps> = {
+  const cityStateField: Field<CustomFieldProps> = {
     id: 'driver-city-state',
     label: 'Home City & State',
-    variant: FieldVariant.TEXT,
+    variant: FieldVariant.CUSTOM,
     required: true,
-    placeholder: 'e.g., Orland Park, IL',
     error: createDtoErrors?.cityState?.[0],
     props: {
-      value: createDto.cityState,
-      required: true,
-      onChange: (value) => {
-        setNested('createDto.cityState', value)
-        setNested('createDtoErrors.cityState', [])
-      },
+      includeLabel: true,
+      children: (
+        <LocationAutocomplete
+          id="driver-city-state"
+          value={createDto.cityState ?? ''}
+          placeholder="e.g., Orland Park, IL"
+          required
+          error={Boolean(createDtoErrors?.cityState?.[0])}
+          onChange={(value) => {
+            setNested('createDto.cityState', value)
+            setNested('createDtoErrors.cityState', [])
+          }}
+        />
+      ),
     },
   }
 
@@ -136,17 +146,17 @@ export const useDriverApplicationFormStructure = ({
     },
   }
 
-  const cdlStateField: Field<TextFieldProps> = {
+  const cdlStateField: Field<SelectFieldProps> = {
     id: 'driver-cdl-state',
     label: 'Issuing State',
-    variant: FieldVariant.TEXT,
+    variant: FieldVariant.SELECT,
     required: true,
-    placeholder: 'e.g., IL or TX',
+    placeholder: 'Select issuing state',
     error: createDtoErrors?.cdlState?.[0],
     props: {
       value: createDto.cdlState,
-      required: true,
-      onChange: (value) => {
+      options: US_STATES,
+      onValueChange: (value) => {
         setNested('createDto.cdlState', value)
         setNested('createDtoErrors.cdlState', [])
       },
@@ -238,6 +248,8 @@ export const useDriverApplicationFormStructure = ({
     },
   }
 
+  const today = format(new Date(), 'yyyy-MM-dd')
+
   const availableStartDateField: Field<DateFieldProps> = {
     id: 'driver-start-date',
     label: 'Earliest Available Start Date',
@@ -246,6 +258,7 @@ export const useDriverApplicationFormStructure = ({
     error: createDtoErrors?.availableStartDate?.[0],
     props: {
       value: createDto.availableStartDate,
+      min: today,
       required: true,
       onChange: (value) => {
         setNested('createDto.availableStartDate', value)

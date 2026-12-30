@@ -7,20 +7,20 @@ import { TermsAndFooter } from '@/components/landing/TermsAndFooter'
 import { RequestLaneQuote } from '@/components/request-lane-quote/RequestLaneQuote'
 
 export const metadata: Metadata = {
-  title: 'Request Rate Quote | ASHDEL LLC',
+  title: 'Get a Quote | ASHDEL LLC',
   description:
     'Submit commercial freight quote requests across 53ft Dry Van FTL, Intermodal Rail Ramp Drayage (UIIA), Dedicated Contract Fleet, and Partner 3PL capacity.',
 }
 
 /**
- * Isolated Request Rate Quote page.
+ * Isolated Get a Quote Quote page.
  */
 export default function RequestLaneQuotePage() {
   return (
     <>
       <TopHeader />
       <main>
-        <section className="py-16 bg-slate-100 dark:bg-[#0d1522] min-h-[75vh]">
+        <section className="py-16 bg-slate-100 dark:bg-section-odd min-h-[75vh]">
           <div className="w-[92%] max-w-[1240px] mx-auto">
             <div className="mb-8">
               <Link

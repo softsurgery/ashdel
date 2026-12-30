@@ -3,19 +3,18 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 export function AboutAndServices() {
   return (
     <>
-      <section id="about" className="py-16 bg-slate-50 dark:bg-[#0d1522]">
+      <section id="about" className="py-16 bg-section-odd">
         <div className="w-[92%] max-w-[1240px] mx-auto">
           <div data-gsap="section-header" className="text-center max-w-[780px] mx-auto mb-10">
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-sky-600 dark:text-sky-400 mb-2">
               ABOUT ASHDEL LLC
             </span>
-            <h2 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
+            <h2 className="text-3xl font-extrabold text-navy dark:text-white mb-3">
               Dual-Hub Asset Strength &amp; Uncompromising Safety
             </h2>
             <p className="text-slate-600 dark:text-slate-300">
-              Formed in Illinois on June 22, 2021 (EIN: 83-1389984), ASHDEL LLC bridges Midwest
-              manufacturing corridors and Gulf Coast intermodal terminals with verified FMCSA
-              compliance.
+              Formed in Illinois on June 22, 2021, ASHDEL LLC bridges Midwest manufacturing
+              corridors and Gulf Coast intermodal terminals with verified FMCSA compliance.
             </p>
           </div>
 
@@ -25,7 +24,7 @@ export function AboutAndServices() {
                 <CardTitle>Midwest Headquarters</CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-slate-600 dark:text-slate-300 space-y-2">
-                <p className="font-semibold text-[#0D1624] dark:text-white">
+                <p className="font-semibold text-navy dark:text-white">
                   7229 W 153rd, Orland Park, IL 60462
                 </p>
                 <p>
@@ -40,7 +39,7 @@ export function AboutAndServices() {
                 <CardTitle>Gulf Coast Terminal &amp; Yard</CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-slate-600 dark:text-slate-300 space-y-2">
-                <p className="font-semibold text-[#0D1624] dark:text-white">
+                <p className="font-semibold text-navy dark:text-white">
                   2507 Galveston Rd, Houston, TX 77017
                 </p>
                 <p>
@@ -57,14 +56,14 @@ export function AboutAndServices() {
               <CardContent className="text-sm text-slate-600 dark:text-slate-300 space-y-2">
                 <ul className="space-y-4">
                   <li>
-                    <strong className="font-semibold text-[#0D1624] dark:text-white">
+                    <strong className="font-semibold text-navy dark:text-white">
                       Operations Support:
                     </strong>
                     <p>(708) 949-1320</p>
                     <p>operations@ashdelfleet.com</p>
                   </li>
                   <li>
-                    <strong className="font-semibold text-[#0D1624] dark:text-white">
+                    <strong className="font-semibold text-navy dark:text-white">
                       Sales Support:
                     </strong>
                     <p>(708) 439-8493</p>
@@ -77,13 +76,13 @@ export function AboutAndServices() {
         </div>
       </section>
 
-      <section id="services" className="py-16">
+      <section id="services" className="py-16 bg-section-even">
         <div className="w-[92%] max-w-[1240px] mx-auto">
           <div data-gsap="section-header" className="text-center max-w-[780px] mx-auto mb-10">
             <span className="block text-xs font-extrabold tracking-[0.14em] uppercase text-amber-600 dark:text-amber-400 mb-2">
               CORE FREIGHT SOLUTIONS
             </span>
-            <h2 className="text-3xl font-extrabold text-[#0D1624] dark:text-white mb-3">
+            <h2 className="text-3xl font-extrabold text-navy dark:text-white mb-3">
               Engineered for Predictable, On-Time Supply Chains
             </h2>
             <p className="text-slate-600 dark:text-slate-300">
@@ -127,10 +126,10 @@ export function AboutAndServices() {
 
           <div
             data-gsap="reveal"
-            className="mt-7 rounded-xl bg-white border border-slate-200 dark:bg-[#0f1a2b] dark:border-white/10 p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs"
+            className="mt-7 rounded-xl bg-white border border-slate-200 dark:bg-card dark:border-white/10 p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs"
           >
             <div className="max-w-3xl">
-              <strong className="text-[#0D1624] dark:text-white block mb-1">
+              <strong className="text-navy dark:text-white block mb-1">
                 Transparent Scope &amp; Brokerage Roadmap:
               </strong>
               <p className="text-sm text-slate-600 dark:text-slate-300">

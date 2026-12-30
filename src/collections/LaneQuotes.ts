@@ -427,24 +427,25 @@ export const LaneQuotes: CollectionConfig = {
                 {
                   type: 'row',
                   fields: [
-                    { name: 'truckUnitNumber', type: 'text', admin: { width: '50%' } },
-                    { name: 'tractorMakeModelYear', type: 'text', admin: { width: '50%' } },
-                  ],
-                },
-                {
-                  type: 'row',
-                  fields: [
-                    { name: 'trailerNumber', type: 'text', admin: { width: '33.33%' } },
-                    { name: 'trailerLength', type: 'text', admin: { width: '33.33%' } },
-                    { name: 'trailerType', type: 'text', admin: { width: '33.33%' } },
-                  ],
-                },
-                {
-                  type: 'row',
-                  fields: [
+                    { name: 'truckUnitNumber', type: 'text', admin: { width: '33.33%' } },
                     { name: 'maxPayloadCapacity', type: 'number', admin: { width: '33.33%' } },
-                    { name: 'fuelEfficiencyMpg', type: 'number', admin: { width: '33.33%' } },
-                    { name: 'assignedDriver', type: 'text', admin: { width: '33.33%' } },
+                    {
+                      name: 'assignedDriver',
+                      label: 'Assigned Drivers',
+                      type: 'text',
+                      admin: { width: '33.33%' },
+                    },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'truckAvailability',
+                      label: 'Trucks Availability',
+                      type: 'text',
+                      admin: { width: '50%' },
+                    },
                   ],
                 },
               ],
@@ -462,42 +463,25 @@ export const LaneQuotes: CollectionConfig = {
                 {
                   type: 'row',
                   fields: [
-                    { name: 'truckUnitNumber', type: 'text', admin: { width: '50%' } },
-                    { name: 'tractorMakeModelYear', type: 'text', admin: { width: '50%' } },
+                    { name: 'truckUnitNumber', type: 'text', admin: { width: '33.33%' } },
+                    { name: 'maxPayloadCapacity', type: 'number', admin: { width: '33.33%' } },
+                    {
+                      name: 'assignedDriver',
+                      label: 'Assigned Drivers',
+                      type: 'text',
+                      admin: { width: '33.33%' },
+                    },
                   ],
                 },
                 {
                   type: 'row',
                   fields: [
                     {
-                      name: 'containerSize',
-                      type: 'select',
-                      defaultValue: "53'",
+                      name: 'truckAvailability',
+                      label: 'Trucks Availability',
+                      type: 'text',
                       admin: { width: '50%' },
-                      options: [
-                        { label: "20' Standard Container", value: "20'" },
-                        { label: "40' ISO / High-Cube", value: "40'" },
-                        { label: "45' High-Cube", value: "45'" },
-                        { label: "53' Domestic Container", value: "53'" },
-                      ],
                     },
-                    { name: 'containerType', type: 'text', admin: { width: '50%' } },
-                  ],
-                },
-                {
-                  type: 'row',
-                  fields: [
-                    { name: 'chassisNumber', type: 'text', admin: { width: '33.33%' } },
-                    { name: 'chassisType', type: 'text', admin: { width: '33.33%' } },
-                    { name: 'axleConfiguration', type: 'text', admin: { width: '33.33%' } },
-                  ],
-                },
-                {
-                  type: 'row',
-                  fields: [
-                    { name: 'maxPayloadCapacity', type: 'number', admin: { width: '33.33%' } },
-                    { name: 'uiiaCompliance', type: 'text', admin: { width: '33.33%' } },
-                    { name: 'assignedDriver', type: 'text', admin: { width: '33.33%' } },
                   ],
                 },
               ],
@@ -516,40 +500,24 @@ export const LaneQuotes: CollectionConfig = {
                   type: 'row',
                   fields: [
                     { name: 'truckUnitNumber', type: 'text', admin: { width: '50%' } },
-                    { name: 'tractorMakeModelYear', type: 'text', admin: { width: '50%' } },
+                    { name: 'maxPayloadCapacity', type: 'number', admin: { width: '50%' } },
                   ],
                 },
                 {
                   type: 'row',
                   fields: [
-                    { name: 'trailerNumber', type: 'text', admin: { width: '33.33%' } },
-                    { name: 'trailerType', type: 'text', admin: { width: '33.33%' } },
-                    { name: 'trailerLength', type: 'text', admin: { width: '33.33%' } },
-                  ],
-                },
-                {
-                  type: 'row',
-                  fields: [
-                    { name: 'maxPayloadCapacity', type: 'number', admin: { width: '33.33%' } },
-                    { name: 'fuelEfficiencyMpg', type: 'number', admin: { width: '33.33%' } },
                     {
-                      name: 'ownershipStatus',
-                      type: 'select',
-                      defaultValue: 'Owned',
-                      admin: { width: '33.33%' },
-                      options: [
-                        { label: 'Owned', value: 'Owned' },
-                        { label: 'Leased', value: 'Leased' },
-                      ],
+                      name: 'assignedDriver',
+                      label: 'Assigned Drivers',
+                      type: 'text',
+                      admin: { width: '50%' },
                     },
-                  ],
-                },
-                {
-                  type: 'row',
-                  fields: [
-                    { name: 'assignedDriver', type: 'text', admin: { width: '33.33%' } },
-                    { name: 'weeklyMileageCapacity', type: 'number', admin: { width: '33.33%' } },
-                    { name: 'fleetAvailability', type: 'text', admin: { width: '33.33%' } },
+                    {
+                      name: 'truckAvailability',
+                      label: 'Trucks Availability',
+                      type: 'text',
+                      admin: { width: '50%' },
+                    },
                   ],
                 },
               ],
@@ -567,31 +535,26 @@ export const LaneQuotes: CollectionConfig = {
                 {
                   type: 'row',
                   fields: [
-                    { name: 'carrierCompanyName', type: 'text', admin: { width: '50%' } },
-                    { name: 'carrierMcDotNumber', type: 'text', admin: { width: '50%' } },
-                  ],
-                },
-                {
-                  type: 'row',
-                  fields: [
-                    { name: 'truckUnitNumber', type: 'text', admin: { width: '50%' } },
-                    { name: 'tractorType', type: 'text', admin: { width: '50%' } },
-                  ],
-                },
-                {
-                  type: 'row',
-                  fields: [
-                    { name: 'trailerType', type: 'text', admin: { width: '33.33%' } },
-                    { name: 'trailerLength', type: 'text', admin: { width: '33.33%' } },
+                    { name: 'carrierCompanyName', type: 'text', admin: { width: '33.33%' } },
+                    { name: 'carrierMcDotNumber', type: 'text', admin: { width: '33.33%' } },
                     { name: 'maxPayloadCapacity', type: 'number', admin: { width: '33.33%' } },
                   ],
                 },
                 {
                   type: 'row',
                   fields: [
-                    { name: 'carrierInsuranceStatus', type: 'text', admin: { width: '33.33%' } },
-                    { name: 'driverAvailability', type: 'text', admin: { width: '33.33%' } },
-                    { name: 'truckAvailability', type: 'text', admin: { width: '33.33%' } },
+                    {
+                      name: 'driverAvailability',
+                      label: 'Drivers Availability',
+                      type: 'text',
+                      admin: { width: '50%' },
+                    },
+                    {
+                      name: 'truckAvailability',
+                      label: 'Trucks Availability',
+                      type: 'text',
+                      admin: { width: '50%' },
+                    },
                   ],
                 },
               ],

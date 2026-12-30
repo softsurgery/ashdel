@@ -26,7 +26,7 @@ export function SubmissionConfirmation({ title, message }: SubmissionConfirmatio
       </div>
 
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold text-[#0D1624] dark:text-white">{title}</h2>
+        <h2 className="text-2xl font-bold text-navy dark:text-white">{title}</h2>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">{message}</p>
       </div>
 
