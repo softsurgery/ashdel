@@ -14,6 +14,10 @@ import { Testimonials } from './collections/Testimonials'
 import { LaneQuotes } from './collections/LaneQuotes'
 import { DriverApplications } from './collections/DriverApplications'
 import { InvestorInquiries } from './collections/InvestorInquiries'
+import { Trucks } from './collections/Trucks'
+import { Drivers } from './collections/Drivers'
+import { States } from './collections/States'
+import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -34,6 +38,9 @@ export default buildConfig({
     LaneQuotes,
     DriverApplications,
     InvestorInquiries,
+    Trucks,
+    Drivers,
+    States,
   ],
   editor: lexicalEditor(),
   email: nodemailerAdapter({
@@ -61,6 +68,8 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },
+    migrationDir: path.resolve(dirname, 'migrations'),
+    prodMigrations: migrations,
   }),
   sharp,
   plugins: [],
