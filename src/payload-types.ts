@@ -75,12 +75,19 @@ export interface Config {
     'lane-quotes': LaneQuote;
     'driver-applications': DriverApplication;
     'investor-inquiries': InvestorInquiry;
+    trucks: Truck;
+    drivers: Driver;
+    states: State;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    drivers: {
+      assignedTrucks: 'trucks';
+    };
+  };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -90,6 +97,9 @@ export interface Config {
     'lane-quotes': LaneQuotesSelect<false> | LaneQuotesSelect<true>;
     'driver-applications': DriverApplicationsSelect<false> | DriverApplicationsSelect<true>;
     'investor-inquiries': InvestorInquiriesSelect<false> | InvestorInquiriesSelect<true>;
+    trucks: TrucksSelect<false> | TrucksSelect<true>;
+    drivers: DriversSelect<false> | DriversSelect<true>;
+    states: StatesSelect<false> | StatesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -419,6 +429,80 @@ export interface InvestorInquiry {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "trucks".
+ */
+export interface Truck {
+  id: number;
+  status: 'active' | 'maintenance' | 'out_of_service' | 'inactive';
+  unitNumber: string;
+  vin?: string | null;
+  licensePlate?: string | null;
+  plateState?: (number | null) | State;
+  make: string;
+  model: string;
+  year?: number | null;
+  equipmentType?: ('sleeper_cab' | 'day_cab' | 'dry_van_tractor' | 'flatbed' | 'reefer') | null;
+  ownershipType?: ('company_owned' | 'leased' | 'owner_operator') | null;
+  homeTerminal?: ('Orland Park, IL' | 'Houston, TX' | 'OTR / Flexible') | null;
+  assignedDriver?: (number | null) | Driver;
+  odometerMiles?: number | null;
+  lastInspectionDate?: string | null;
+  registrationExpiry?: string | null;
+  insuranceExpiry?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "states".
+ */
+export interface State {
+  id: number;
+  isActive?: boolean | null;
+  name: string;
+  /**
+   * 2-letter USPS code, e.g. IL, TX
+   */
+  code: string;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "drivers".
+ */
+export interface Driver {
+  id: number;
+  status: 'active' | 'onboarding' | 'on_leave' | 'inactive';
+  photo?: (number | null) | Media;
+  fullName: string;
+  email: string;
+  phone: string;
+  employmentType: 'Company Driver (W-2)' | 'Owner-Operator';
+  homeTerminal?: ('Orland Park, IL' | 'Houston, TX' | 'OTR / Flexible') | null;
+  hireDate?: string | null;
+  /**
+   * Optional link to the original application if hired through the website.
+   */
+  application?: (number | null) | DriverApplication;
+  cdlNumber: string;
+  cdlState: number | State;
+  cdlExpiry?: string | null;
+  primaryEndorsement?: ('Standard CDL-A' | 'TWIC Card' | 'Tanker (N/T)' | 'Doubles/Triples (T)') | null;
+  medicalCardExpiry?: string | null;
+  assignedTrucks?: {
+    docs?: (number | Truck)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -472,6 +556,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'investor-inquiries';
         value: number | InvestorInquiry;
+      } | null)
+    | ({
+        relationTo: 'trucks';
+        value: number | Truck;
+      } | null)
+    | ({
+        relationTo: 'drivers';
+        value: number | Driver;
+      } | null)
+    | ({
+        relationTo: 'states';
+        value: number | State;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -718,6 +814,67 @@ export interface InvestorInquiriesSelect<T extends boolean = true> {
   fundingTimeline?: T;
   investmentExperience?: T;
   additionalNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "trucks_select".
+ */
+export interface TrucksSelect<T extends boolean = true> {
+  status?: T;
+  unitNumber?: T;
+  vin?: T;
+  licensePlate?: T;
+  plateState?: T;
+  make?: T;
+  model?: T;
+  year?: T;
+  equipmentType?: T;
+  ownershipType?: T;
+  homeTerminal?: T;
+  assignedDriver?: T;
+  odometerMiles?: T;
+  lastInspectionDate?: T;
+  registrationExpiry?: T;
+  insuranceExpiry?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "drivers_select".
+ */
+export interface DriversSelect<T extends boolean = true> {
+  status?: T;
+  photo?: T;
+  fullName?: T;
+  email?: T;
+  phone?: T;
+  employmentType?: T;
+  homeTerminal?: T;
+  hireDate?: T;
+  application?: T;
+  cdlNumber?: T;
+  cdlState?: T;
+  cdlExpiry?: T;
+  primaryEndorsement?: T;
+  medicalCardExpiry?: T;
+  assignedTrucks?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "states_select".
+ */
+export interface StatesSelect<T extends boolean = true> {
+  isActive?: T;
+  name?: T;
+  code?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }
