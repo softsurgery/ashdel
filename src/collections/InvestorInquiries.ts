@@ -13,6 +13,7 @@ const sendInvestorInquiryEmail: CollectionAfterChangeHook<InvestorInquiry> = asy
     ['Company / Fleet Name', doc.companyName],
     ['Email', doc.email],
     ['Phone', doc.phone],
+    ['Has Fleet', doc.hasFleet === 'no' ? 'No (Capital Investor)' : 'Yes'],
     ['Home Base (City & State)', doc.cityState],
     ['Number of Trucks', doc.truckCount],
     ['Equipment Type', doc.equipmentType],
@@ -25,6 +26,11 @@ const sendInvestorInquiryEmail: CollectionAfterChangeHook<InvestorInquiry> = asy
     ['Preferred Operating Region', doc.preferredRegion],
     ['Availability Timeline', doc.availabilityTimeline],
     ['Target Weekly Gross / Truck', doc.targetWeeklyGross],
+    ['Estimated Investment Amount', doc.investmentAmount],
+    ['Preferred Investment Structure', doc.investmentStructure],
+    ['Target Investment Horizon', doc.investmentHorizon],
+    ['Target Funding Timeline', doc.fundingTimeline],
+    ['Logistics / Fleet Investment Experience', doc.investmentExperience],
     ['Additional Notes', doc.additionalNotes],
   ]
 
@@ -110,13 +116,26 @@ export const InvestorInquiries: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'phone', type: 'text', required: true, admin: { width: '50%' } },
+        { name: 'phone', type: 'text', required: true, admin: { width: '33.33%' } },
+        {
+          name: 'hasFleet',
+          label: 'Do you currently have a fleet?',
+          type: 'select',
+          defaultValue: 'yes',
+          admin: { width: '33.33%' },
+          options: [
+            { label: 'Yes', value: 'yes' },
+            { label: 'No', value: 'no' },
+          ],
+        },
         {
           name: 'cityState',
           label: 'Home Base (City & State)',
           type: 'text',
-          required: true,
-          admin: { width: '50%' },
+          admin: {
+            width: '33.33%',
+            condition: (data) => data?.hasFleet !== 'no',
+          },
         },
       ],
     },
@@ -127,16 +146,20 @@ export const InvestorInquiries: CollectionConfig = {
           name: 'truckCount',
           label: 'Number of Trucks',
           type: 'number',
-          required: true,
           min: 1,
-          admin: { width: '33.33%' },
+          admin: {
+            width: '33.33%',
+            condition: (data) => data?.hasFleet !== 'no',
+          },
         },
         {
           name: 'equipmentType',
           label: 'Primary Equipment Type',
           type: 'select',
-          required: true,
-          admin: { width: '33.33%' },
+          admin: {
+            width: '33.33%',
+            condition: (data) => data?.hasFleet !== 'no',
+          },
           options: [
             { label: 'Class 8 Sleeper Tractor', value: 'Class 8 Sleeper Tractor' },
             { label: 'Day Cab Tractor', value: 'Day Cab Tractor' },
@@ -151,8 +174,10 @@ export const InvestorInquiries: CollectionConfig = {
           name: 'fleetAge',
           label: 'Fleet Model Year',
           type: 'select',
-          required: true,
-          admin: { width: '33.33%' },
+          admin: {
+            width: '33.33%',
+            condition: (data) => data?.hasFleet !== 'no',
+          },
           options: [
             { label: '2023 or Newer', value: '2023 or Newer' },
             { label: '2020 - 2022', value: '2020 - 2022' },
@@ -169,8 +194,10 @@ export const InvestorInquiries: CollectionConfig = {
           name: 'trailerOwnership',
           label: 'Trailer Ownership',
           type: 'select',
-          required: true,
-          admin: { width: '33.33%' },
+          admin: {
+            width: '33.33%',
+            condition: (data) => data?.hasFleet !== 'no',
+          },
           options: [
             { label: 'Power-Only (No Trailers)', value: 'Power-Only (No Trailers)' },
             { label: '53ft Dry Van Trailers', value: '53ft Dry Van Trailers' },
@@ -184,14 +211,19 @@ export const InvestorInquiries: CollectionConfig = {
           label: 'Number of Trailers',
           type: 'number',
           min: 0,
-          admin: { width: '33.33%' },
+          admin: {
+            width: '33.33%',
+            condition: (data) => data?.hasFleet !== 'no',
+          },
         },
         {
           name: 'authorityStatus',
           label: 'Authority & Driver Status',
           type: 'select',
-          required: true,
-          admin: { width: '33.33%' },
+          admin: {
+            width: '33.33%',
+            condition: (data) => data?.hasFleet !== 'no',
+          },
           options: [
             { label: 'Own MC/DOT Authority + Drivers', value: 'Own MC/DOT Authority + Drivers' },
             {
@@ -217,8 +249,10 @@ export const InvestorInquiries: CollectionConfig = {
           name: 'partnershipModel',
           label: 'Preferred Partnership Model',
           type: 'select',
-          required: true,
-          admin: { width: '33.33%' },
+          admin: {
+            width: '33.33%',
+            condition: (data) => data?.hasFleet !== 'no',
+          },
           options: [
             { label: 'Dedicated Lane Placement', value: 'Dedicated Lane Placement' },
             { label: 'Full Fleet Dispatch & Management', value: 'Full Fleet Dispatch & Management' },
@@ -234,8 +268,10 @@ export const InvestorInquiries: CollectionConfig = {
           name: 'preferredDivision',
           label: 'Preferred Freight Division',
           type: 'select',
-          required: true,
-          admin: { width: '33.33%' },
+          admin: {
+            width: '33.33%',
+            condition: (data) => data?.hasFleet !== 'no',
+          },
           options: [
             { label: "53' Dry Van FTL", value: "53' Dry Van FTL" },
             { label: 'Intermodal Rail Drayage', value: 'Intermodal Rail Drayage' },
@@ -247,8 +283,10 @@ export const InvestorInquiries: CollectionConfig = {
           name: 'preferredRegion',
           label: 'Preferred Operating Region',
           type: 'select',
-          required: true,
-          admin: { width: '33.33%' },
+          admin: {
+            width: '33.33%',
+            condition: (data) => data?.hasFleet !== 'no',
+          },
           options: [
             {
               label: 'Midwest (Chicago / Orland Park, IL)',
@@ -268,8 +306,10 @@ export const InvestorInquiries: CollectionConfig = {
           name: 'availabilityTimeline',
           label: 'Availability Timeline',
           type: 'select',
-          required: true,
-          admin: { width: '50%' },
+          admin: {
+            width: '50%',
+            condition: (data) => data?.hasFleet !== 'no',
+          },
           options: [
             { label: 'Immediate (Ready Now)', value: 'Immediate (Ready Now)' },
             { label: 'Within 30 Days', value: 'Within 30 Days' },
@@ -281,7 +321,102 @@ export const InvestorInquiries: CollectionConfig = {
           name: 'targetWeeklyGross',
           label: 'Target Weekly Gross / Truck',
           type: 'text',
-          admin: { width: '50%' },
+          admin: {
+            width: '50%',
+            condition: (data) => data?.hasFleet !== 'no',
+          },
+        },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'investmentAmount',
+          label: 'Estimated Investment Amount',
+          type: 'select',
+          admin: {
+            width: '50%',
+            condition: (data) => data?.hasFleet === 'no',
+          },
+          options: [
+            { label: '$100,000.00 - $250,000.00', value: '$100,000.00 - $250,000.00' },
+            { label: '$250,000.00 - $500,000.00', value: '$250,000.00 - $500,000.00' },
+            { label: '$500,000.00 - $1,000,000.00', value: '$500,000.00 - $1,000,000.00' },
+            { label: '$1,000,000.00+', value: '$1,000,000.00+' },
+          ],
+        },
+        {
+          name: 'investmentStructure',
+          label: 'Preferred Investment Structure',
+          type: 'select',
+          admin: {
+            width: '50%',
+            condition: (data) => data?.hasFleet === 'no',
+          },
+          options: [
+            {
+              label: 'Truck Acquisition / Equipment Financing',
+              value: 'Truck Acquisition / Equipment Financing',
+            },
+            { label: 'Fleet Expansion Equity', value: 'Fleet Expansion Equity' },
+            {
+              label: 'Revenue-Sharing / Fixed Return',
+              value: 'Revenue-Sharing / Fixed Return',
+            },
+            { label: 'Open to Discussion', value: 'Open to Discussion' },
+          ],
+        },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'investmentHorizon',
+          label: 'Target Investment Horizon',
+          type: 'select',
+          admin: {
+            width: '33.33%',
+            condition: (data) => data?.hasFleet === 'no',
+          },
+          options: [
+            { label: 'Short-term (6-12 months)', value: 'Short-term (6-12 months)' },
+            { label: 'Medium-term (1-3 years)', value: 'Medium-term (1-3 years)' },
+            { label: 'Long-term (3+ years)', value: 'Long-term (3+ years)' },
+          ],
+        },
+        {
+          name: 'fundingTimeline',
+          label: 'Target Funding Timeline',
+          type: 'select',
+          admin: {
+            width: '33.33%',
+            condition: (data) => data?.hasFleet === 'no',
+          },
+          options: [
+            { label: 'Ready immediately', value: 'Ready immediately' },
+            { label: 'Within 30-60 days', value: 'Within 30-60 days' },
+            { label: 'Within 3-6 months', value: 'Within 3-6 months' },
+            { label: 'Exploring options', value: 'Exploring options' },
+          ],
+        },
+        {
+          name: 'investmentExperience',
+          label: 'Logistics / Fleet Investment Experience',
+          type: 'select',
+          admin: {
+            width: '33.33%',
+            condition: (data) => data?.hasFleet === 'no',
+          },
+          options: [
+            { label: 'First-time investor', value: 'First-time investor' },
+            { label: 'Invested in other industries', value: 'Invested in other industries' },
+            {
+              label: 'Experience in trucking / logistics',
+              value: 'Experience in trucking / logistics',
+            },
+          ],
         },
       ],
     },

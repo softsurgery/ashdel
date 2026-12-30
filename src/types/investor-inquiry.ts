@@ -1,13 +1,13 @@
 import type { InvestorInquiry } from '@/payload-types'
 
-export type InvestorEquipmentType = InvestorInquiry['equipmentType']
-export type InvestorFleetAge = InvestorInquiry['fleetAge']
-export type InvestorTrailerOwnership = InvestorInquiry['trailerOwnership']
-export type InvestorAuthorityStatus = InvestorInquiry['authorityStatus']
-export type InvestorPartnershipModel = InvestorInquiry['partnershipModel']
-export type InvestorPreferredDivision = InvestorInquiry['preferredDivision']
-export type InvestorPreferredRegion = InvestorInquiry['preferredRegion']
-export type InvestorAvailabilityTimeline = InvestorInquiry['availabilityTimeline']
+export type InvestorEquipmentType = NonNullable<InvestorInquiry['equipmentType']>
+export type InvestorFleetAge = NonNullable<InvestorInquiry['fleetAge']>
+export type InvestorTrailerOwnership = NonNullable<InvestorInquiry['trailerOwnership']>
+export type InvestorAuthorityStatus = NonNullable<InvestorInquiry['authorityStatus']>
+export type InvestorPartnershipModel = NonNullable<InvestorInquiry['partnershipModel']>
+export type InvestorPreferredDivision = NonNullable<InvestorInquiry['preferredDivision']>
+export type InvestorPreferredRegion = NonNullable<InvestorInquiry['preferredRegion']>
+export type InvestorAvailabilityTimeline = NonNullable<InvestorInquiry['availabilityTimeline']>
 
 export type InvestorInquiryDto = Omit<InvestorInquiry, 'id' | 'createdAt' | 'updatedAt'>
 export type InvestorInquiryDtoErrors = Record<string, string[] | undefined>
@@ -108,3 +108,39 @@ export const AVAILABILITY_TIMELINE_OPTIONS: ReadonlyArray<{
   { label: '1-3 Months', value: '1-3 Months' },
   { label: '3+ Months / Planning Phase', value: '3+ Months / Planning Phase' },
 ]
+
+export const INVESTMENT_AMOUNT_OPTIONS = [
+  { label: '$100,000.00 - $250,000.00', value: '$100,000.00 - $250,000.00' },
+  { label: '$250,000.00 - $500,000.00', value: '$250,000.00 - $500,000.00' },
+  { label: '$500,000.00 - $1,000,000.00', value: '$500,000.00 - $1,000,000.00' },
+  { label: '$1,000,000.00+', value: '$1,000,000.00+' },
+] as const
+
+export const INVESTMENT_STRUCTURE_OPTIONS = [
+  {
+    label: 'Truck Acquisition / Equipment Financing',
+    value: 'Truck Acquisition / Equipment Financing',
+  },
+  { label: 'Fleet Expansion Equity', value: 'Fleet Expansion Equity' },
+  { label: 'Revenue-Sharing / Fixed Return', value: 'Revenue-Sharing / Fixed Return' },
+  { label: 'Open to Discussion', value: 'Open to Discussion' },
+] as const
+
+export const INVESTMENT_HORIZON_OPTIONS = [
+  { label: 'Short-term (6-12 months)', value: 'Short-term (6-12 months)' },
+  { label: 'Medium-term (1-3 years)', value: 'Medium-term (1-3 years)' },
+  { label: 'Long-term (3+ years)', value: 'Long-term (3+ years)' },
+] as const
+
+export const FUNDING_TIMELINE_OPTIONS = [
+  { label: 'Ready immediately', value: 'Ready immediately' },
+  { label: 'Within 30-60 days', value: 'Within 30-60 days' },
+  { label: 'Within 3-6 months', value: 'Within 3-6 months' },
+  { label: 'Exploring options', value: 'Exploring options' },
+] as const
+
+export const INVESTMENT_EXPERIENCE_OPTIONS = [
+  { label: 'First-time investor', value: 'First-time investor' },
+  { label: 'Invested in other industries', value: 'Invested in other industries' },
+  { label: 'Experience in trucking / logistics', value: 'Experience in trucking / logistics' },
+] as const

@@ -351,35 +351,68 @@ export interface InvestorInquiry {
   companyName?: string | null;
   email: string;
   phone: string;
-  cityState: string;
-  truckCount: number;
-  equipmentType:
-    'Class 8 Sleeper Tractor' | 'Day Cab Tractor' | 'Box Truck / Straight Truck' | 'Mixed Fleet (Sleeper + Day Cab)';
-  fleetAge: '2023 or Newer' | '2020 - 2022' | '2017 - 2019' | 'Mixed Model Years';
-  trailerOwnership:
-    | 'Power-Only (No Trailers)'
-    | '53ft Dry Van Trailers'
-    | 'Reefer Trailers'
-    | 'Flatbed / Step-Deck'
-    | 'Intermodal Chassis';
+  hasFleet?: ('yes' | 'no') | null;
+  cityState?: string | null;
+  truckCount?: number | null;
+  equipmentType?:
+    | ('Class 8 Sleeper Tractor' | 'Day Cab Tractor' | 'Box Truck / Straight Truck' | 'Mixed Fleet (Sleeper + Day Cab)')
+    | null;
+  fleetAge?: ('2023 or Newer' | '2020 - 2022' | '2017 - 2019' | 'Mixed Model Years') | null;
+  trailerOwnership?:
+    | (
+        | 'Power-Only (No Trailers)'
+        | '53ft Dry Van Trailers'
+        | 'Reefer Trailers'
+        | 'Flatbed / Step-Deck'
+        | 'Intermodal Chassis'
+      )
+    | null;
   trailerCount?: number | null;
-  authorityStatus:
-    | 'Own MC/DOT Authority + Drivers'
-    | 'Own Trucks Only — Need ASHDEL Drivers & Authority'
-    | 'Lease-On Under ASHDEL Authority (With Drivers)'
-    | 'Passive Fleet Investor — Turnkey Management';
-  partnershipModel:
-    | 'Dedicated Lane Placement'
-    | 'Full Fleet Dispatch & Management'
-    | 'Drop-and-Hook / Trailer Pool Program'
-    | 'Intermodal Rail Ramp Drayage'
-    | 'Revenue-Share / Turnkey Lease-On';
-  preferredDivision:
-    "53' Dry Van FTL" | 'Intermodal Rail Drayage' | 'Dedicated Contract Fleet' | 'Flexible / Highest Yield';
-  preferredRegion:
-    'Midwest (Chicago / Orland Park, IL)' | 'Gulf Coast (Houston, TX)' | 'Midwest <-> Texas Corridor' | '48-State OTR';
-  availabilityTimeline: 'Immediate (Ready Now)' | 'Within 30 Days' | '1-3 Months' | '3+ Months / Planning Phase';
+  authorityStatus?:
+    | (
+        | 'Own MC/DOT Authority + Drivers'
+        | 'Own Trucks Only — Need ASHDEL Drivers & Authority'
+        | 'Lease-On Under ASHDEL Authority (With Drivers)'
+        | 'Passive Fleet Investor — Turnkey Management'
+      )
+    | null;
+  partnershipModel?:
+    | (
+        | 'Dedicated Lane Placement'
+        | 'Full Fleet Dispatch & Management'
+        | 'Drop-and-Hook / Trailer Pool Program'
+        | 'Intermodal Rail Ramp Drayage'
+        | 'Revenue-Share / Turnkey Lease-On'
+      )
+    | null;
+  preferredDivision?:
+    ("53' Dry Van FTL" | 'Intermodal Rail Drayage' | 'Dedicated Contract Fleet' | 'Flexible / Highest Yield') | null;
+  preferredRegion?:
+    | (
+        | 'Midwest (Chicago / Orland Park, IL)'
+        | 'Gulf Coast (Houston, TX)'
+        | 'Midwest <-> Texas Corridor'
+        | '48-State OTR'
+      )
+    | null;
+  availabilityTimeline?:
+    ('Immediate (Ready Now)' | 'Within 30 Days' | '1-3 Months' | '3+ Months / Planning Phase') | null;
   targetWeeklyGross?: string | null;
+  investmentAmount?:
+    | ('$100,000.00 - $250,000.00' | '$250,000.00 - $500,000.00' | '$500,000.00 - $1,000,000.00' | '$1,000,000.00+')
+    | null;
+  investmentStructure?:
+    | (
+        | 'Truck Acquisition / Equipment Financing'
+        | 'Fleet Expansion Equity'
+        | 'Revenue-Sharing / Fixed Return'
+        | 'Open to Discussion'
+      )
+    | null;
+  investmentHorizon?: ('Short-term (6-12 months)' | 'Medium-term (1-3 years)' | 'Long-term (3+ years)') | null;
+  fundingTimeline?: ('Ready immediately' | 'Within 30-60 days' | 'Within 3-6 months' | 'Exploring options') | null;
+  investmentExperience?:
+    ('First-time investor' | 'Invested in other industries' | 'Experience in trucking / logistics') | null;
   additionalNotes?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -666,6 +699,7 @@ export interface InvestorInquiriesSelect<T extends boolean = true> {
   companyName?: T;
   email?: T;
   phone?: T;
+  hasFleet?: T;
   cityState?: T;
   truckCount?: T;
   equipmentType?: T;
@@ -678,6 +712,11 @@ export interface InvestorInquiriesSelect<T extends boolean = true> {
   preferredRegion?: T;
   availabilityTimeline?: T;
   targetWeeklyGross?: T;
+  investmentAmount?: T;
+  investmentStructure?: T;
+  investmentHorizon?: T;
+  fundingTimeline?: T;
+  investmentExperience?: T;
   additionalNotes?: T;
   updatedAt?: T;
   createdAt?: T;
