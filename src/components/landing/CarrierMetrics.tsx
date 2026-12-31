@@ -1,6 +1,12 @@
 import React from 'react'
 
-const METRICS = [
+const METRICS: Array<{
+  count: string
+  prefix?: string
+  suffix?: string
+  display: string
+  label: string
+}> = [
   {
     count: '14',
     display: '14',
