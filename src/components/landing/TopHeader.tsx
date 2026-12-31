@@ -142,7 +142,7 @@ export function TopHeader() {
                 : 'hidden',
             )}
           >
-            <a href="#" className={navLinkClass} onClick={closeMenu}>
+            <a href="/#" className={navLinkClass} onClick={closeMenu}>
               Home
             </a>
             <a href="/#about" className={navLinkClass} onClick={closeMenu}>
