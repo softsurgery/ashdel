@@ -7,26 +7,32 @@ export function HeroAndModes() {
       <section
         id="home"
         data-section-bg="fixed"
-        className="relative bg-navy text-white pt-24 pb-36 overflow-hidden"
+        className="relative bg-navy text-white min-h-[100svh] pt-40 pb-16 lg:pt-44 lg:pb-20 flex items-center overflow-hidden"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <video
           data-gsap="hero-bg"
-          src="/images/trucks-branded.jpg"
-          alt="ASHDEL LLC Class 8 sleeper tractors and 53-foot dry van trailers"
-          className="absolute inset-y-0 right-0 w-full lg:w-[68%] h-full object-cover object-[center_55%] opacity-40 lg:opacity-95 pointer-events-none"
+          src="/hero.mp4"
+          poster="/images/trucks-branded.jpg"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-75 lg:opacity-100 pointer-events-none"
         />
         <div
           className="absolute inset-0 pointer-events-none lg:hidden"
           style={{
-            background: 'linear-gradient(180deg, rgba(13,22,36,0.92) 0%, rgba(13,22,36,0.82) 100%)',
+            background:
+              'linear-gradient(180deg, rgba(13,22,36,0.72) 0%, rgba(13,22,36,0.48) 55%, rgba(13,22,36,0.72) 100%)',
           }}
         />
         <div
           className="hidden lg:block absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(90deg, var(--navy) 0%, var(--navy) 34%, rgba(13,22,36,0.72) 48%, rgba(13,22,36,0.10) 68%, rgba(13,22,36,0.18) 100%)',
+              'linear-gradient(90deg, rgba(13,22,36,0.88) 0%, rgba(13,22,36,0.72) 32%, rgba(13,22,36,0.34) 55%, rgba(13,22,36,0.12) 100%)',
           }}
         />
 
@@ -74,7 +80,7 @@ export function HeroAndModes() {
         </div>
       </section>
 
-      <div className="relative z-20 -mt-11 mb-4">
+      <div className="relative z-20 mt-8 lg:mt-12 mb-8">
         <div
           data-gsap-group="mode-cards"
           className="w-[92%] max-w-[1240px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"

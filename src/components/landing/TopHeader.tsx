@@ -12,7 +12,21 @@ import { cn } from '@/lib/utils'
 
 export function TopHeader() {
   const [menuOpen, setMenuOpen] = React.useState(false)
+  const [scrolled, setScrolled] = React.useState(false)
   const pathname = usePathname()
+
+  const isHome = pathname === '/'
+  const isTransparent = isHome && !scrolled && !menuOpen
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40)
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -24,14 +38,24 @@ export function TopHeader() {
     }
   }
 
-  const navLinkClass =
-    'text-sm font-semibold text-slate-800 hover:text-sky-600 dark:text-slate-200 dark:hover:text-sky-400 transition-colors whitespace-nowrap'
+  const navLinkClass = cn(
+    'text-sm font-semibold transition-colors whitespace-nowrap',
+    isTransparent
+      ? 'text-white/95 hover:text-sky-300'
+      : 'text-slate-800 hover:text-sky-600 dark:text-slate-200 dark:hover:text-sky-400',
+  )
 
   return (
-    <>
+    <div className={cn(isHome ? 'fixed top-0 left-0 right-0 z-40' : 'contents')}>
       <div
         data-gsap="header-bar"
-        className="bg-navy text-slate-200 text-xs py-2 border-b border-white/10"
+        aria-hidden={isTransparent}
+        className={cn(
+          'text-slate-200 text-xs border-b bg-navy transition-all duration-300 overflow-hidden',
+          isTransparent
+            ? 'max-h-0 py-0 opacity-0 border-transparent pointer-events-none'
+            : 'max-h-24 py-2 opacity-100 border-white/10',
+        )}
       >
         <div className="w-[92%] max-w-[1240px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
@@ -56,7 +80,13 @@ export function TopHeader() {
 
       <header
         data-gsap="header-bar"
-        className="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200 dark:bg-navy/95 dark:border-white/10"
+        className={cn(
+          'z-40 border-b transition-all duration-300',
+          isHome ? '' : 'sticky top-0',
+          isTransparent
+            ? 'bg-transparent border-transparent shadow-none'
+            : 'bg-white/95 backdrop-blur-md shadow-sm border-slate-200 dark:bg-navy/95 dark:border-white/10',
+        )}
       >
         <div className="w-[92%] max-w-[1240px] mx-auto flex items-center justify-between py-2.5 relative">
           <Link href="/" className="flex items-center no-underline" onClick={handleLogoClick}>
@@ -64,21 +94,38 @@ export function TopHeader() {
             <img
               src="/images/logo.png?v=2"
               alt="ASHDEL LLC"
-              className="h-16 sm:h-12 w-auto object-contain dark:hidden"
+              className={cn(
+                'h-16 sm:h-12 w-auto object-contain',
+                isTransparent ? 'hidden' : 'dark:hidden',
+              )}
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/logo-dark.png"
               alt="ASHDEL LLC"
-              className="hidden dark:block h-16 sm:h-12 w-auto object-contain"
+              className={cn(
+                'h-16 sm:h-12 w-auto object-contain',
+                isTransparent ? 'block' : 'hidden dark:block',
+              )}
             />
           </Link>
 
           <div className="flex items-center gap-2 lg:hidden">
-            <ModeToggle />
+            <ModeToggle
+              className={
+                isTransparent
+                  ? 'bg-transparent border-white/30 text-white hover:bg-white/15 hover:text-white'
+                  : undefined
+              }
+            />
             <button
               type="button"
-              className="inline-flex items-center justify-center rounded-md border border-slate-300 p-2 text-navy dark:border-white/15 dark:text-white cursor-pointer"
+              className={cn(
+                'inline-flex items-center justify-center rounded-md border p-2 cursor-pointer transition-colors',
+                isTransparent
+                  ? 'border-white/30 text-white'
+                  : 'border-slate-300 text-navy dark:border-white/15 dark:text-white',
+              )}
               aria-label="Toggle Menu"
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
@@ -95,7 +142,7 @@ export function TopHeader() {
                 : 'hidden',
             )}
           >
-            <a href="#" className={navLinkClass} onClick={closeMenu}>
+            <a href="/#" className={navLinkClass} onClick={closeMenu}>
               Home
             </a>
             <a href="/#about" className={navLinkClass} onClick={closeMenu}>
@@ -106,9 +153,6 @@ export function TopHeader() {
             </a>
             <a href="/#services" className={navLinkClass} onClick={closeMenu}>
               Services &amp; Fleet
-            </a>
-            <a href="/#testimonials" className={navLinkClass} onClick={closeMenu}>
-              Testimonials
             </a>
             <a href="/careers" className={navLinkClass} onClick={closeMenu}>
               Drive With Us
@@ -124,11 +168,17 @@ export function TopHeader() {
               Get a Quote
             </a>
             <div className="hidden lg:block">
-              <ModeToggle />
+              <ModeToggle
+                className={
+                  isTransparent
+                    ? 'bg-transparent border-white/30 text-white hover:bg-white/15 hover:text-white'
+                    : undefined
+                }
+              />
             </div>
           </nav>
         </div>
       </header>
-    </>
+    </div>
   )
 }

@@ -12,17 +12,10 @@ const METRICS = [
     label: 'Active CDL-A Drivers',
   },
   {
-    count: '25',
+    count: '10',
     prefix: '+',
-    display: '+25',
+    display: '+10',
     label: '90-Day Surge Units',
-  },
-  {
-    count: '2',
-    prefix: '$',
-    suffix: 'M',
-    display: '$2M',
-    label: 'Insurance Coverage',
   },
 ]
 
@@ -38,15 +31,16 @@ export function CarrierMetrics() {
             Asset-Backed Capacity &amp; Compliance
           </h2>
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Backed by owned, leased, and partner Class 8 sleepers, TWIC- and endorsement-cleared
-            CDL-A drivers, rapid 30- and 90-day surge capacity, and $2M institutional auto and
-            cargo liability coverage across our Midwest and Gulf Coast corridors.
+            Supported by a robust fleet of owned, leased, and strategic partner Class 8 sleeper
+            trucks, operated by TWIC- and endorsement-qualified CDL-A drivers. Scalable capacity
+            enables rapid 30- and 90-day deployment across the Midwest, Gulf Coast, and throughout
+            the Continental United States.
           </p>
         </div>
 
         <div
           data-gsap-group="stagger"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
         >
           {METRICS.map(({ count, prefix, suffix, display, label }) => (
             <div

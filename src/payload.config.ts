@@ -10,7 +10,6 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Clients } from './collections/Clients'
 import { Content } from './collections/Content'
-import { Testimonials } from './collections/Testimonials'
 import { LaneQuotes } from './collections/LaneQuotes'
 import { DriverApplications } from './collections/DriverApplications'
 import { InvestorInquiries } from './collections/InvestorInquiries'
@@ -34,7 +33,6 @@ export default buildConfig({
     Media,
     Clients,
     Content,
-    Testimonials,
     LaneQuotes,
     DriverApplications,
     InvestorInquiries,

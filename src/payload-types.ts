@@ -71,7 +71,6 @@ export interface Config {
     media: Media;
     clients: Client;
     content: Content;
-    testimonials: Testimonial;
     'lane-quotes': LaneQuote;
     'driver-applications': DriverApplication;
     'investor-inquiries': InvestorInquiry;
@@ -93,7 +92,6 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
     content: ContentSelect<false> | ContentSelect<true>;
-    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     'lane-quotes': LaneQuotesSelect<false> | LaneQuotesSelect<true>;
     'driver-applications': DriverApplicationsSelect<false> | DriverApplicationsSelect<true>;
     'investor-inquiries': InvestorInquiriesSelect<false> | InvestorInquiriesSelect<true>;
@@ -227,21 +225,6 @@ export interface Content {
     };
     [k: string]: unknown;
   };
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "testimonials".
- */
-export interface Testimonial {
-  id: number;
-  category: 'retail' | 'rail' | 'gov';
-  tag: string;
-  quote: string;
-  role: string;
-  org: string;
-  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -542,10 +525,6 @@ export interface PayloadLockedDocument {
         value: number | Content;
       } | null)
     | ({
-        relationTo: 'testimonials';
-        value: number | Testimonial;
-      } | null)
-    | ({
         relationTo: 'lane-quotes';
         value: number | LaneQuote;
       } | null)
@@ -673,20 +652,6 @@ export interface ContentSelect<T extends boolean = true> {
   slug?: T;
   eyebrow?: T;
   body?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "testimonials_select".
- */
-export interface TestimonialsSelect<T extends boolean = true> {
-  category?: T;
-  tag?: T;
-  quote?: T;
-  role?: T;
-  org?: T;
-  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
