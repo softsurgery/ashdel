@@ -123,26 +123,6 @@ export function AboutAndServices() {
               </Card>
             ))}
           </div>
-
-          <div
-            data-gsap="reveal"
-            className="mt-7 rounded-xl bg-white border border-slate-200 dark:bg-card dark:border-white/10 p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs"
-          >
-            <div className="max-w-3xl">
-              <strong className="text-navy dark:text-white block mb-1">
-                Transparent Scope &amp; Brokerage Roadmap:
-              </strong>
-              <p className="text-sm text-slate-600 dark:text-slate-300">
-                ASHDEL LLC specializes strictly in enclosed dry van, intermodal container drayage,
-                and liftgate freight (no refrigerated/cold-chain transport). Supplemental brokerage
-                &amp; 3PL overflow is executed via vetted partners today ahead of our full in-house
-                brokerage launch.
-              </p>
-            </div>
-            <span className="rounded-full bg-amber-500/15 text-amber-700 font-extrabold text-xs px-3.5 py-1.5 whitespace-nowrap">
-              In-House Brokerage: Q3 / Q4 2027
-            </span>
-          </div>
         </div>
       </section>
     </>
