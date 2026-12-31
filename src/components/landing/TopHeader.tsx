@@ -49,11 +49,12 @@ export function TopHeader() {
     <div className={cn(isHome ? 'fixed top-0 left-0 right-0 z-40' : 'contents')}>
       <div
         data-gsap="header-bar"
+        aria-hidden={isTransparent}
         className={cn(
-          'text-slate-200 text-xs py-2 border-b transition-colors duration-300',
+          'text-slate-200 text-xs border-b bg-navy transition-all duration-300 overflow-hidden',
           isTransparent
-            ? 'bg-transparent border-white/15'
-            : 'bg-navy border-white/10',
+            ? 'max-h-0 py-0 opacity-0 border-transparent pointer-events-none'
+            : 'max-h-24 py-2 opacity-100 border-white/10',
         )}
       >
         <div className="w-[92%] max-w-[1240px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
