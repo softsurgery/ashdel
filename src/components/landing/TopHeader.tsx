@@ -154,9 +154,6 @@ export function TopHeader() {
             <a href="/#services" className={navLinkClass} onClick={closeMenu}>
               Services &amp; Fleet
             </a>
-            <a href="/#testimonials" className={navLinkClass} onClick={closeMenu}>
-              Testimonials
-            </a>
             <a href="/careers" className={navLinkClass} onClick={closeMenu}>
               Drive With Us
             </a>
